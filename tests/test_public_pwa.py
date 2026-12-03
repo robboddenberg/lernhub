@@ -1,0 +1,203 @@
+"""Abnahme-Tests fuer die oeffentliche GitHub-Pages-PWA (Paritaet, Privacy-Gate, Zero-CDN, SM-2 via Node)."""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = REPO_ROOT / "frontend"
+
+MIRRORED_FILES = [
+    "index.html",
+    "styles.css",
+    "sm2.js",
+    "app.js",
+    "public_bundle.json",
+    "manifest.json",
+    "sw.js",
+    "icon.svg",
+]
+
+TEXT_SUFFIXES = {".json", ".js", ".html", ".css", ".md", ".svg"}
+
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+PERSON_TITLE_RE = re.compile(r"\b(?:Herrn?|Frau|Hr\.|Fr\.)\s+[A-ZÄÖÜ][a-zäöüß]+")
+FILE_EXT_RE = re.compile(r"(?:^|[\s\"'(\[,;/\\])[\w\-]+\.(?:pdf|docx|pptx|ods|gdoc)\b", re.IGNORECASE)
+LOCAL_PATH_RE = re.compile(r"(?:D:\\|C:\\Users\\|file:///)", re.IGNORECASE)
+CDN_URL_RE = re.compile(
+    r"(?:cdn\.tailwindcss\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com)",
+    re.IGNORECASE,
+)
+
+
+def test_frontend_and_root_pwa_parity() -> None:
+    assert (REPO_ROOT / ".nojekyll").exists()
+    for name in MIRRORED_FILES:
+        root_file = REPO_ROOT / name
+        fe_file = FRONTEND_DIR / name
+        assert root_file.exists(), f"Root-Datei fehlt: {name}"
+        assert fe_file.exists(), f"Frontend-Datei fehlt: {name}"
+        assert root_file.read_bytes() == fe_file.read_bytes(), f"Paritaet verletzt fuer {name}"
+
+
+def test_public_bundle_structure_and_mc_coverage() -> None:
+    bundle = json.loads((REPO_ROOT / "public_bundle.json").read_text(encoding="utf-8"))
+    assert bundle["schema_version"] == 2
+    assert len(bundle["bundle_hash"]) == 16
+    assert bundle["summary"]["subjects_count"] == 10
+    assert bundle["summary"]["topics_count"] == 55
+    assert bundle["summary"]["haeppchen_count"] == 55
+    assert bundle["summary"]["questions_count"] == 156
+    assert bundle["summary"]["mc_ready_count"] == 156
+
+    for subj in bundle["subjects"]:
+        assert "drive_folder" not in subj
+        assert "exam_date" not in subj
+        assert "corrections" not in subj
+        assert "knowledge_markdown" not in subj
+        for q in subj["questions"]:
+            assert "source_ref" not in q
+            assert len(q["mc_options"]) == 4
+            assert len(q["mc_correct_indices"]) >= 1
+
+
+def test_manifest_and_service_worker_subpath_compliance() -> None:
+    manifest = json.loads((REPO_ROOT / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["start_url"] == "./"
+    assert manifest["scope"] == "./"
+    assert manifest["display"] == "standalone"
+
+    bundle = json.loads((REPO_ROOT / "public_bundle.json").read_text(encoding="utf-8"))
+    expected_cache = f'const CACHE_NAME = "lernhub-v2-{bundle["bundle_hash"][:8]}";'
+    sw_text = (REPO_ROOT / "sw.js").read_text(encoding="utf-8")
+    assert expected_cache in sw_text
+    assert 'ignoreSearch: true' in sw_text
+    assert 'req.mode === "navigate"' in sw_text
+    assert ".catch(() => {})" not in sw_text
+
+
+def test_full_repo_privacy_zero_cdn_and_zero_dashes() -> None:
+    violations: list[str] = []
+    for path in sorted(REPO_ROOT.rglob("*")):
+        if not path.is_file():
+            continue
+        rel_parts = path.relative_to(REPO_ROOT).parts
+        if any(p in {".git", "__pycache__", ".pytest_cache", "node_modules"} for p in rel_parts):
+            continue
+        if path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        rel = str(path.relative_to(REPO_ROOT))
+        if EMAIL_RE.search(text):
+            violations.append(f"{rel}: E-Mail")
+        if PERSON_TITLE_RE.search(text):
+            violations.append(f"{rel}: Personenname")
+        if FILE_EXT_RE.search(text):
+            violations.append(f"{rel}: Rohdatei-Verweis")
+        if LOCAL_PATH_RE.search(text):
+            violations.append(f"{rel}: Lokaler Pfad")
+        if CDN_URL_RE.search(text):
+            violations.append(f"{rel}: Externe CDN-URL")
+        if "\u2013" in text or "\u2014" in text:
+            violations.append(f"{rel}: En-/Em-Dash")
+
+    assert violations == [], f"Privacy-/Stil-Verstoesse gefunden: {violations[:20]}"
+
+
+def test_sm2_js_logic_via_node() -> None:
+    sm2_path = (REPO_ROOT / "sm2.js").as_posix()
+    script = f"""
+const assert = require("assert");
+const sm2 = require({json.dumps(sm2_path)});
+
+// 1. rateCard: good -> 1d -> 6d -> round(6 * 2.5) = 15d
+const c1 = sm2.rateCard(null, "good", "2026-12-03", "2026-12-03T18:00:00Z");
+assert.strictEqual(c1.interval_days, 1);
+assert.strictEqual(c1.repetitions, 1);
+assert.strictEqual(c1.next_review_at, "2026-12-04");
+assert.strictEqual(c1.requeue_in_session, false);
+
+const c2 = sm2.rateCard(c1, "good", "2026-12-04", "2026-12-04T18:00:00Z");
+assert.strictEqual(c2.interval_days, 6);
+assert.strictEqual(c2.repetitions, 2);
+assert.strictEqual(c2.next_review_at, "2026-12-10");
+
+// 2. again: reset + heute faellig + requeue_in_session === true
+const cAgain = sm2.rateCard(c2, "again", "2026-12-10", "2026-12-10T10:00:00Z");
+assert.strictEqual(cAgain.repetitions, 0);
+assert.strictEqual(cAgain.interval_days, 0);
+assert.strictEqual(cAgain.next_review_at, "2026-12-10");
+assert.strictEqual(cAgain.requeue_in_session, true);
+assert.strictEqual(cAgain.ease_factor, 2.3);
+
+// 3. easy: 4 Tage beim ersten Mal, EF + 0.15
+const cEasy = sm2.rateCard(null, "easy", "2026-12-03", "2026-12-03T18:00:00Z");
+assert.strictEqual(cEasy.interval_days, 4);
+assert.strictEqual(cEasy.ease_factor, 2.65);
+
+// 4. Streak
+let st = sm2.createEmptyProgress("2026-12-03T10:00:00Z");
+st = sm2.updateStreak(st, "2026-12-03");
+assert.strictEqual(st.streak_days, 1);
+st = sm2.updateStreak(st, "2026-12-03");
+assert.strictEqual(st.streak_days, 1);
+st = sm2.updateStreak(st, "2026-12-04");
+assert.strictEqual(st.streak_days, 2);
+st = sm2.updateStreak(st, "2026-12-07");
+assert.strictEqual(st.streak_days, 1);
+
+// 5. Prototype Pollution & Infinity Abwehr in validateProgressPayload
+const malicious = JSON.parse('{{"schema_version": 2, "cards": {{"__proto__": {{"total_reviews": 1}}}}}}');
+assert.strictEqual(sm2.validateProgressPayload(malicious).valid, false);
+assert.strictEqual(sm2.validateProgressPayload({{ schema_version: 2, cards: {{ "Q-1": {{ total_reviews: Infinity }} }} }}).valid, false);
+
+// 6. Verlustfreier 5-Felder-Merge
+const loc = {{
+  schema_version: 2,
+  revision: 2,
+  updated_at: "2026-12-03T12:00:00Z",
+  last_study_date: "2026-12-03",
+  streak_days: 2,
+  focus_subject: "IT-LF-01",
+  cards: {{
+    "Q-1": {{ ease_factor: 2.5, interval_days: 1, repetitions: 1, next_review_at: "2026-12-04", last_result: "good", total_reviews: 2, correct_count: 2, updated_at: "2026-12-03T12:00:00Z" }},
+    "Q-2": {{ ease_factor: 2.5, interval_days: 1, repetitions: 1, next_review_at: "2026-12-04", last_result: "good", total_reviews: 1, correct_count: 1, updated_at: "2026-12-03T11:00:00Z" }}
+  }},
+  completed_haeppchen: ["LF01-01"],
+  exam_history: [{{ exam_id: "EX-1", subject_code: "IT-LF-01", score_pct: 80, grade: "2", correct: 8, total: 10, finished_at: "2026-12-03T11:00:00Z" }}]
+}};
+const imp = {{
+  schema_version: 2,
+  revision: 4,
+  updated_at: "2026-12-04T09:00:00Z",
+  last_study_date: "2026-12-04",
+  streak_days: 3,
+  focus_subject: "IT-LF-03",
+  cards: {{
+    "Q-1": {{ ease_factor: 2.65, interval_days: 6, repetitions: 2, next_review_at: "2026-12-10", last_result: "easy", total_reviews: 3, correct_count: 3, updated_at: "2026-12-04T09:00:00Z" }},
+    "Q-2": {{ ease_factor: 2.3, interval_days: 0, repetitions: 0, next_review_at: "2026-12-04", last_result: "again", total_reviews: 1, correct_count: 0, updated_at: "2026-12-04T08:00:00Z" }}
+  }},
+  completed_haeppchen: ["LF03-01"],
+  exam_history: [{{ exam_id: "EX-2", subject_code: "IT-LF-03", score_pct: 95, grade: "1", correct: 9, total: 10, finished_at: "2026-12-04T08:30:00Z" }}]
+}};
+const merged = sm2.mergeProgress(loc, imp);
+assert.strictEqual(merged.revision, 5);
+assert.strictEqual(merged.focus_subject, "IT-LF-03");
+assert.strictEqual(merged.streak_days, 3);
+assert.strictEqual(merged.cards["Q-1"].total_reviews, 3);
+assert.strictEqual(merged.cards["Q-2"].last_result, "again");
+assert.deepStrictEqual(merged.completed_haeppchen, ["LF01-01", "LF03-01"]);
+assert.strictEqual(merged.exam_history.length, 2);
+console.log("SM2_NODE_TESTS_OK");
+"""
+    proc = subprocess.run(
+        ["node", "-e", script],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"Node SM-2 Test fehlgeschlagen:\n{proc.stderr}\n{proc.stdout}"
+    assert "SM2_NODE_TESTS_OK" in proc.stdout

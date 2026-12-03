@@ -1,0 +1,9 @@
+data/
+secrets/
+.env
+*.bak.*
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db

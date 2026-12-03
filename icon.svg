@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="IHK Lern-Hub Icon">
+  <rect width="128" height="128" rx="28" fill="#0A1AE4"/>
+  <path d="M32 42.5C32 37.8 35.8 34 40.5 34H60C62.2 34 64 35.8 64 38V90C64 87.8 60.5 86 56 86H40.5C35.8 86 32 82.2 32 77.5V42.5Z" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M96 42.5C96 37.8 92.2 34 87.5 34H68C65.8 34 64 35.8 64 38V90C64 87.8 67.5 86 72 86H87.5C92.2 86 96 82.2 96 77.5V42.5Z" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="82" cy="54" r="6" fill="#38BDF8"/>
+  <path d="M44 54H54M44 66H54" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "IHK Lern-Hub",
+  "short_name": "Lern-Hub",
+  "description": "Offline-First Lern-App fuer IT-Systemelektroniker (SM-2 Karten, Quiz, Haeppchen & Pruefung).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0A1AE4",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

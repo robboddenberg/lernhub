@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1AE4">
+  <meta name="description" content="Offline-First Lern-App fuer IT-Systemelektroniker (SM-2 Karteikarten, Multiple-Choice-Quiz, Haeppchen-Methode & Pruefungssimulation).">
+  <title>IHK Lern-Hub</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6.5C2 5.1 3.1 4 4.5 4H10c1.1 0 2 .9 2 2v14c0-1.1-.9-2-2-2H4.5C3.1 18 2 16.9 2 15.5v-9Z"/>
+            <path d="M22 6.5C22 5.1 20.9 4 19.5 4H14c-1.1 0-2 .9-2 2v14c0-1.1.9-2 2-2h5.5c1.4 0 2.5-1.1 2.5-2.5v-9Z"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">IHK Lern-Hub</span>
+          <span class="brand-sub" id="offlineBadge">Offline bereit</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Hauptnavigation">
+        <button type="button" class="nav-btn is-active" data-tab="heute">Heute</button>
+        <button type="button" class="nav-btn" data-tab="karten">Karten</button>
+        <button type="button" class="nav-btn" data-tab="quiz">Quiz</button>
+        <button type="button" class="nav-btn" data-tab="haeppchen">Haeppchen</button>
+        <button type="button" class="nav-btn" data-tab="pruefung">Pruefung</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" id="focusToggleBtn" class="icon-pill" aria-pressed="false" title="ADHS-Fokus-Modus umschalten">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Fokus</span>
+        </button>
+        <button type="button" id="toolsOpenBtn" class="icon-btn" aria-label="Werkzeuge und Einstellungen oeffnen" title="Werkzeuge & Backup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" id="appMain" role="main">
+    <div id="loadingBanner" class="card loading-card">Lernpaket wird geladen...</div>
+    <section id="tab-heute" class="tab-panel is-active" aria-label="Heute"></section>
+    <section id="tab-karten" class="tab-panel" aria-label="Karteikarten"></section>
+    <section id="tab-quiz" class="tab-panel" aria-label="Multiple-Choice-Quiz"></section>
+    <section id="tab-haeppchen" class="tab-panel" aria-label="Haeppchen-Lernmodus"></section>
+    <section id="tab-pruefung" class="tab-panel" aria-label="Pruefung und Audio"></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-nav-btn is-active" data-tab="heute">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>
+      </svg>
+      <span>Heute</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="karten">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M7 9.5h10M7 13.5h6"/>
+      </svg>
+      <span>Karten</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+      </svg>
+      <span>Quiz</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="haeppchen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h10"/>
+      </svg>
+      <span>Haeppchen</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-tab="pruefung">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"/>
+        <path d="M12 9v4l2.5 1.5M9.5 3h5"/>
+      </svg>
+      <span>Pruefung</span>
+    </button>
+  </nav>
+
+  <div id="sheetBackdrop" class="sheet-backdrop" hidden></div>
+  <aside id="toolsSheet" class="tools-sheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle" hidden>
+    <div class="sheet-header">
+      <h2 id="toolsTitle">Werkzeuge & Backup</h2>
+      <button type="button" id="toolsCloseBtn" class="icon-btn" aria-label="Schliessen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="sheet-group">
+        <h3>Darstellung</h3>
+        <div class="sheet-row">
+          <div>
+            <strong>Nacht-Modus</strong>
+            <p class="muted">Augenschonende dunkle Oberflaeche</p>
+          </div>
+          <button type="button" id="themeToggleBtn" class="btn btn-secondary">Umschalten</button>
+        </div>
+        <div class="sheet-row">
+          <div>
+            <strong>Fokus-Modus (ADHS-freundlich)</strong>
+            <p class="muted">Reduziert Ansicht auf dein aktives Fokus-Fach</p>
+          </div>
+          <button type="button" id="focusSheetBtn" class="btn btn-secondary">Umschalten</button>
+        </div>
+      </div>
+
+      <div class="sheet-group">
+        <h3>Lernstand sichern & uebertragen</h3>
+        <p class="muted">Dein Lernstand liegt lokal auf diesem Geraet. Ueber Export und Import kannst du PC und Handy verlustfrei abgleichen.</p>
+        <div class="sheet-actions">
+          <button type="button" id="exportBackupBtn" class="btn btn-primary">Backup exportieren (.json)</button>
+          <label class="btn btn-secondary file-btn" for="importBackupInput">Backup importieren & mergen</label>
+          <input type="file" id="importBackupInput" accept="application/json,.json" hidden>
+        </div>
+        <p id="backupStatus" class="status-note" aria-live="polite"></p>
+      </div>
+
+      <div class="sheet-group">
+        <h3>App-Status</h3>
+        <dl class="meta-dl" id="appMetaDl"></dl>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./sm2.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
