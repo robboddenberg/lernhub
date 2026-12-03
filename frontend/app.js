@@ -596,7 +596,7 @@
     bindScopeBar(container);
     container.querySelector("#cardsSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
     container.querySelector("#cardPinBtn").addEventListener("click", () => {
-      handleToggleQuestionPin(current.question_id);
+      handleToggleTopicPool(current.topic_id, Boolean(current.is_longterm_pool));
     });
 
     const flipAction = () => {
@@ -804,7 +804,9 @@
     `;
 
     bindQuizFilterHandlers(container);
-    container.querySelector("#quizPinBtn").addEventListener("click", () => handleToggleQuestionPin(q.question_id));
+    container.querySelector("#quizPinBtn").addEventListener("click", () => {
+      handleToggleTopicPool(q.topic_id, Boolean(q.is_longterm_pool));
+    });
     container.querySelectorAll("[data-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const pos = Number(btn.getAttribute("data-opt"));
@@ -1547,13 +1549,16 @@
       savePrefs();
     });
 
-    document.getElementById("dailyGoalSelect").addEventListener("change", (e) => {
-      const val = Number(e.target.value);
-      state.progress.daily_goal = Number.isFinite(val) ? Math.min(100, Math.max(5, val)) : 20;
-      saveProgress();
-      renderHeute();
-      showToast(`Tagesziel auf ${state.progress.daily_goal} gesetzt.`);
-    });
+    const dailyGoalEl = document.getElementById("dailyGoalSelect");
+    if (dailyGoalEl) {
+      dailyGoalEl.addEventListener("change", (e) => {
+        const val = Number(e.target.value);
+        state.progress.daily_goal = Number.isFinite(val) ? Math.min(100, Math.max(5, val)) : 20;
+        saveProgress();
+        renderHeute();
+        showToast(`Tagesziel auf ${state.progress.daily_goal} gesetzt.`);
+      });
+    }
 
     document.getElementById("toolsOpenBtn").addEventListener("click", openToolsSheet);
     document.getElementById("toolsCloseBtn").addEventListener("click", closeToolsSheet);
