@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A1AE4">
-  <meta name="description" content="Offline-First Lern-App fuer IT-Systemelektroniker (SM-2 Karteikarten, Multiple-Choice-Quiz, Haeppchen-Methode & Pruefungssimulation).">
+  <meta name="description" content="Offline-First Lern-App fuer IT-Systemelektroniker (IHK-Langzeit-Wissenspool, SM-2 Karteikarten, Multiple-Choice-Quiz, Haeppchen-Methode & Pruefungssimulation).">
   <title>IHK Lern-Hub</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -31,7 +31,7 @@
         <button type="button" class="nav-btn is-active" data-tab="heute">Heute</button>
         <button type="button" class="nav-btn" data-tab="karten">Karten</button>
         <button type="button" class="nav-btn" data-tab="quiz">Quiz</button>
-        <button type="button" class="nav-btn" data-tab="haeppchen">Haeppchen</button>
+        <button type="button" class="nav-btn" data-tab="haeppchen">Wissenspool</button>
         <button type="button" class="nav-btn" data-tab="pruefung">Pruefung</button>
       </nav>
 
@@ -59,7 +59,7 @@
     <section id="tab-heute" class="tab-panel is-active" aria-label="Heute"></section>
     <section id="tab-karten" class="tab-panel" aria-label="Karteikarten"></section>
     <section id="tab-quiz" class="tab-panel" aria-label="Multiple-Choice-Quiz"></section>
-    <section id="tab-haeppchen" class="tab-panel" aria-label="Haeppchen-Lernmodus"></section>
+    <section id="tab-haeppchen" class="tab-panel" aria-label="Wissenspool und Haeppchen"></section>
     <section id="tab-pruefung" class="tab-panel" aria-label="Pruefung und Audio"></section>
   </main>
 
@@ -86,9 +86,9 @@
     </button>
     <button type="button" class="bottom-nav-btn" data-tab="haeppchen">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 6h16M4 12h16M4 18h10"/>
+        <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4-7 4V4.5Z"/>
       </svg>
-      <span>Haeppchen</span>
+      <span>Pool</span>
     </button>
     <button type="button" class="bottom-nav-btn" data-tab="pruefung">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -113,7 +113,7 @@
 
     <div class="sheet-body">
       <div class="sheet-group">
-        <h3>Darstellung</h3>
+        <h3>Darstellung & Tagesziel</h3>
         <div class="sheet-row">
           <div>
             <strong>Nacht-Modus</strong>
@@ -124,15 +124,27 @@
         <div class="sheet-row">
           <div>
             <strong>Fokus-Modus (ADHS-freundlich)</strong>
-            <p class="muted">Reduziert Ansicht auf dein aktives Fokus-Fach</p>
+            <p class="muted">Blendet Neben-KPIs und andere Faecher aus</p>
           </div>
           <button type="button" id="focusSheetBtn" class="btn btn-secondary">Umschalten</button>
+        </div>
+        <div class="sheet-row">
+          <div>
+            <strong>Tagesziel (Karten/Fragen)</strong>
+            <p class="muted">Wird auf dem Heute-Dashboard verfolgt</p>
+          </div>
+          <select id="dailyGoalSelect" class="select-input" aria-label="Tagesziel waehlen">
+            <option value="10">10 / Tag</option>
+            <option value="20">20 / Tag</option>
+            <option value="30">30 / Tag</option>
+            <option value="50">50 / Tag</option>
+          </select>
         </div>
       </div>
 
       <div class="sheet-group">
         <h3>Lernstand sichern & uebertragen</h3>
-        <p class="muted">Dein Lernstand liegt lokal auf diesem Geraet. Ueber Export und Import kannst du PC und Handy verlustfrei abgleichen.</p>
+        <p class="muted">Dein Lernstand inkl. gepinnter Pruefungsthemen liegt lokal auf diesem Geraet. Per Export & Import gleichst du PC und Handy verlustfrei ab.</p>
         <div class="sheet-actions">
           <button type="button" id="exportBackupBtn" class="btn btn-primary">Backup exportieren (.json)</button>
           <label class="btn btn-secondary file-btn" for="importBackupInput">Backup importieren & mergen</label>

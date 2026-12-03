@@ -1,5 +1,5 @@
 /* Offline-First Service Worker fuer IHK Lern-Hub v2 (GitHub Pages Subpath-tauglich) */
-const CACHE_NAME = "lernhub-v2-c67ad70a";
+const CACHE_NAME = "lernhub-v2-0a5c3207";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

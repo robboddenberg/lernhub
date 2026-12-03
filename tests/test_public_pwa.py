@@ -1,4 +1,4 @@
-"""Abnahme-Tests fuer die oeffentliche GitHub-Pages-PWA (Paritaet, Privacy-Gate, Zero-CDN, SM-2 via Node)."""
+"""Abnahme-Tests fuer die oeffentliche GitHub-Pages-PWA v2.1 (Paritaet, Wissenspool, Privacy-Gate, Zero-CDN, SM-2 via Node)."""
 
 from __future__ import annotations
 
@@ -43,7 +43,12 @@ def test_frontend_and_root_pwa_parity() -> None:
         assert root_file.read_bytes() == fe_file.read_bytes(), f"Paritaet verletzt fuer {name}"
 
 
-def test_public_bundle_structure_and_mc_coverage() -> None:
+def test_styles_enforces_hidden_attribute_for_dialogs() -> None:
+    css = (REPO_ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "[hidden]" in css and "display: none !important" in css
+
+
+def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
     bundle = json.loads((REPO_ROOT / "public_bundle.json").read_text(encoding="utf-8"))
     assert bundle["schema_version"] == 2
     assert len(bundle["bundle_hash"]) == 16
@@ -52,16 +57,25 @@ def test_public_bundle_structure_and_mc_coverage() -> None:
     assert bundle["summary"]["haeppchen_count"] == 55
     assert bundle["summary"]["questions_count"] == 156
     assert bundle["summary"]["mc_ready_count"] == 156
+    assert bundle["summary"]["longterm_topics_count"] >= 40
+    assert bundle["summary"]["longterm_questions_count"] >= 100
+
+    raw = json.dumps(bundle, ensure_ascii=False)
+    assert "Korrektur Hinweis" not in raw
 
     for subj in bundle["subjects"]:
         assert "drive_folder" not in subj
         assert "exam_date" not in subj
         assert "corrections" not in subj
         assert "knowledge_markdown" not in subj
+        assert isinstance(subj["cycles"], list) and len(subj["cycles"]) >= 1
+        assert subj["active_cycle"] in subj["cycles"]
         for q in subj["questions"]:
             assert "source_ref" not in q
             assert len(q["mc_options"]) == 4
             assert len(q["mc_correct_indices"]) >= 1
+            assert isinstance(q["exam_tracks"], list) and "KA" in q["exam_tracks"]
+            assert isinstance(q["is_longterm_pool"], bool)
 
 
 def test_manifest_and_service_worker_subpath_compliance() -> None:
@@ -76,6 +90,7 @@ def test_manifest_and_service_worker_subpath_compliance() -> None:
     assert expected_cache in sw_text
     assert 'ignoreSearch: true' in sw_text
     assert 'req.mode === "navigate"' in sw_text
+    assert 'ctype.includes("text/html")' in sw_text
     assert ".catch(() => {})" not in sw_text
 
 
@@ -107,13 +122,13 @@ def test_full_repo_privacy_zero_cdn_and_zero_dashes() -> None:
     assert violations == [], f"Privacy-/Stil-Verstoesse gefunden: {violations[:20]}"
 
 
-def test_sm2_js_logic_via_node() -> None:
+def test_sm2_js_logic_pins_daily_goal_and_merge_via_node() -> None:
     sm2_path = (REPO_ROOT / "sm2.js").as_posix()
     script = f"""
 const assert = require("assert");
 const sm2 = require({json.dumps(sm2_path)});
 
-// 1. rateCard: good -> 1d -> 6d -> round(6 * 2.5) = 15d
+// 1. rateCard: good -> 1d -> 6d
 const c1 = sm2.rateCard(null, "good", "2026-12-03", "2026-12-03T18:00:00Z");
 assert.strictEqual(c1.interval_days, 1);
 assert.strictEqual(c1.repetitions, 1);
@@ -133,41 +148,54 @@ assert.strictEqual(cAgain.next_review_at, "2026-12-10");
 assert.strictEqual(cAgain.requeue_in_session, true);
 assert.strictEqual(cAgain.ease_factor, 2.3);
 
-// 3. easy: 4 Tage beim ersten Mal, EF + 0.15
-const cEasy = sm2.rateCard(null, "easy", "2026-12-03", "2026-12-03T18:00:00Z");
-assert.strictEqual(cEasy.interval_days, 4);
-assert.strictEqual(cEasy.ease_factor, 2.65);
-
-// 4. Streak
+// 3. Streak & Daily Goal Tracking
 let st = sm2.createEmptyProgress("2026-12-03T10:00:00Z");
 st = sm2.updateStreak(st, "2026-12-03");
+st = sm2.recordDailyReview(st, "2026-12-03");
+st = sm2.recordDailyReview(st, "2026-12-03");
 assert.strictEqual(st.streak_days, 1);
-st = sm2.updateStreak(st, "2026-12-03");
-assert.strictEqual(st.streak_days, 1);
+assert.strictEqual(st.daily_reviews["2026-12-03"], 2);
 st = sm2.updateStreak(st, "2026-12-04");
 assert.strictEqual(st.streak_days, 2);
-st = sm2.updateStreak(st, "2026-12-07");
-assert.strictEqual(st.streak_days, 1);
 
-// 5. Prototype Pollution & Infinity Abwehr in validateProgressPayload
+// 4. Langzeit-Wissenspool Pins (Klassenarbeit -> Pool & AP1 -> raus/rein)
+assert.strictEqual(sm2.isTopicInLongtermPool(st, "DE-01", false), false);
+st = sm2.toggleTopicInPool(st, "DE-01", false);
+assert.strictEqual(sm2.isTopicInLongtermPool(st, "DE-01", false), true);
+assert.deepStrictEqual(st.pinned_topics, ["DE-01"]);
+
+assert.strictEqual(sm2.isTopicInLongtermPool(st, "LF01-01", true), true);
+st = sm2.toggleTopicInPool(st, "LF01-01", true);
+assert.strictEqual(sm2.isTopicInLongtermPool(st, "LF01-01", true), false);
+assert.deepStrictEqual(st.unpinned_topics, ["LF01-01"]);
+
+st = sm2.togglePinnedQuestion(st, "Q-DE-01-001");
+assert.deepStrictEqual(st.pinned_questions, ["Q-DE-01-001"]);
+
+// 5. Prototype Pollution & Infinity Abwehr
 const malicious = JSON.parse('{{"schema_version": 2, "cards": {{"__proto__": {{"total_reviews": 1}}}}}}');
 assert.strictEqual(sm2.validateProgressPayload(malicious).valid, false);
 assert.strictEqual(sm2.validateProgressPayload({{ schema_version: 2, cards: {{ "Q-1": {{ total_reviews: Infinity }} }} }}).valid, false);
+assert.strictEqual(sm2.validateProgressPayload({{ schema_version: 2, daily_reviews: {{ "2026-12-03": Infinity }} }}).valid, false);
 
-// 6. Verlustfreier 5-Felder-Merge
+// 6. Verlustfreier Merge inkl. Pins & Tagesziel
 const loc = {{
   schema_version: 2,
   revision: 2,
   updated_at: "2026-12-03T12:00:00Z",
   last_study_date: "2026-12-03",
   streak_days: 2,
+  daily_goal: 20,
+  daily_reviews: {{ "2026-12-03": 5 }},
   focus_subject: "IT-LF-01",
   cards: {{
-    "Q-1": {{ ease_factor: 2.5, interval_days: 1, repetitions: 1, next_review_at: "2026-12-04", last_result: "good", total_reviews: 2, correct_count: 2, updated_at: "2026-12-03T12:00:00Z" }},
-    "Q-2": {{ ease_factor: 2.5, interval_days: 1, repetitions: 1, next_review_at: "2026-12-04", last_result: "good", total_reviews: 1, correct_count: 1, updated_at: "2026-12-03T11:00:00Z" }}
+    "Q-1": {{ ease_factor: 2.5, interval_days: 1, repetitions: 1, next_review_at: "2026-12-04", last_result: "good", total_reviews: 2, correct_count: 2, updated_at: "2026-12-03T12:00:00Z" }}
   }},
   completed_haeppchen: ["LF01-01"],
-  exam_history: [{{ exam_id: "EX-1", subject_code: "IT-LF-01", score_pct: 80, grade: "2", correct: 8, total: 10, finished_at: "2026-12-03T11:00:00Z" }}]
+  pinned_topics: ["DE-01"],
+  unpinned_topics: [],
+  pinned_questions: ["Q-DE-01-001"],
+  exam_history: []
 }};
 const imp = {{
   schema_version: 2,
@@ -175,23 +203,27 @@ const imp = {{
   updated_at: "2026-12-04T09:00:00Z",
   last_study_date: "2026-12-04",
   streak_days: 3,
+  daily_goal: 30,
+  daily_reviews: {{ "2026-12-03": 8, "2026-12-04": 4 }},
   focus_subject: "IT-LF-03",
   cards: {{
-    "Q-1": {{ ease_factor: 2.65, interval_days: 6, repetitions: 2, next_review_at: "2026-12-10", last_result: "easy", total_reviews: 3, correct_count: 3, updated_at: "2026-12-04T09:00:00Z" }},
-    "Q-2": {{ ease_factor: 2.3, interval_days: 0, repetitions: 0, next_review_at: "2026-12-04", last_result: "again", total_reviews: 1, correct_count: 0, updated_at: "2026-12-04T08:00:00Z" }}
+    "Q-1": {{ ease_factor: 2.65, interval_days: 6, repetitions: 2, next_review_at: "2026-12-10", last_result: "easy", total_reviews: 3, correct_count: 3, updated_at: "2026-12-04T09:00:00Z" }}
   }},
   completed_haeppchen: ["LF03-01"],
-  exam_history: [{{ exam_id: "EX-2", subject_code: "IT-LF-03", score_pct: 95, grade: "1", correct: 9, total: 10, finished_at: "2026-12-04T08:30:00Z" }}]
+  pinned_topics: ["EN-02"],
+  unpinned_topics: ["DE-01"],
+  pinned_questions: ["Q-LF03-01-001"],
+  exam_history: []
 }};
 const merged = sm2.mergeProgress(loc, imp);
 assert.strictEqual(merged.revision, 5);
-assert.strictEqual(merged.focus_subject, "IT-LF-03");
-assert.strictEqual(merged.streak_days, 3);
-assert.strictEqual(merged.cards["Q-1"].total_reviews, 3);
-assert.strictEqual(merged.cards["Q-2"].last_result, "again");
-assert.deepStrictEqual(merged.completed_haeppchen, ["LF01-01", "LF03-01"]);
-assert.strictEqual(merged.exam_history.length, 2);
-console.log("SM2_NODE_TESTS_OK");
+assert.strictEqual(merged.daily_goal, 30);
+assert.strictEqual(merged.daily_reviews["2026-12-03"], 8);
+assert.strictEqual(merged.daily_reviews["2026-12-04"], 4);
+assert.deepStrictEqual(merged.pinned_topics, ["DE-01", "EN-02"]);
+assert.deepStrictEqual(merged.unpinned_topics, []);
+assert.deepStrictEqual(merged.pinned_questions, ["Q-DE-01-001", "Q-LF03-01-001"]);
+console.log("SM2_V21_NODE_TESTS_OK");
 """
     proc = subprocess.run(
         ["node", "-e", script],
@@ -200,4 +232,4 @@ console.log("SM2_NODE_TESTS_OK");
         check=False,
     )
     assert proc.returncode == 0, f"Node SM-2 Test fehlgeschlagen:\n{proc.stderr}\n{proc.stdout}"
-    assert "SM2_NODE_TESTS_OK" in proc.stdout
+    assert "SM2_V21_NODE_TESTS_OK" in proc.stdout

@@ -1,9 +1,10 @@
 # SESSION-STATE: IHK Lern-Hub (Public PWA)
 
 - **Stand:** 2026-12-03
-- **Version:** v2.0 (Offline-First Static PWA fuer GitHub Pages)
+- **Version:** v2.1 (IHK-Langzeit-Wissenspool, Formelsammlung, Rechenweg-Aufdecker, Tagesziel & Phase-5-UI-Fix)
 - **Live-URL:** `https://robboddenberg.github.io/lernhub/`
-- **Erledigt:**
-  - Komplette Offline-First PWA (`index.html`, `styles.css`, `sm2.js`, `app.js`, `manifest.json`, `sw.js`, `icon.svg`, `public_bundle.json`) in `frontend/` und 1:1 im Root gespiegelt.
-  - Datenstand: `10` Faecher, `55` Themen / Haeppchen, `156/156` Multiple-Choice- & Karteikarten-Fragen (`bundle_hash: c67ad70a13262bd8`, `cache_name: lernhub-v2-c67ad70a`).
-  - Qualitaet & Security: `5 passed` in `tests/test_public_pwa.py` (inkl. `node`-Tests fuer `sm2.js`), Zero-CDN, Zero-Dash, Adversarial Security Audit bestanden (`0` Privacy-Treffer).
+- **Erledigt (v2.1):**
+  - Kritischer Phase-5-Browser-Bug behoben: `[hidden] { display: none !important; }` in `styles.css` (Werkzeuge-Sheet beim Start sauber geschlossen), `> Korrektur Hinweis :`-Fragment aus Haeppchen entfernt.
+  - Multi-Zyklus-Wissenspool: `40` automatische IHK-Langzeit-Themen (`AP1`/`AP2`, `104` Fragen) + 1-Klick-Pinning fuer beliebige Themen & Fragen (`pinned_topics`, `unpinned_topics`, `pinned_questions`), nahtlos ueber `KA01`, `KA02`, ... hinweg.
+  - Neue v2.1 Lern-Features: Schritt-fuer-Schritt-Rechenweg & Hinweise in Karten/Quiz/Pruefung, Volltextsuche & kompakte Formelsammlung, Tagesziel & Beherrschungsstatistik, konfigurierbare Pruefung (`10`/`20`/`30` Fragen) mit Themen-Schwaechenanalyse, Quiz-Tastatur-Shortcuts & mobile Swipe-Geste.
+  - Qualitaet & Security: `6 passed` in `tests/test_public_pwa.py` (inkl. `node`-Tests fuer `sm2.js` v2.1), Zero-CDN, Zero-Dash, `0` Privacy-Treffer ueber das gesamte Repo inkl. `tests/`.

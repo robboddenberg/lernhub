@@ -1,4 +1,4 @@
-/* SM-2 Spaced Repetition, Streak-Logik & verlustfreier Backup-Merge fuer IHK Lern-Hub v2 */
+/* SM-2 Spaced Repetition, Langzeit-Wissenspool-Pins, Tagesziel & verlustfreier Backup-Merge fuer IHK Lern-Hub v2.1 */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
@@ -43,9 +43,14 @@
       updated_at: ts,
       last_study_date: "",
       streak_days: 0,
+      daily_goal: 20,
+      daily_reviews: {},
       focus_subject: "",
       cards: {},
       completed_haeppchen: [],
+      pinned_topics: [],
+      unpinned_topics: [],
+      pinned_questions: [],
       exam_history: [],
     };
   }
@@ -153,6 +158,85 @@
   }
 
   /**
+   * Zaehlt eine abgeschlossene Lerneinheit fuer das Tagesziel hoch (haelt max. 30 Tage).
+   */
+  function recordDailyReview(state, todayIso) {
+    if (!isValidIsoDate(todayIso)) {
+      throw new Error("Ungueltiges ISO-Datum fuer Tagesziel: " + todayIso);
+    }
+    const prevMap = (state && state.daily_reviews && typeof state.daily_reviews === "object")
+      ? state.daily_reviews
+      : {};
+    const nextMap = Object.create(null);
+    for (const k of Object.keys(prevMap)) {
+      if (isValidIsoDate(k) && !FORBIDDEN_KEYS.has(k)) {
+        const val = Math.max(0, Math.floor(Number(prevMap[k]) || 0));
+        if (val > 0) nextMap[k] = val;
+      }
+    }
+    nextMap[todayIso] = (nextMap[todayIso] || 0) + 1;
+    const sortedDates = Object.keys(nextMap).sort().slice(-30);
+    const trimmed = {};
+    for (const d of sortedDates) {
+      trimmed[d] = nextMap[d];
+    }
+    return Object.assign({}, state, { daily_reviews: trimmed });
+  }
+
+  /**
+   * Prueft, ob ein Thema im persoenlichen IHK-Langzeit-Wissenspool enthalten ist.
+   */
+  function isTopicInLongtermPool(state, topicId, defaultIsLongterm) {
+    const tid = String(topicId || "");
+    if (!tid) return Boolean(defaultIsLongterm);
+    const pinned = Array.isArray(state && state.pinned_topics) ? state.pinned_topics : [];
+    const unpinned = Array.isArray(state && state.unpinned_topics) ? state.unpinned_topics : [];
+    if (pinned.includes(tid)) return true;
+    if (unpinned.includes(tid)) return false;
+    return Boolean(defaultIsLongterm);
+  }
+
+  /**
+   * Schaltet ein Thema manuell in den oder aus dem Langzeit-Wissenspool.
+   */
+  function toggleTopicInPool(state, topicId, defaultIsLongterm) {
+    const tid = String(topicId || "");
+    if (!tid) return state;
+    const pinned = new Set(Array.isArray(state.pinned_topics) ? state.pinned_topics.map(String) : []);
+    const unpinned = new Set(Array.isArray(state.unpinned_topics) ? state.unpinned_topics.map(String) : []);
+    const currentlyIn = isTopicInLongtermPool(state, tid, defaultIsLongterm);
+
+    if (currentlyIn) {
+      pinned.delete(tid);
+      if (defaultIsLongterm) unpinned.add(tid);
+      else unpinned.delete(tid);
+    } else {
+      unpinned.delete(tid);
+      if (!defaultIsLongterm) pinned.add(tid);
+      else pinned.delete(tid);
+    }
+
+    return Object.assign({}, state, {
+      pinned_topics: Array.from(pinned).sort(),
+      unpinned_topics: Array.from(unpinned).sort(),
+    });
+  }
+
+  /**
+   * Schaltet eine einzelne Frage als persoenlichen Pruefungsschwerpunkt an/aus.
+   */
+  function togglePinnedQuestion(state, questionId) {
+    const qid = String(questionId || "");
+    if (!qid) return state;
+    const pinned = new Set(Array.isArray(state.pinned_questions) ? state.pinned_questions.map(String) : []);
+    if (pinned.has(qid)) pinned.delete(qid);
+    else pinned.add(qid);
+    return Object.assign({}, state, {
+      pinned_questions: Array.from(pinned).sort(),
+    });
+  }
+
+  /**
    * Prueft ein importiertes Progress-JSON strikt auf Schema v2 und schuetzt vor Prototype Pollution.
    */
   function validateProgressPayload(raw) {
@@ -184,11 +268,26 @@
         }
       }
     }
-    if (raw.completed_haeppchen !== undefined && !Array.isArray(raw.completed_haeppchen)) {
-      errors.push("completed_haeppchen muss eine Liste sein.");
+    for (const arrField of ["completed_haeppchen", "pinned_topics", "unpinned_topics", "pinned_questions", "exam_history"]) {
+      if (raw[arrField] !== undefined && !Array.isArray(raw[arrField])) {
+        errors.push(arrField + " muss eine Liste sein.");
+      }
     }
-    if (raw.exam_history !== undefined && !Array.isArray(raw.exam_history)) {
-      errors.push("exam_history muss eine Liste sein.");
+    if (raw.daily_reviews !== undefined) {
+      if (typeof raw.daily_reviews !== "object" || raw.daily_reviews === null || Array.isArray(raw.daily_reviews)) {
+        errors.push("daily_reviews muss ein Objekt sein.");
+      } else {
+        for (const k of Object.keys(raw.daily_reviews)) {
+          if (FORBIDDEN_KEYS.has(k) || !isValidIsoDate(k)) {
+            errors.push("Ungueltiger Datumsschluessel in daily_reviews: " + k);
+          } else {
+            const v = raw.daily_reviews[k];
+            if (typeof v !== "number" || !Number.isFinite(v) || v < 0) {
+              errors.push("Ungueltiger Wert in daily_reviews fuer " + k);
+            }
+          }
+        }
+      }
     }
     if (raw.last_study_date && !isValidIsoDate(raw.last_study_date)) {
       errors.push("last_study_date muss YYYY-MM-DD sein.");
@@ -197,20 +296,38 @@
   }
 
   function _sanitizeCard(c) {
+    const rev = Number(c.total_reviews);
+    const corr = Number(c.correct_count);
+    const inter = Number(c.interval_days);
+    const reps = Number(c.repetitions);
     return {
       ease_factor: Number.isFinite(Number(c.ease_factor)) ? round2(Math.min(3.0, Math.max(1.3, Number(c.ease_factor)))) : 2.5,
-      interval_days: Math.max(0, Math.floor(Number(c.interval_days) || 0)),
-      repetitions: Math.max(0, Math.floor(Number(c.repetitions) || 0)),
+      interval_days: Number.isFinite(inter) ? Math.max(0, Math.floor(inter)) : 0,
+      repetitions: Number.isFinite(reps) ? Math.max(0, Math.floor(reps)) : 0,
       next_review_at: isValidIsoDate(c.next_review_at) ? c.next_review_at : "",
       last_result: VALID_RATINGS.has(c.last_result) ? c.last_result : "",
-      total_reviews: Math.max(0, Math.floor(Number(c.total_reviews) || 0)),
-      correct_count: Math.max(0, Math.floor(Number(c.correct_count) || 0)),
+      total_reviews: Number.isFinite(rev) ? Math.max(0, Math.floor(rev)) : 0,
+      correct_count: Number.isFinite(corr) ? Math.max(0, Math.floor(corr)) : 0,
       updated_at: typeof c.updated_at === "string" ? c.updated_at : "",
     };
   }
 
+  function _cleanStringArray(arr) {
+    if (!Array.isArray(arr)) return [];
+    return Array.from(new Set(arr.map((x) => String(x || "").trim()).filter(Boolean))).sort();
+  }
+
   /**
-   * Deterministischer, verlustfreier Merge fuer alle 5 State-Bereiche.
+   * Bereinigt einen geladenen Progress-State (Defense-in-Depth auch fuer localStorage).
+   */
+  function sanitizeProgressState(raw) {
+    const check = validateProgressPayload(raw);
+    if (!check.valid) return createEmptyProgress();
+    return mergeProgress(createEmptyProgress("1970-01-01T00:00:00Z"), raw);
+  }
+
+  /**
+   * Deterministischer, verlustfreier Merge fuer alle State-Bereiche (inkl. Wissenspool-Pins & Tagesziel).
    */
   function mergeProgress(localState, importedState) {
     const validation = validateProgressPayload(importedState);
@@ -248,12 +365,14 @@
       }
     }
 
-    // 2. completed_haeppchen: sortierte Vereinigungsmenge
-    const haeppchenSet = new Set([
-      ...(Array.isArray(loc.completed_haeppchen) ? loc.completed_haeppchen : []),
-      ...(Array.isArray(imp.completed_haeppchen) ? imp.completed_haeppchen : []),
-    ].map(String).filter(Boolean));
-    const mergedHaeppchen = Array.from(haeppchenSet).sort();
+    // 2. Listen (Haeppchen & Wissenspool-Pins): sortierte Vereinigungsmengen
+    const mergedHaeppchen = _cleanStringArray([...(loc.completed_haeppchen || []), ...(imp.completed_haeppchen || [])]);
+    const mergedPinnedTopics = _cleanStringArray([...(loc.pinned_topics || []), ...(imp.pinned_topics || [])]);
+    const mergedPinnedQuestions = _cleanStringArray([...(loc.pinned_questions || []), ...(imp.pinned_questions || [])]);
+    // unpinned_topics: nur beibehalten, wenn nicht gleichzeitig gepinnt
+    const pinnedSet = new Set(mergedPinnedTopics);
+    const mergedUnpinnedTopics = _cleanStringArray([...(loc.unpinned_topics || []), ...(imp.unpinned_topics || [])])
+      .filter((t) => !pinnedSet.has(t));
 
     // 3. exam_history: Union nach exam_id, absteigend nach finished_at, max 100
     const examMap = new Map();
@@ -262,13 +381,16 @@
       const eid = String(item.exam_id);
       const prev = examMap.get(eid);
       if (!prev || String(item.finished_at || "") >= String(prev.finished_at || "")) {
+        const pct = Number(item.score_pct);
+        const corr = Number(item.correct);
+        const tot = Number(item.total);
         examMap.set(eid, {
           exam_id: eid,
           subject_code: String(item.subject_code || ""),
-          score_pct: Number(item.score_pct) || 0,
+          score_pct: Number.isFinite(pct) ? pct : 0,
           grade: String(item.grade || ""),
-          correct: Number(item.correct) || 0,
-          total: Number(item.total) || 0,
+          correct: Number.isFinite(corr) ? corr : 0,
+          total: Number.isFinite(tot) ? tot : 0,
           finished_at: String(item.finished_at || ""),
         });
       }
@@ -277,7 +399,22 @@
       .sort((a, b) => String(b.finished_at).localeCompare(String(a.finished_at)))
       .slice(0, 100);
 
-    // 4. streak_days / last_study_date
+    // 4. daily_reviews: pro Datum max(local, imported), max 30 Tage
+    const dailyMap = Object.create(null);
+    for (const src of [loc.daily_reviews || {}, imp.daily_reviews || {}]) {
+      for (const d of Object.keys(src)) {
+        if (!isValidIsoDate(d) || FORBIDDEN_KEYS.has(d)) continue;
+        const n = Number(src[d]);
+        if (!Number.isFinite(n) || n <= 0) continue;
+        dailyMap[d] = Math.max(dailyMap[d] || 0, Math.floor(n));
+      }
+    }
+    const mergedDaily = {};
+    for (const d of Object.keys(dailyMap).sort().slice(-30)) {
+      mergedDaily[d] = dailyMap[d];
+    }
+
+    // 5. streak_days / last_study_date
     const dLoc = String(loc.last_study_date || "");
     const dImp = String(imp.last_study_date || "");
     let mergedLastDate = dLoc;
@@ -289,10 +426,15 @@
       mergedStreak = Math.max(mergedStreak, Math.max(0, Math.floor(Number(imp.streak_days) || 0)));
     }
 
-    // 5. focus_subject & revision
+    // 6. focus_subject, daily_goal & revision
     const uLoc = String(loc.updated_at || "");
     const uImp = String(imp.updated_at || "");
-    const mergedFocus = uImp > uLoc ? String(imp.focus_subject || loc.focus_subject || "") : String(loc.focus_subject || imp.focus_subject || "");
+    const impNewer = uImp > uLoc;
+    const mergedFocus = impNewer
+      ? String(imp.focus_subject || loc.focus_subject || "")
+      : String(loc.focus_subject || imp.focus_subject || "");
+    const rawGoal = Number(impNewer ? (imp.daily_goal || loc.daily_goal || 20) : (loc.daily_goal || imp.daily_goal || 20));
+    const mergedGoal = Number.isFinite(rawGoal) ? Math.min(100, Math.max(5, Math.floor(rawGoal))) : 20;
     const mergedRevision = Math.max(Number(loc.revision) || 1, Number(imp.revision) || 1) + 1;
 
     return {
@@ -301,9 +443,14 @@
       updated_at: new Date().toISOString(),
       last_study_date: mergedLastDate,
       streak_days: mergedStreak,
+      daily_goal: mergedGoal,
+      daily_reviews: mergedDaily,
       focus_subject: mergedFocus,
       cards: Object.assign({}, mergedCards),
       completed_haeppchen: mergedHaeppchen,
+      pinned_topics: mergedPinnedTopics,
+      unpinned_topics: mergedUnpinnedTopics,
+      pinned_questions: mergedPinnedQuestions,
       exam_history: mergedExams,
     };
   }
@@ -314,7 +461,12 @@
     createEmptyProgress,
     rateCard,
     updateStreak,
+    recordDailyReview,
+    isTopicInLongtermPool,
+    toggleTopicInPool,
+    togglePinnedQuestion,
     validateProgressPayload,
+    sanitizeProgressState,
     mergeProgress,
   };
 });

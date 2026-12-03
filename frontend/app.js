@@ -1,4 +1,4 @@
-/* IHK Lern-Hub v2: Offline-First PWA Controller (Heute, Karten, Quiz, Haeppchen, Pruefung & Audio) */
+/* IHK Lern-Hub v2.1: Offline-First PWA Controller (Langzeit-Wissenspool, SM-2, Quiz, Haeppchen, Formeln, Pruefung & Audio) */
 (function () {
   "use strict";
 
@@ -6,29 +6,40 @@
   const PREFS_KEY = "lernhub_v2_prefs";
   const SM2 = window.LernHubSM2;
 
+  const BOOKMARK_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4-7 4V4.5Z"/>' +
+    "</svg>";
+
   const state = {
     bundle: null,
     progress: null,
     prefs: { theme: "light", focusMode: false },
     activeTab: "heute",
     selectedSubjectCode: "",
+    // Lernbereich: "block" (aktueller Block im Fach) | "subject" (alle Bloecke im Fach) | "longterm" (IHK-Pruefungspool AP1/AP2 + Gepinnt)
+    studyScope: "block",
     // Karten-Session
     cardQueue: [],
     cardIndex: 0,
     cardFlipped: false,
-    cardRatedToday: 0,
     // Quiz-Session
-    quizMode: "subject", // "subject" | "weak" | "ap1"
+    quizMode: "scope", // "scope" | "longterm" | "weak" | "ap1"
     quizQueue: [],
     quizIndex: 0,
     quizShuffled: null,
     quizSelected: new Set(),
     quizSubmitted: false,
     quizScore: { correct: 0, total: 0 },
-    // Haeppchen-Session
+    // Wissenspool & Haeppchen
+    poolView: "haeppchen", // "haeppchen" | "formulas"
+    poolFilterLongtermOnly: false,
+    poolSearch: "",
     haeppchenIndex: 0,
     haeppchenRevealed: false,
     // Pruefung & Audio
+    examSource: "subject", // "subject" | "longterm" | "all"
+    examCount: 10,
     exam: null,
     examTimerId: null,
     audioPlaying: false,
@@ -102,7 +113,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (raw && SM2.validateProgressPayload(raw).valid) {
-        state.progress = raw;
+        state.progress = SM2.sanitizeProgressState(raw);
         return;
       }
     } catch (_) {
@@ -131,10 +142,67 @@
     const out = [];
     for (const subj of getSubjects()) {
       for (const q of subj.questions || []) {
-        out.push(Object.assign({ _subject_code: subj.subject_code, _subject_short: subj.short_title }, q));
+        out.push(
+          Object.assign(
+            {
+              _subject_code: subj.subject_code,
+              _subject_short: subj.short_title,
+              _active_cycle: subj.active_cycle || "KA01",
+            },
+            q
+          )
+        );
       }
     }
     return out;
+  }
+
+  function getAllHaeppchen() {
+    const out = [];
+    for (const subj of getSubjects()) {
+      for (const h of subj.haeppchen || []) {
+        out.push(
+          Object.assign(
+            {
+              _subject_code: subj.subject_code,
+              _subject_short: subj.short_title,
+              _active_cycle: subj.active_cycle || "KA01",
+            },
+            h
+          )
+        );
+      }
+    }
+    return out;
+  }
+
+  function isQuestionInLongtermPool(q) {
+    if (!q) return false;
+    const pinnedQs = state.progress.pinned_questions || [];
+    if (pinnedQs.includes(q.question_id)) return true;
+    return SM2.isTopicInLongtermPool(state.progress, q.topic_id, Boolean(q.is_longterm_pool));
+  }
+
+  function isHaeppchenInLongtermPool(h) {
+    if (!h) return false;
+    return SM2.isTopicInLongtermPool(state.progress, h.haeppchen_id, Boolean(h.is_longterm_pool));
+  }
+
+  function getQuestionsForCurrentScope() {
+    const active = getActiveSubject();
+    if (!active) return [];
+    if (state.studyScope === "longterm") {
+      return getAllQuestions().filter((q) => isQuestionInLongtermPool(q));
+    }
+    const subjQs = (active.questions || []).map((q) =>
+      Object.assign({ _subject_code: active.subject_code, _subject_short: active.short_title }, q)
+    );
+    if (state.studyScope === "block") {
+      const curCycle = active.active_cycle || "KA01";
+      const inBlock = subjQs.filter((q) => (q.cycle || "KA01") === curCycle);
+      return inBlock.length ? inBlock : subjQs;
+    }
+    return subjQs;
   }
 
   function isCardDue(qid) {
@@ -149,11 +217,8 @@
     return c.last_result === "again" || c.last_result === "hard" || (c.total_reviews > 0 && c.correct_count / c.total_reviews < 0.7);
   }
 
-  function getDueQuestions(subjectCode) {
-    const qs = subjectCode
-      ? (getSubjects().find((s) => s.subject_code === subjectCode)?.questions || [])
-      : getAllQuestions();
-    return qs.filter((q) => isCardDue(q.question_id));
+  function getDueQuestions(list) {
+    return (list || []).filter((q) => isCardDue(q.question_id));
   }
 
   function selectSubject(subjectCode) {
@@ -164,6 +229,31 @@
     initQuizSession();
     state.haeppchenIndex = 0;
     state.haeppchenRevealed = false;
+    renderAll();
+  }
+
+  function setStudyScope(scope) {
+    state.studyScope = scope;
+    initCardSession();
+    initQuizSession();
+    state.haeppchenIndex = 0;
+    state.haeppchenRevealed = false;
+    renderAll();
+  }
+
+  function handleToggleTopicPool(topicId, defaultLongterm) {
+    const wasIn = SM2.isTopicInLongtermPool(state.progress, topicId, Boolean(defaultLongterm));
+    state.progress = SM2.toggleTopicInPool(state.progress, topicId, Boolean(defaultLongterm));
+    saveProgress();
+    showToast(wasIn ? "Thema aus Pruefungspool entfernt." : "Thema in den IHK-Pruefungspool aufgenommen.");
+    renderAll();
+  }
+
+  function handleToggleQuestionPin(questionId) {
+    const wasPinned = (state.progress.pinned_questions || []).includes(questionId);
+    state.progress = SM2.togglePinnedQuestion(state.progress, questionId);
+    saveProgress();
+    showToast(wasPinned ? "Fragen-Pin entfernt." : "Frage dauerhaft in den Pruefungspool gepinnt.");
     renderAll();
   }
 
@@ -181,6 +271,24 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function renderScopeBar(active) {
+    const longtermCount = getAllQuestions().filter((q) => isQuestionInLongtermPool(q)).length;
+    const blockLabel = active ? `Aktueller Block (${active.active_cycle || "KA01"})` : "Aktueller Block";
+    return `
+      <div class="scope-bar" role="group" aria-label="Lernbereich waehlen">
+        <button type="button" class="chip ${state.studyScope === "block" ? "is-active" : ""}" data-scope="block">${escapeHtml(blockLabel)}</button>
+        <button type="button" class="chip ${state.studyScope === "subject" ? "is-active" : ""}" data-scope="subject">Gesamtes Fach</button>
+        <button type="button" class="chip ${state.studyScope === "longterm" ? "is-active" : ""}" data-scope="longterm">IHK-Pruefungspool (${longtermCount})</button>
+      </div>
+    `;
+  }
+
+  function bindScopeBar(container) {
+    container.querySelectorAll("[data-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => setStudyScope(btn.getAttribute("data-scope")));
+    });
+  }
+
   /* ===================== TAB 1: HEUTE ===================== */
   function renderHeute() {
     const container = document.getElementById("tab-heute");
@@ -188,29 +296,48 @@
     if (!container || !active) return;
 
     const allQs = getAllQuestions();
-    const totalCount = allQs.length;
-    const learnedCount = allQs.filter((q) => {
+    const totalCount = allQs.length || 1;
+    let safeCount = 0;
+    let learningCount = 0;
+    let weakCount = 0;
+    let totalReviewsAll = 0;
+    let totalCorrectAll = 0;
+
+    for (const q of allQs) {
       const c = state.progress.cards[q.question_id];
-      return c && c.repetitions >= 1;
-    }).length;
-    const pct = totalCount ? Math.round((learnedCount / totalCount) * 100) : 0;
+      if (!c) continue;
+      totalReviewsAll += Number(c.total_reviews) || 0;
+      totalCorrectAll += Number(c.correct_count) || 0;
+      if (isCardWeak(q.question_id)) weakCount += 1;
+      else if ((Number(c.interval_days) || 0) >= 6) safeCount += 1;
+      else if ((Number(c.repetitions) || 0) >= 1) learningCount += 1;
+    }
+
+    const masteredCount = safeCount + learningCount;
+    const pct = Math.round((masteredCount / totalCount) * 100);
     const radius = 32;
     const circ = 2 * Math.PI * radius;
     const offset = circ - (pct / 100) * circ;
 
-    const dueFocus = getDueQuestions(active.subject_code).length;
-    const dueAll = getDueQuestions("").length;
+    const scopeQs = getQuestionsForCurrentScope();
+    const dueScope = getDueQuestions(scopeQs).length;
+    const todayDone = Number((state.progress.daily_reviews || {})[todayIso()]) || 0;
+    const dailyGoal = Number(state.progress.daily_goal) || 20;
+    const dailyPct = Math.min(100, Math.round((todayDone / dailyGoal) * 100));
     const haeppchenDone = (state.progress.completed_haeppchen || []).length;
-    const totalHaeppchen = state.bundle.summary.haeppchen_count || 0;
+    const totalHaeppchen = Number(state.bundle.summary.haeppchen_count) || 0;
+    const longtermPoolTopics = getAllHaeppchen().filter((h) => isHaeppchenInLongtermPool(h)).length;
+    const accuracyPct = totalReviewsAll > 0 ? Math.round((totalCorrectAll / totalReviewsAll) * 100) : 0;
 
     const subjectCardsHtml = getSubjects()
       .map((s) => {
-        const sDue = getDueQuestions(s.subject_code).length;
+        const sDue = getDueQuestions(s.questions || []).length;
         const sLearned = (s.questions || []).filter((q) => {
           const c = state.progress.cards[q.question_id];
-          return c && c.repetitions >= 1;
+          return c && Number(c.repetitions) >= 1;
         }).length;
         const sPct = s.questions_count ? Math.round((sLearned / s.questions_count) * 100) : 0;
+        const sPool = (s.haeppchen || []).filter((h) => isHaeppchenInLongtermPool(h)).length;
         const isFocus = s.subject_code === active.subject_code;
         return `
           <button type="button" class="subject-card ${isFocus ? "is-focus" : ""}" data-select-subject="${escapeHtml(s.subject_code)}">
@@ -219,9 +346,9 @@
               <span class="badge ${sDue > 0 ? "badge-accent" : "badge-success"} num">${sDue} faellig</span>
             </div>
             <p class="muted">${escapeHtml(s.description)}</p>
-            <div class="btn-row" style="margin-top:10px">
-              <span class="badge num">${s.questions_count} Fragen</span>
-              <span class="badge num">${s.haeppchen_count} Haeppchen</span>
+            <div class="badge-row" style="margin-top:10px">
+              <span class="badge num">${Number(s.questions_count)} Fragen</span>
+              <span class="badge num">${sPool}/${Number(s.haeppchen_count)} im Pruefungspool</span>
               ${s.no_calculator ? '<span class="badge badge-warn">Ohne TR</span>' : ""}
             </div>
             <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:${sPct}%"></div></div>
@@ -230,13 +357,20 @@
       })
       .join("");
 
+    const scopeTitle =
+      state.studyScope === "longterm"
+        ? "IHK-Pruefungspool (AP1/AP2 + Gepinnt)"
+        : state.studyScope === "subject"
+        ? `Gesamtes Fach: ${active.short_title}`
+        : `Fokus: ${active.short_title}`;
+
     container.innerHTML = `
       <div class="card">
         <div class="hero-top">
           <div>
             <span class="badge badge-accent">${escapeHtml(active.cycle_label)}</span>
-            <h1 style="margin-top:8px">Fokus: ${escapeHtml(active.short_title)}</h1>
-            <p class="muted">${dueFocus} Karten heute im Fokus-Fach faellig (${dueAll} gesamt).</p>
+            <h1 style="margin-top:8px">${escapeHtml(scopeTitle)}</h1>
+            <p class="muted">${dueScope} Karten in diesem Lernbereich heute faellig.</p>
           </div>
           <div class="ring-wrap" aria-label="Gesamtfortschritt ${pct} Prozent">
             <svg viewBox="0 0 78 78">
@@ -247,32 +381,60 @@
           </div>
         </div>
 
+        ${renderScopeBar(active)}
+
         <div class="kpi-grid">
           <div class="kpi-box">
-            <span class="kpi-label">Faellig (Fokus)</span>
-            <span class="kpi-value">${dueFocus}</span>
+            <span class="kpi-label">Tagesziel</span>
+            <span class="kpi-value">${todayDone}/${dailyGoal}</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Faellig jetzt</span>
+            <span class="kpi-value">${dueScope}</span>
           </div>
           <div class="kpi-box secondary-kpi">
             <span class="kpi-label">Lern-Streak</span>
-            <span class="kpi-value">${state.progress.streak_days || 0} Tage</span>
+            <span class="kpi-value">${Number(state.progress.streak_days) || 0} Tage</span>
           </div>
           <div class="kpi-box secondary-kpi">
-            <span class="kpi-label">Haeppchen</span>
-            <span class="kpi-value">${haeppchenDone}/${totalHaeppchen}</span>
+            <span class="kpi-label">Pruefungspool</span>
+            <span class="kpi-value">${longtermPoolTopics}/${totalHaeppchen}</span>
           </div>
         </div>
 
+        <div class="progress-track" title="Tagesziel ${dailyPct}%"><div class="progress-fill" style="width:${dailyPct}%"></div></div>
+
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" data-jump="karten">Karten starten (${dueFocus})</button>
+          <button type="button" class="btn btn-primary" data-jump="karten">Karten starten (${dueScope})</button>
           <button type="button" class="btn btn-secondary" data-jump="quiz">MC-Quiz starten</button>
-          <button type="button" class="btn btn-secondary" data-jump="haeppchen">Haeppchen lernen</button>
+          <button type="button" class="btn btn-secondary" data-jump="haeppchen">Wissenspool & Formeln</button>
+        </div>
+      </div>
+
+      <div class="card secondary-card">
+        <div class="section-header">
+          <div>
+            <h2>Lernstand & Beherrschung</h2>
+            <p class="muted">Trefferquote gesamt: <strong class="num">${totalReviewsAll ? accuracyPct + "%" : "noch offen"}</strong> · Haeppchen erledigt: <strong class="num">${haeppchenDone}/${totalHaeppchen}</strong></p>
+          </div>
+        </div>
+        <div class="mastery-bar" aria-label="Beherrschungsverteilung">
+          <div class="mastery-seg-safe" style="width:${(safeCount / totalCount) * 100}%"></div>
+          <div class="mastery-seg-learn" style="width:${(learningCount / totalCount) * 100}%"></div>
+          <div class="mastery-seg-weak" style="width:${(weakCount / totalCount) * 100}%"></div>
+        </div>
+        <div class="mastery-legend num">
+          <span><span class="dot" style="background:var(--success)"></span>Sicher: ${safeCount}</span>
+          <span><span class="dot" style="background:var(--accent)"></span>Lernen: ${learningCount}</span>
+          <span><span class="dot" style="background:var(--warn)"></span>Wiederholen: ${weakCount}</span>
+          <span><span class="dot" style="background:var(--border)"></span>Neu: ${Math.max(0, totalCount - safeCount - learningCount - weakCount)}</span>
         </div>
       </div>
 
       <div class="card">
         <div class="section-header">
           <div>
-            <h2>Alle Faecher (${getSubjects().length})</h2>
+            <h2>${state.prefs.focusMode ? "Aktives Fokus-Fach" : `Alle Faecher (${getSubjects().length})`}</h2>
             <p class="muted">Tippe ein Fach an, um es als dein aktives Fokus-Fach zu setzen.</p>
           </div>
         </div>
@@ -280,6 +442,7 @@
       </div>
     `;
 
+    bindScopeBar(container);
     container.querySelectorAll("[data-select-subject]").forEach((btn) => {
       btn.addEventListener("click", () => selectSubject(btn.getAttribute("data-select-subject")));
     });
@@ -290,10 +453,9 @@
 
   /* ===================== TAB 2: KARTEN (SM-2) ===================== */
   function initCardSession() {
-    const active = getActiveSubject();
-    if (!active) return;
-    const due = getDueQuestions(active.subject_code);
-    state.cardQueue = due.length ? due.slice() : (active.questions || []).slice();
+    const scopeQs = getQuestionsForCurrentScope();
+    const due = getDueQuestions(scopeQs);
+    state.cardQueue = due.length ? due.slice() : scopeQs.slice();
     state.cardIndex = 0;
     state.cardFlipped = false;
   }
@@ -308,11 +470,10 @@
 
     state.progress.cards[q.question_id] = updated;
     state.progress = SM2.updateStreak(state.progress, todayIso());
+    state.progress = SM2.recordDailyReview(state.progress, todayIso());
     saveProgress();
-    state.cardRatedToday += 1;
 
     if (requeue) {
-      // Bei "Nochmal" nach 3 Karten in der laufenden Session erneut vorlegen
       const insertAt = Math.min(state.cardQueue.length, state.cardIndex + 4);
       state.cardQueue.splice(insertAt, 0, q);
       showToast("Wird in 3 Karten erneut vorgelegt.");
@@ -341,16 +502,18 @@
             <h2>Karteikarten-Runde abgeschlossen</h2>
             <select class="select-input" id="cardsSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
           </div>
-          <p class="muted">Stark gemacht! Du hast alle Karten dieser Runde in ${escapeHtml(active.short_title)} durchgearbeitet.</p>
+          ${renderScopeBar(active)}
+          <p class="muted" style="margin-top:12px">Stark gemacht! Du hast alle Karten dieses Lernbereichs durchgearbeitet.</p>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" id="cardsRestartBtn">Alle Karten im Fach wiederholen</button>
+            <button type="button" class="btn btn-primary" id="cardsRestartBtn">Alle Karten im Bereich wiederholen</button>
             <button type="button" class="btn btn-secondary" data-jump-quiz="1">Zum MC-Quiz wechseln</button>
           </div>
         </div>
       `;
+      bindScopeBar(container);
       container.querySelector("#cardsSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
       container.querySelector("#cardsRestartBtn").addEventListener("click", () => {
-        state.cardQueue = (active.questions || []).slice();
+        state.cardQueue = getQuestionsForCurrentScope().slice();
         state.cardIndex = 0;
         state.cardFlipped = false;
         renderKarten();
@@ -360,24 +523,36 @@
     }
 
     const cardMeta = state.progress.cards[current.question_id];
-    const repLabel = cardMeta ? `Wdh. ${cardMeta.repetitions} · Intervall ${cardMeta.interval_days}d` : "Neue Karte";
+    const repLabel = cardMeta ? `Wdh. ${cardMeta.repetitions} · ${cardMeta.interval_days}d` : "Neu";
+    const inPool = isQuestionInLongtermPool(current);
+    const hasHints = Array.isArray(current.hints) && current.hints.length > 0;
+    const hasSteps = Array.isArray(current.solution_steps_html) && current.solution_steps_html.length > 0;
 
     container.innerHTML = `
       <div class="filter-bar">
         <select class="select-input" id="cardsSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
         <span class="badge badge-accent num">Karte ${state.cardIndex + 1} / ${state.cardQueue.length}</span>
         <span class="badge">${escapeHtml(repLabel)}</span>
+        <button type="button" class="pin-btn ${inPool ? "is-pinned" : ""}" id="cardPinBtn" title="Fuer IHK-Pruefungen und spaetere Klassenarbeiten merken">
+          ${BOOKMARK_SVG}
+          <span>${inPool ? "Im Pruefungspool" : "In Pruefungspool"}</span>
+        </button>
       </div>
+      ${renderScopeBar(active)}
 
       <div class="flashcard-stage">
         <div class="flashcard ${state.cardFlipped ? "is-flipped" : ""}" id="flashcardEl" role="button" tabindex="0" aria-label="Karte umdrehen">
           <div class="flashcard-face flashcard-front">
             <div class="subject-head">
-              <span class="badge">${escapeHtml(current.topic_id)}</span>
+              <div class="badge-row">
+                <span class="badge">${escapeHtml(current.topic_id)}</span>
+                <span class="badge">${escapeHtml(current.cycle_label || "Block 1")}</span>
+                ${inPool ? '<span class="badge badge-accent">Pruefungspool</span>' : ""}
+              </div>
               <span class="badge">Vorderseite · Leertaste</span>
             </div>
             <div class="flashcard-content">${current.flashcard_front_html}</div>
-            <p class="muted">Tippen oder Leertaste druecken zum Aufdecken</p>
+            <p class="muted">Tippen, wischen oder Leertaste druecken zum Aufdecken</p>
           </div>
           <div class="flashcard-face flashcard-back">
             <div class="subject-head">
@@ -389,6 +564,20 @@
           </div>
         </div>
       </div>
+
+      ${!state.cardFlipped && hasHints ? `
+        <details class="details-box">
+          <summary>Hinweis anzeigen (${current.hints.length})</summary>
+          <ul>${current.hints.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+        </details>
+      ` : ""}
+
+      ${state.cardFlipped && hasSteps ? `
+        <details class="details-box" open>
+          <summary>Schritt-fuer-Schritt-Rechenweg / Loesung (${current.solution_steps_html.length} Schritte)</summary>
+          <ol>${current.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+        </details>
+      ` : ""}
 
       ${state.cardFlipped ? `
         <div class="sm2-grid">
@@ -404,12 +593,37 @@
       `}
     `;
 
+    bindScopeBar(container);
     container.querySelector("#cardsSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
+    container.querySelector("#cardPinBtn").addEventListener("click", () => {
+      handleToggleQuestionPin(current.question_id);
+    });
+
     const flipAction = () => {
       state.cardFlipped = !state.cardFlipped;
       renderKarten();
     };
-    container.querySelector("#flashcardEl").addEventListener("click", flipAction);
+    const cardEl = container.querySelector("#flashcardEl");
+    cardEl.addEventListener("click", flipAction);
+
+    // Touch-Swipe-Unterstuetzung auf Mobile (Links/Rechts dreht oder bewertet)
+    let touchStartX = 0;
+    cardEl.addEventListener("touchstart", (ev) => {
+      if (ev.touches && ev.touches.length === 1) touchStartX = ev.touches[0].clientX;
+    }, { passive: true });
+    cardEl.addEventListener("touchend", (ev) => {
+      if (!ev.changedTouches || ev.changedTouches.length !== 1) return;
+      const dx = ev.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) < 55) return;
+      if (!state.cardFlipped) {
+        flipAction();
+      } else if (dx > 55) {
+        rateCurrentCard("good");
+      } else if (dx < -55) {
+        rateCurrentCard("again");
+      }
+    }, { passive: true });
+
     const flipBtn = container.querySelector("#flipCardBtn");
     if (flipBtn) flipBtn.addEventListener("click", flipAction);
     container.querySelectorAll("[data-rate]").forEach((btn) => {
@@ -441,12 +655,14 @@
     if (Array.isArray(customQuestionIds) && customQuestionIds.length) {
       const idSet = new Set(customQuestionIds);
       pool = getAllQuestions().filter((q) => idSet.has(q.question_id) && q.mc_options && q.mc_options.length === 4);
+    } else if (state.quizMode === "longterm") {
+      pool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && q.mc_options && q.mc_options.length === 4);
     } else if (state.quizMode === "weak") {
       pool = getAllQuestions().filter((q) => isCardWeak(q.question_id) && q.mc_options && q.mc_options.length === 4);
     } else if (state.quizMode === "ap1") {
       pool = shuffleArray(getAllQuestions().filter((q) => q.mc_options && q.mc_options.length === 4)).slice(0, 20);
     } else {
-      pool = (active.questions || []).filter((q) => q.mc_options && q.mc_options.length === 4);
+      pool = getQuestionsForCurrentScope().filter((q) => q.mc_options && q.mc_options.length === 4);
     }
     state.quizQueue = shuffleArray(pool);
     state.quizIndex = 0;
@@ -473,12 +689,12 @@
     state.quizScore.total += 1;
     if (isExactMatch) state.quizScore.correct += 1;
 
-    // Direkt mit SM-2 verknuepfen
     const prev = state.progress.cards[q.question_id];
     const nextCard = SM2.rateCard(prev, isExactMatch ? "good" : "again", todayIso(), new Date().toISOString());
     delete nextCard.requeue_in_session;
     state.progress.cards[q.question_id] = nextCard;
     state.progress = SM2.updateStreak(state.progress, todayIso());
+    state.progress = SM2.recordDailyReview(state.progress, todayIso());
     saveProgress();
     renderQuiz();
     renderHeute();
@@ -491,9 +707,10 @@
 
     const filterHtml = `
       <div class="filter-bar">
-        <button type="button" class="chip ${state.quizMode === "subject" ? "is-active" : ""}" data-qmode="subject">${escapeHtml(active.short_title)}</button>
+        <button type="button" class="chip ${state.quizMode === "scope" ? "is-active" : ""}" data-qmode="scope">${escapeHtml(active.short_title)}</button>
+        <button type="button" class="chip ${state.quizMode === "longterm" ? "is-active" : ""}" data-qmode="longterm">IHK-Pruefungspool</button>
         <button type="button" class="chip ${state.quizMode === "weak" ? "is-active" : ""}" data-qmode="weak">Schwaechen</button>
-        <button type="button" class="chip ${state.quizMode === "ap1" ? "is-active" : ""}" data-qmode="ap1">AP1-Mix (20)</button>
+        <button type="button" class="chip ${state.quizMode === "ap1" ? "is-active" : ""}" data-qmode="ap1">Gesamt-Mix (20)</button>
       </div>
     `;
 
@@ -519,6 +736,8 @@
     }
 
     const isMulti = (q.mc_correct_indices || []).length > 1;
+    const inPool = isQuestionInLongtermPool(q);
+    const hasSteps = Array.isArray(q.solution_steps_html) && q.solution_steps_html.length > 0;
     const letters = ["A", "B", "C", "D"];
     const optionsHtml = state.quizShuffled
       .map((opt, pos) => {
@@ -550,6 +769,12 @@
           <p style="margin:6px 0 0">${q.mc_explanation_html}</p>
           ${q.common_pitfalls_html ? `<p class="muted" style="margin-top:8px"><strong>Typische Pruefungsfalle:</strong> ${q.common_pitfalls_html}</p>` : ""}
         </div>
+        ${hasSteps ? `
+          <details class="details-box">
+            <summary>Rechenweg / Loesungsschritte anzeigen (${q.solution_steps_html.length})</summary>
+            <ol>${q.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+          </details>
+        ` : ""}
       `;
     }
 
@@ -557,21 +782,29 @@
       ${filterHtml}
       <div class="card">
         <div class="subject-head">
-          <span class="badge badge-accent num">Frage ${state.quizIndex + 1} / ${state.quizQueue.length}</span>
-          <span class="badge">${isMulti ? "Mehrere Antworten moeglich" : "Single Choice"}</span>
+          <div class="badge-row">
+            <span class="badge badge-accent num">Frage ${state.quizIndex + 1} / ${state.quizQueue.length}</span>
+            <span class="badge">${isMulti ? "Mehrere Antworten" : "Single Choice"}</span>
+            <span class="badge">${escapeHtml(q.topic_id)}</span>
+          </div>
+          <button type="button" class="pin-btn ${inPool ? "is-pinned" : ""}" id="quizPinBtn">
+            ${BOOKMARK_SVG}
+            <span>${inPool ? "Im Pruefungspool" : "Merken"}</span>
+          </button>
         </div>
         <h2 style="margin-top:12px">${q.flashcard_front_html}</h2>
         <div class="mc-list">${optionsHtml}</div>
         ${feedbackHtml}
         <div class="btn-row">
           ${state.quizSubmitted
-            ? `<button type="button" class="btn btn-primary" id="quizNextBtn">Naechste Frage</button>`
-            : `<button type="button" class="btn btn-primary" id="quizCheckBtn">Antwort pruefen</button>`}
+            ? `<button type="button" class="btn btn-primary" id="quizNextBtn">Naechste Frage (Enter)</button>`
+            : `<button type="button" class="btn btn-primary" id="quizCheckBtn">Antwort pruefen (Enter)</button>`}
         </div>
       </div>
     `;
 
     bindQuizFilterHandlers(container);
+    container.querySelector("#quizPinBtn").addEventListener("click", () => handleToggleQuestionPin(q.question_id));
     container.querySelectorAll("[data-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const pos = Number(btn.getAttribute("data-opt"));
@@ -606,19 +839,109 @@
     });
   }
 
-  /* ===================== TAB 4: HAEPPCHEN ===================== */
+  /* ===================== TAB 4: WISSENSPOOL, HAEPPCHEN & FORMELN ===================== */
+  function getFilteredHaeppchen() {
+    const active = getActiveSubject();
+    const query = (state.poolSearch || "").trim().toLowerCase();
+    let list = state.poolFilterLongtermOnly || state.studyScope === "longterm" || query
+      ? getAllHaeppchen()
+      : (active ? (active.haeppchen || []).map((h) => Object.assign({ _subject_code: active.subject_code, _subject_short: active.short_title }, h)) : []);
+
+    if (state.poolFilterLongtermOnly) {
+      list = list.filter((h) => isHaeppchenInLongtermPool(h));
+    }
+    if (query) {
+      list = list.filter((h) => {
+        const hay = [
+          h.title,
+          h.oberthema,
+          h._subject_short,
+          h.haeppchen_id,
+          h.structure_box && h.structure_box.norms_formulas,
+          h.structure_box && (h.structure_box.tags || []).join(" "),
+          h.exam_phrase,
+        ].join(" ").toLowerCase();
+        return hay.includes(query);
+      });
+    }
+    return list;
+  }
+
   function renderHaeppchen() {
     const container = document.getElementById("tab-haeppchen");
     const active = getActiveSubject();
     if (!container || !active) return;
 
-    const list = active.haeppchen || [];
     const subjectOptions = getSubjects()
       .map((s) => `<option value="${escapeHtml(s.subject_code)}" ${s.subject_code === active.subject_code ? "selected" : ""}>${escapeHtml(s.short_title)}</option>`)
       .join("");
 
+    const list = getFilteredHaeppchen();
+    const controlsHtml = `
+      <div class="filter-bar">
+        <select class="select-input" id="haeppchenSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
+        <input type="search" id="poolSearchInput" class="search-input" placeholder="Themen, Formeln, DIN/VDE suchen..." value="${escapeHtml(state.poolSearch)}">
+      </div>
+      <div class="filter-bar">
+        <button type="button" class="chip ${state.poolView === "haeppchen" ? "is-active" : ""}" data-pview="haeppchen">Aktive Haeppchen</button>
+        <button type="button" class="chip ${state.poolView === "formulas" ? "is-active" : ""}" data-pview="formulas">Formeln & Normen</button>
+        <button type="button" class="chip ${state.poolFilterLongtermOnly ? "is-active" : ""}" id="poolLongtermToggle">Nur IHK-Pruefungspool</button>
+      </div>
+    `;
+
     if (!list.length) {
-      container.innerHTML = `<div class="card"><p class="muted">Keine Haeppchen fuer dieses Fach vorhanden.</p></div>`;
+      container.innerHTML = `
+        ${controlsHtml}
+        <div class="card"><p class="muted">Keine passenden Themen gefunden. Passe Suche oder Filter an.</p></div>
+      `;
+      bindPoolControls(container);
+      return;
+    }
+
+    if (state.poolView === "formulas") {
+      const itemsHtml = list.map((h) => {
+        const inPool = isHaeppchenInLongtermPool(h);
+        const formulaHtml = h.structure_box && h.structure_box.norms_formulas_html;
+        return `
+          <div class="formula-item">
+            <div class="subject-head">
+              <div>
+                <div class="badge-row">
+                  <span class="badge">${escapeHtml(h._subject_short || active.short_title)}</span>
+                  <span class="badge">${escapeHtml(h.haeppchen_id)}</span>
+                  <span class="badge">${escapeHtml(h.cycle_label || "Block 1")}</span>
+                </div>
+                <h3 style="margin-top:6px">${escapeHtml(h.title)}</h3>
+              </div>
+              <button type="button" class="pin-btn ${inPool ? "is-pinned" : ""}" data-pin-topic="${escapeHtml(h.haeppchen_id)}" data-def-lt="${h.is_longterm_pool ? "1" : "0"}">
+                ${BOOKMARK_SVG}
+                <span>${inPool ? "Im Pool" : "In Pool"}</span>
+              </button>
+            </div>
+            ${formulaHtml ? `<p style="margin:10px 0 6px"><strong>Formeln / Normen:</strong> ${formulaHtml}</p>` : ""}
+            <p class="muted" style="margin:6px 0 0"><strong>Merksatz:</strong> ${h.exam_phrase_html}</p>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        ${controlsHtml}
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Kompakte Formelsammlung & Merk-Uebersicht (${list.length})</h2>
+              <p class="muted">Pinne wichtige Themen mit einem Klick dauerhaft in deinen IHK-Pruefungspool.</p>
+            </div>
+          </div>
+          <div class="formula-list">${itemsHtml}</div>
+        </div>
+      `;
+      bindPoolControls(container);
+      container.querySelectorAll("[data-pin-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleToggleTopicPool(btn.getAttribute("data-pin-topic"), btn.getAttribute("data-def-lt") === "1");
+        });
+      });
       return;
     }
 
@@ -626,17 +949,27 @@
     state.haeppchenIndex = idx;
     const item = list[idx];
     const isDone = (state.progress.completed_haeppchen || []).includes(item.haeppchen_id);
+    const inPool = isHaeppchenInLongtermPool(item);
+    const tracks = (item.exam_tracks || ["KA"]).join(" · ");
 
     container.innerHTML = `
-      <div class="filter-bar">
-        <select class="select-input" id="haeppchenSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
-        <span class="badge badge-accent num">Haeppchen ${idx + 1} / ${list.length}</span>
-        ${isDone ? '<span class="badge badge-success">Sitzt</span>' : ""}
-      </div>
-
+      ${controlsHtml}
       <div class="card">
-        <span class="badge">${escapeHtml(item.oberthema)}</span>
-        <h2 style="margin-top:8px">${escapeHtml(item.title)}</h2>
+        <div class="subject-head">
+          <div class="badge-row">
+            <span class="badge badge-accent num">Haeppchen ${idx + 1} / ${list.length}</span>
+            <span class="badge">${escapeHtml(item.cycle_label || "Block 1")}</span>
+            <span class="badge">${escapeHtml(tracks)}</span>
+            ${isDone ? '<span class="badge badge-success">Sitzt</span>' : ""}
+          </div>
+          <button type="button" class="pin-btn ${inPool ? "is-pinned" : ""}" id="haeppchenPinBtn" title="Dieses Thema dauerhaft fuer Pruefungen und spaetere Klassenarbeiten behalten">
+            ${BOOKMARK_SVG}
+            <span>${inPool ? "Im Pruefungspool" : "In Pruefungspool aufnehmen"}</span>
+          </button>
+        </div>
+
+        <p class="muted" style="margin-top:10px">${escapeHtml(item._subject_short || active.short_title)} · ${escapeHtml(item.oberthema)}</p>
+        <h2 style="margin-top:4px">${escapeHtml(item.title)}</h2>
 
         <div class="structure-box" style="margin-top:14px">
           <strong>1. Einstiegsfrage (kurz im Kopf beantworten):</strong>
@@ -674,7 +1007,11 @@
       </div>
     `;
 
-    container.querySelector("#haeppchenSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
+    bindPoolControls(container);
+    container.querySelector("#haeppchenPinBtn").addEventListener("click", () => {
+      handleToggleTopicPool(item.haeppchen_id, Boolean(item.is_longterm_pool));
+    });
+
     const revealBtn = container.querySelector("#revealHaeppchenBtn");
     if (revealBtn) {
       revealBtn.addEventListener("click", () => {
@@ -690,12 +1027,13 @@
           state.progress.completed_haeppchen.sort();
         }
         state.progress = SM2.updateStreak(state.progress, todayIso());
+        state.progress = SM2.recordDailyReview(state.progress, todayIso());
         saveProgress();
         state.haeppchenRevealed = false;
         if (state.haeppchenIndex < list.length - 1) {
           state.haeppchenIndex += 1;
         } else {
-          showToast("Alle Haeppchen in diesem Fach abgeschlossen!");
+          showToast("Alle Haeppchen dieser Ansicht abgeschlossen!");
         }
         renderHaeppchen();
         renderHeute();
@@ -724,6 +1062,44 @@
     });
   }
 
+  function bindPoolControls(container) {
+    const sel = container.querySelector("#haeppchenSubjectSel");
+    if (sel) sel.addEventListener("change", (e) => selectSubject(e.target.value));
+
+    const search = container.querySelector("#poolSearchInput");
+    if (search) {
+      search.addEventListener("input", (e) => {
+        state.poolSearch = e.target.value;
+        state.haeppchenIndex = 0;
+        state.haeppchenRevealed = false;
+        const pos = e.target.selectionStart || 0;
+        renderHaeppchen();
+        const nextInput = document.getElementById("poolSearchInput");
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    container.querySelectorAll("[data-pview]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.poolView = btn.getAttribute("data-pview");
+        renderHaeppchen();
+      });
+    });
+
+    const ltBtn = container.querySelector("#poolLongtermToggle");
+    if (ltBtn) {
+      ltBtn.addEventListener("click", () => {
+        state.poolFilterLongtermOnly = !state.poolFilterLongtermOnly;
+        state.haeppchenIndex = 0;
+        state.haeppchenRevealed = false;
+        renderHaeppchen();
+      });
+    }
+  }
+
   /* ===================== TAB 5: PRUEFUNG & AUDIO ===================== */
   function ihkGrade(pct) {
     if (pct >= 92) return "1 (sehr gut)";
@@ -737,7 +1113,27 @@
   function startExam() {
     const active = getActiveSubject();
     if (!active) return;
-    const pool = shuffleArray((active.questions || []).filter((q) => q.mc_options && q.mc_options.length === 4)).slice(0, 10);
+
+    let rawPool = [];
+    let label = active.short_title;
+    let sourceCode = active.subject_code;
+    let noCalc = active.no_calculator;
+
+    if (state.examSource === "longterm") {
+      rawPool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && q.mc_options && q.mc_options.length === 4);
+      label = "IHK-Pruefungspool (AP1/AP2 + Gepinnt)";
+      sourceCode = "IHK-POOL";
+      noCalc = false;
+    } else if (state.examSource === "all") {
+      rawPool = getAllQuestions().filter((q) => q.mc_options && q.mc_options.length === 4);
+      label = "Gesamt-Mix (alle Faecher)";
+      sourceCode = "GESAMT-MIX";
+      noCalc = false;
+    } else {
+      rawPool = (active.questions || []).filter((q) => q.mc_options && q.mc_options.length === 4);
+    }
+
+    const pool = shuffleArray(rawPool).slice(0, state.examCount);
     const items = pool.map((q) => ({
       question: q,
       options: shuffleArray(q.mc_options_html.map((h, i) => ({ html: h, isCorrect: q.mc_correct_indices.includes(i) }))),
@@ -745,13 +1141,14 @@
     }));
     clearInterval(state.examTimerId);
     state.exam = {
-      subjectCode: active.subject_code,
-      subjectTitle: active.short_title,
-      noCalculator: active.no_calculator,
+      subjectCode: sourceCode,
+      subjectTitle: label,
+      noCalculator: noCalc,
       items: items,
       secondsLeft: Math.max(300, items.length * 90),
       finished: false,
       result: null,
+      weakTopics: [],
     };
     state.examTimerId = setInterval(() => {
       if (!state.exam || state.exam.finished) {
@@ -772,16 +1169,27 @@
     if (!state.exam || state.exam.finished) return;
     clearInterval(state.examTimerId);
     let correct = 0;
+    const missedByTopic = new Map();
+
     for (const item of state.exam.items) {
       const expected = item.options.map((o, i) => (o.isCorrect ? i : -1)).filter((i) => i >= 0);
       const ok = expected.length === item.selected.size && expected.every((p) => item.selected.has(p));
-      if (ok) correct += 1;
+      if (ok) {
+        correct += 1;
+      } else {
+        const tid = item.question.topic_id || "Allgemein";
+        const prev = missedByTopic.get(tid) || { topic_id: tid, missed: 0, default_lt: Boolean(item.question.is_longterm_pool) };
+        prev.missed += 1;
+        missedByTopic.set(tid, prev);
+      }
     }
+
     const total = state.exam.items.length || 1;
     const pct = Math.round((correct / total) * 100);
     const grade = ihkGrade(pct);
     state.exam.finished = true;
     state.exam.result = { correct, total, pct, grade };
+    state.exam.weakTopics = Array.from(missedByTopic.values()).sort((a, b) => b.missed - a.missed);
 
     state.progress.exam_history.unshift({
       exam_id: `EX-${Date.now()}`,
@@ -794,8 +1202,10 @@
     });
     state.progress.exam_history = state.progress.exam_history.slice(0, 100);
     state.progress = SM2.updateStreak(state.progress, todayIso());
+    state.progress = SM2.recordDailyReview(state.progress, todayIso());
     saveProgress();
     renderPruefung();
+    renderHeute();
   }
 
   function formatTimer(sec) {
@@ -814,8 +1224,7 @@
 
   function playNextAudioCard() {
     if (!state.audioPlaying || !("speechSynthesis" in window)) return;
-    const active = getActiveSubject();
-    const qs = (active && active.questions) || [];
+    const qs = getQuestionsForCurrentScope();
     if (!qs.length || state.audioIndex >= qs.length) {
       stopAudio();
       renderPruefung();
@@ -846,8 +1255,8 @@
       <div class="card no-print">
         <div class="section-header">
           <div>
-            <h2>Audio-Walk-Mode (${escapeHtml(active.short_title)})</h2>
-            <p class="muted">Laesst Fragen und Musterantworten unterwegs per Sprachausgabe vorlesen.</p>
+            <h2>Audio-Walk-Mode</h2>
+            <p class="muted">Liest Fragen und Musterantworten aus deinem aktuellen Lernbereich unterwegs vor.</p>
           </div>
           <span class="badge num">${state.audioPlaying ? `Aktiv · Frage ${state.audioIndex + 1}` : "Bereit"}</span>
         </div>
@@ -860,32 +1269,76 @@
     `;
 
     if (!state.exam) {
-      const historyRows = (state.progress.exam_history || []).slice(0, 5).map(
-        (h) => `<li><strong>${escapeHtml(h.subject_code)}</strong>: <span class="num">${h.correct}/${h.total} (${h.score_pct}%)</span> - Note ${escapeHtml(h.grade)}</li>`
+      const historyRows = (state.progress.exam_history || []).slice(0, 6).map(
+        (h) => `<li><strong>${escapeHtml(h.subject_code)}</strong>: <span class="num">${Number(h.correct)}/${Number(h.total)} (${Number(h.score_pct)}%)</span> - Note ${escapeHtml(h.grade)}</li>`
       ).join("");
 
       container.innerHTML = `
         <div class="card">
           <div class="section-header">
             <div>
-              <h2>Uebungs-Klassenarbeit</h2>
-              <p class="muted">10 zufaellige Fragen aus ${escapeHtml(active.short_title)} mit Timer und IHK-Notenschluessel (1 bis 6).</p>
+              <h2>Uebungs-Klassenarbeit & IHK-Pruefung</h2>
+              <p class="muted">Waehle Stoffbereich und Umfang. Auswertung erfolgt nach offiziellem IHK-Notenschluessel (1 bis 6).</p>
             </div>
-            ${active.no_calculator ? '<span class="badge badge-warn">Ohne Taschenrechner</span>' : '<span class="badge">Standard-Modus</span>'}
+            ${active.no_calculator && state.examSource === "subject" ? '<span class="badge badge-warn">Ohne Taschenrechner</span>' : '<span class="badge">IHK-Notenschluessel</span>'}
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="chip ${state.examSource === "subject" ? "is-active" : ""}" data-exsrc="subject">${escapeHtml(active.short_title)}</button>
+            <button type="button" class="chip ${state.examSource === "longterm" ? "is-active" : ""}" data-exsrc="longterm">IHK-Pruefungspool</button>
+            <button type="button" class="chip ${state.examSource === "all" ? "is-active" : ""}" data-exsrc="all">Gesamt-Mix</button>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="chip ${state.examCount === 10 ? "is-active" : ""}" data-excnt="10">10 Fragen</button>
+            <button type="button" class="chip ${state.examCount === 20 ? "is-active" : ""}" data-excnt="20">20 Fragen</button>
+            <button type="button" class="chip ${state.examCount === 30 ? "is-active" : ""}" data-excnt="30">30 Fragen</button>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary" id="startExamBtn">Uebungs-Klausur starten</button>
+            <button type="button" class="btn btn-primary" id="startExamBtn">Pruefung jetzt starten</button>
           </div>
           ${historyRows ? `<div style="margin-top:18px"><h3>Letzte Ergebnisse</h3><ul style="margin:8px 0 0;padding-left:20px">${historyRows}</ul></div>` : ""}
         </div>
         ${audioCardHtml}
       `;
+      container.querySelectorAll("[data-exsrc]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.examSource = b.getAttribute("data-exsrc");
+          renderPruefung();
+        });
+      });
+      container.querySelectorAll("[data-excnt]").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.examCount = Number(b.getAttribute("data-excnt")) || 10;
+          renderPruefung();
+        });
+      });
       container.querySelector("#startExamBtn").addEventListener("click", startExam);
     } else {
       const ex = state.exam;
       const letters = ["A", "B", "C", "D"];
+      const weakAnalysisHtml = ex.finished && ex.weakTopics && ex.weakTopics.length ? `
+        <div class="card no-print">
+          <h3>Themen-Analyse: Diese Themen fuer spaetere Pruefungen merken</h3>
+          <p class="muted">Themen mit Fehlern kannst du direkt in deinen IHK-Pruefungspool pinnen.</p>
+          <div style="margin-top:10px">
+            ${ex.weakTopics.map((wt) => {
+              const inPool = SM2.isTopicInLongtermPool(state.progress, wt.topic_id, wt.default_lt);
+              return `
+                <div class="weak-topic-row">
+                  <span><strong>${escapeHtml(wt.topic_id)}</strong> (${wt.missed} Fehler)</span>
+                  <button type="button" class="pin-btn ${inPool ? "is-pinned" : ""}" data-exam-pin="${escapeHtml(wt.topic_id)}" data-def-lt="${wt.default_lt ? "1" : "0"}">
+                    ${BOOKMARK_SVG}
+                    <span>${inPool ? "Im Pruefungspool" : "In Pruefungspool pinnen"}</span>
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
       const itemsHtml = ex.items.map((item, idx) => {
         const isMulti = (item.question.mc_correct_indices || []).length > 1;
+        const hasSteps = Array.isArray(item.question.solution_steps_html) && item.question.solution_steps_html.length > 0;
         const optsHtml = item.options.map((opt, pos) => {
           let cls = "mc-option";
           if (ex.finished) {
@@ -911,6 +1364,12 @@
             <h3 style="margin-top:10px">${item.question.flashcard_front_html}</h3>
             <div class="mc-list">${optsHtml}</div>
             ${ex.finished ? `<p class="muted"><strong>Erklaerung:</strong> ${item.question.mc_explanation_html}</p>` : ""}
+            ${ex.finished && hasSteps ? `
+              <details class="details-box">
+                <summary>Rechenweg / Loesungsschritte</summary>
+                <ol>${item.question.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+              </details>
+            ` : ""}
           </div>
         `;
       }).join("");
@@ -919,7 +1378,7 @@
         <div class="card">
           <div class="section-header">
             <div>
-              <h2>Klausur: ${escapeHtml(ex.subjectTitle)}</h2>
+              <h2>Pruefung: ${escapeHtml(ex.subjectTitle)}</h2>
               ${ex.finished
                 ? `<p class="muted">Ergebnis: <strong>${ex.result.correct}/${ex.result.total} (${ex.result.pct}%)</strong> · IHK-Note: <strong>${escapeHtml(ex.result.grade)}</strong></p>`
                 : `<p class="muted">${ex.noCalculator ? "Ohne Taschenrechner bearbeiten." : "Alle Aufgaben pruefen und abgeben."}</p>`}
@@ -928,15 +1387,23 @@
           </div>
           <div class="btn-row no-print">
             ${ex.finished
-              ? `<button type="button" class="btn btn-primary" id="newExamBtn">Neue Klausur</button>
+              ? `<button type="button" class="btn btn-primary" id="newExamBtn">Neue Pruefung</button>
+                 <button type="button" class="btn btn-secondary" id="backExamBtn">Konfiguration</button>
                  <button type="button" class="btn btn-secondary" id="printExamBtn">Drucken / PDF</button>`
-              : `<button type="button" class="btn btn-primary" id="finishExamBtn">Klausur abgeben & auswerten</button>`}
+              : `<button type="button" class="btn btn-primary" id="finishExamBtn">Pruefung abgeben & auswerten</button>
+                 <button type="button" class="btn btn-ghost" id="cancelExamBtn">Abbrechen</button>`}
           </div>
         </div>
+        ${weakAnalysisHtml}
         ${itemsHtml}
         ${audioCardHtml}
       `;
 
+      container.querySelectorAll("[data-exam-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleToggleTopicPool(btn.getAttribute("data-exam-pin"), btn.getAttribute("data-def-lt") === "1");
+        });
+      });
       container.querySelectorAll("[data-ex-item]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const itemIdx = Number(btn.getAttribute("data-ex-item"));
@@ -954,8 +1421,23 @@
       });
       const finBtn = container.querySelector("#finishExamBtn");
       if (finBtn) finBtn.addEventListener("click", finishExam);
+      const cancelBtn = container.querySelector("#cancelExamBtn");
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", () => {
+          clearInterval(state.examTimerId);
+          state.exam = null;
+          renderPruefung();
+        });
+      }
       const newBtn = container.querySelector("#newExamBtn");
       if (newBtn) newBtn.addEventListener("click", startExam);
+      const backBtn = container.querySelector("#backExamBtn");
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          state.exam = null;
+          renderPruefung();
+        });
+      }
       const printBtn = container.querySelector("#printExamBtn");
       if (printBtn) printBtn.addEventListener("click", () => window.print());
     }
@@ -984,14 +1466,18 @@
 
   /* ===================== TOOLS SHEET & BACKUP ===================== */
   function openToolsSheet() {
+    const goalSel = document.getElementById("dailyGoalSelect");
+    if (goalSel) goalSel.value = String(Number(state.progress.daily_goal) || 20);
+
     const dl = document.getElementById("appMetaDl");
     if (dl && state.bundle) {
+      const poolTopics = getAllHaeppchen().filter((h) => isHaeppchenInLongtermPool(h)).length;
       dl.innerHTML = `
         <dt>Bundle-Hash</dt><dd class="num">${escapeHtml(state.bundle.bundle_hash)}</dd>
-        <dt>Faecher / Fragen</dt><dd class="num">${state.bundle.summary.subjects_count} / ${state.bundle.summary.questions_count}</dd>
-        <dt>Haeppchen</dt><dd class="num">${state.bundle.summary.haeppchen_count}</dd>
+        <dt>Faecher / Fragen</dt><dd class="num">${Number(state.bundle.summary.subjects_count)} / ${Number(state.bundle.summary.questions_count)}</dd>
+        <dt>Pruefungspool-Themen</dt><dd class="num">${poolTopics} / ${Number(state.bundle.summary.haeppchen_count)}</dd>
         <dt>Netzwerk</dt><dd>${navigator.onLine ? "Online" : "Offline"}</dd>
-        <dt>Revision</dt><dd class="num">${state.progress.revision || 1}</dd>
+        <dt>Revision</dt><dd class="num">${Number(state.progress.revision) || 1}</dd>
       `;
     }
     document.getElementById("sheetBackdrop").hidden = false;
@@ -1050,6 +1536,7 @@
     const toggleFocus = () => {
       state.prefs.focusMode = !state.prefs.focusMode;
       savePrefs();
+      renderHeute();
       showToast(state.prefs.focusMode ? "Fokus-Modus aktiv." : "Fokus-Modus beendet.");
     };
     document.getElementById("focusToggleBtn").addEventListener("click", toggleFocus);
@@ -1058,6 +1545,14 @@
     document.getElementById("themeToggleBtn").addEventListener("click", () => {
       state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
       savePrefs();
+    });
+
+    document.getElementById("dailyGoalSelect").addEventListener("change", (e) => {
+      const val = Number(e.target.value);
+      state.progress.daily_goal = Number.isFinite(val) ? Math.min(100, Math.max(5, val)) : 20;
+      saveProgress();
+      renderHeute();
+      showToast(`Tagesziel auf ${state.progress.daily_goal} gesetzt.`);
     });
 
     document.getElementById("toolsOpenBtn").addEventListener("click", openToolsSheet);
@@ -1082,17 +1577,44 @@
         closeToolsSheet();
         return;
       }
-      if (state.activeTab !== "karten") return;
       if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
-      if (e.code === "Space") {
-        e.preventDefault();
-        state.cardFlipped = !state.cardFlipped;
-        renderKarten();
-      } else if (state.cardFlipped) {
-        if (e.key === "1") rateCurrentCard("again");
-        else if (e.key === "2") rateCurrentCard("hard");
-        else if (e.key === "3") rateCurrentCard("good");
-        else if (e.key === "4") rateCurrentCard("easy");
+
+      if (state.activeTab === "karten") {
+        if (e.code === "Space") {
+          e.preventDefault();
+          state.cardFlipped = !state.cardFlipped;
+          renderKarten();
+        } else if (state.cardFlipped) {
+          if (e.key === "1") rateCurrentCard("again");
+          else if (e.key === "2") rateCurrentCard("hard");
+          else if (e.key === "3") rateCurrentCard("good");
+          else if (e.key === "4") rateCurrentCard("easy");
+        }
+      } else if (state.activeTab === "quiz" && state.quizShuffled) {
+        const q = state.quizQueue[state.quizIndex];
+        if (!q) return;
+        const mapKey = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 };
+        const low = e.key.toLowerCase();
+        if (!state.quizSubmitted && Object.prototype.hasOwnProperty.call(mapKey, low)) {
+          const pos = mapKey[low];
+          const isMulti = (q.mc_correct_indices || []).length > 1;
+          if (isMulti) {
+            if (state.quizSelected.has(pos)) state.quizSelected.delete(pos);
+            else state.quizSelected.add(pos);
+          } else {
+            state.quizSelected = new Set([pos]);
+          }
+          renderQuiz();
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (state.quizSubmitted) {
+            state.quizIndex += 1;
+            prepareQuizQuestion();
+            renderQuiz();
+          } else {
+            submitQuizAnswer();
+          }
+        }
       }
     });
   }
