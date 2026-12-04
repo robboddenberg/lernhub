@@ -16,6 +16,9 @@
   --warn-soft: #FFFBEB;
   --danger: #B91C1C;
   --danger-soft: #FEF2F2;
+  --betrieb: #0F766E;
+  --betrieb-soft: #F0FDFA;
+  --betrieb-border: #99F6E4;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
   --radius-sm: 10px;
@@ -43,6 +46,9 @@ html[data-theme="dark"] {
   --warn-soft: rgba(251, 191, 36, 0.14);
   --danger: #F87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
+  --betrieb: #2DD4BF;
+  --betrieb-soft: rgba(45, 212, 191, 0.16);
+  --betrieb-border: rgba(45, 212, 191, 0.35);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
@@ -375,6 +381,18 @@ h3 { font-size: 1rem; }
   color: var(--danger);
 }
 
+.badge-betrieb {
+  background: var(--betrieb-soft);
+  color: var(--betrieb);
+  border: 1px solid var(--betrieb-border);
+}
+
+.badge-schule {
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
 .badge-row {
   display: flex;
   flex-wrap: wrap;
@@ -412,6 +430,19 @@ h3 { font-size: 1rem; }
   background: var(--accent);
   border-color: var(--accent);
   color: #FFFFFF;
+}
+
+.chip-betrieb.is-active {
+  background: var(--betrieb);
+  border-color: var(--betrieb);
+  color: #FFFFFF;
+}
+
+.origin-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
 }
 
 /* Hero & KPI Grid */
@@ -542,6 +573,10 @@ h3 { font-size: 1rem; }
 .subject-card.is-focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.subject-card.is-betrieb {
+  border-left: 4px solid var(--betrieb);
 }
 
 .subject-head {

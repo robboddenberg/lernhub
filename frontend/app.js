@@ -19,6 +19,8 @@
     selectedSubjectCode: "",
     // Lernbereich: "block" (aktueller Block im Fach) | "subject" (alle Bloecke im Fach) | "longterm" (IHK-Pruefungspool AP1/AP2 + Gepinnt)
     studyScope: "block",
+    // Herkunfts-Filter fuer Faecher & Gesamt-Pools: "all" | "schule" | "betrieb"
+    originFilter: "all",
     // Karten-Session
     cardQueue: [],
     cardIndex: 0,
@@ -138,6 +140,48 @@
     return subs.find((s) => s.subject_code === code) || subs[0];
   }
 
+  function getOrigin(item) {
+    return item && item.origin === "betrieb" ? "betrieb" : "schule";
+  }
+
+  function renderOriginBadge(item) {
+    const isBetrieb = getOrigin(item) === "betrieb";
+    return `<span class="badge ${isBetrieb ? "badge-betrieb" : "badge-schule"}">${isBetrieb ? "Betrieb" : "Schule"}</span>`;
+  }
+
+  function matchesOriginFilter(item) {
+    if (state.originFilter === "all") return true;
+    return getOrigin(item) === state.originFilter;
+  }
+
+  function setOriginFilter(origin) {
+    state.originFilter = origin || "all";
+    initCardSession();
+    initQuizSession();
+    state.haeppchenIndex = 0;
+    state.haeppchenRevealed = false;
+    renderAll();
+  }
+
+  function renderOriginFilterBar(counts) {
+    const allLbl = counts && typeof counts.all === "number" ? `Alle (${counts.all})` : "Alle";
+    const schuleLbl = counts && typeof counts.schule === "number" ? `Schule (${counts.schule})` : "Schule";
+    const betriebLbl = counts && typeof counts.betrieb === "number" ? `Betrieb (${counts.betrieb})` : "Betrieb";
+    return `
+      <div class="origin-filter-bar" role="group" aria-label="Herkunft filtern (Schule oder Betrieb)">
+        <button type="button" class="chip ${state.originFilter === "all" ? "is-active" : ""}" data-origin-filter="all">${escapeHtml(allLbl)}</button>
+        <button type="button" class="chip ${state.originFilter === "schule" ? "is-active" : ""}" data-origin-filter="schule">${escapeHtml(schuleLbl)}</button>
+        <button type="button" class="chip chip-betrieb ${state.originFilter === "betrieb" ? "is-active" : ""}" data-origin-filter="betrieb">${escapeHtml(betriebLbl)}</button>
+      </div>
+    `;
+  }
+
+  function bindOriginFilterBar(container) {
+    container.querySelectorAll("[data-origin-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => setOriginFilter(btn.getAttribute("data-origin-filter")));
+    });
+  }
+
   function getAllQuestions() {
     const out = [];
     for (const subj of getSubjects()) {
@@ -148,6 +192,8 @@
               _subject_code: subj.subject_code,
               _subject_short: subj.short_title,
               _active_cycle: subj.active_cycle || "KA01",
+              origin: q.origin || subj.origin || "schule",
+              origin_label: q.origin_label || subj.origin_label || "Schule",
             },
             q
           )
@@ -167,6 +213,8 @@
               _subject_code: subj.subject_code,
               _subject_short: subj.short_title,
               _active_cycle: subj.active_cycle || "KA01",
+              origin: h.origin || subj.origin || "schule",
+              origin_label: h.origin_label || subj.origin_label || "Schule",
             },
             h
           )
@@ -192,10 +240,18 @@
     const active = getActiveSubject();
     if (!active) return [];
     if (state.studyScope === "longterm") {
-      return getAllQuestions().filter((q) => isQuestionInLongtermPool(q));
+      return getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && matchesOriginFilter(q));
     }
     const subjQs = (active.questions || []).map((q) =>
-      Object.assign({ _subject_code: active.subject_code, _subject_short: active.short_title }, q)
+      Object.assign(
+        {
+          _subject_code: active.subject_code,
+          _subject_short: active.short_title,
+          origin: q.origin || active.origin || "schule",
+          origin_label: q.origin_label || active.origin_label || "Schule",
+        },
+        q
+      )
     );
     if (state.studyScope === "block") {
       const curCycle = active.active_cycle || "KA01";
@@ -232,8 +288,17 @@
     renderAll();
   }
 
+  function stripStepPrefixHtml(stepHtml) {
+    return String(stepHtml || "").replace(/^\s*\d+\.\s+/, "");
+  }
+
   function setStudyScope(scope) {
     state.studyScope = scope;
+    if (scope === "longterm") {
+      state.quizMode = "longterm";
+    } else if (state.quizMode === "longterm") {
+      state.quizMode = "scope";
+    }
     initCardSession();
     initQuizSession();
     state.haeppchenIndex = 0;
@@ -329,7 +394,17 @@
     const longtermPoolTopics = getAllHaeppchen().filter((h) => isHaeppchenInLongtermPool(h)).length;
     const accuracyPct = totalReviewsAll > 0 ? Math.round((totalCorrectAll / totalReviewsAll) * 100) : 0;
 
-    const subjectCardsHtml = getSubjects()
+    const allSubjs = getSubjects();
+    const subjOriginCounts = {
+      all: allSubjs.length,
+      schule: allSubjs.filter((s) => getOrigin(s) === "schule").length,
+      betrieb: allSubjs.filter((s) => getOrigin(s) === "betrieb").length,
+    };
+    const visibleSubjs = allSubjs.filter((s) =>
+      state.prefs.focusMode ? s.subject_code === active.subject_code : matchesOriginFilter(s)
+    );
+
+    const subjectCardsHtml = visibleSubjs
       .map((s) => {
         const sDue = getDueQuestions(s.questions || []).length;
         const sLearned = (s.questions || []).filter((q) => {
@@ -339,14 +414,16 @@
         const sPct = s.questions_count ? Math.round((sLearned / s.questions_count) * 100) : 0;
         const sPool = (s.haeppchen || []).filter((h) => isHaeppchenInLongtermPool(h)).length;
         const isFocus = s.subject_code === active.subject_code;
+        const isBetrieb = getOrigin(s) === "betrieb";
         return `
-          <button type="button" class="subject-card ${isFocus ? "is-focus" : ""}" data-select-subject="${escapeHtml(s.subject_code)}">
+          <button type="button" class="subject-card ${isFocus ? "is-focus" : ""} ${isBetrieb ? "is-betrieb" : ""}" data-select-subject="${escapeHtml(s.subject_code)}">
             <div class="subject-head">
               <strong>${escapeHtml(s.short_title)}</strong>
               <span class="badge ${sDue > 0 ? "badge-accent" : "badge-success"} num">${sDue} faellig</span>
             </div>
             <p class="muted">${escapeHtml(s.description)}</p>
             <div class="badge-row" style="margin-top:10px">
+              ${renderOriginBadge(s)}
               <span class="badge num">${Number(s.questions_count)} Fragen</span>
               <span class="badge num">${sPool}/${Number(s.haeppchen_count)} im Pruefungspool</span>
               ${s.no_calculator ? '<span class="badge badge-warn">Ohne TR</span>' : ""}
@@ -368,7 +445,10 @@
       <div class="card">
         <div class="hero-top">
           <div>
-            <span class="badge badge-accent">${escapeHtml(active.cycle_label)}</span>
+            <div class="badge-row">
+              <span class="badge badge-accent">${escapeHtml(active.cycle_label)}</span>
+              ${renderOriginBadge(active)}
+            </div>
             <h1 style="margin-top:8px">${escapeHtml(scopeTitle)}</h1>
             <p class="muted">${dueScope} Karten in diesem Lernbereich heute faellig.</p>
           </div>
@@ -434,15 +514,17 @@
       <div class="card">
         <div class="section-header">
           <div>
-            <h2>${state.prefs.focusMode ? "Aktives Fokus-Fach" : `Alle Faecher (${getSubjects().length})`}</h2>
-            <p class="muted">Tippe ein Fach an, um es als dein aktives Fokus-Fach zu setzen.</p>
+            <h2>${state.prefs.focusMode ? "Aktives Fokus-Fach" : `Faecher (${visibleSubjs.length} / ${allSubjs.length})`}</h2>
+            <p class="muted">Tippe ein Fach an, um es als dein aktives Fokus-Fach zu setzen. Betrieb und Schule sind getrennt oder kombiniert abrufbar.</p>
           </div>
         </div>
+        ${state.prefs.focusMode ? "" : renderOriginFilterBar(subjOriginCounts)}
         <div class="subject-grid">${subjectCardsHtml}</div>
       </div>
     `;
 
     bindScopeBar(container);
+    bindOriginFilterBar(container);
     container.querySelectorAll("[data-select-subject]").forEach((btn) => {
       btn.addEventListener("click", () => selectSubject(btn.getAttribute("data-select-subject")));
     });
@@ -503,6 +585,7 @@
             <select class="select-input" id="cardsSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
           </div>
           ${renderScopeBar(active)}
+          ${state.studyScope === "longterm" ? renderOriginFilterBar() : ""}
           <p class="muted" style="margin-top:12px">Stark gemacht! Du hast alle Karten dieses Lernbereichs durchgearbeitet.</p>
           <div class="btn-row">
             <button type="button" class="btn btn-primary" id="cardsRestartBtn">Alle Karten im Bereich wiederholen</button>
@@ -511,6 +594,7 @@
         </div>
       `;
       bindScopeBar(container);
+      bindOriginFilterBar(container);
       container.querySelector("#cardsSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
       container.querySelector("#cardsRestartBtn").addEventListener("click", () => {
         state.cardQueue = getQuestionsForCurrentScope().slice();
@@ -539,12 +623,15 @@
         </button>
       </div>
       ${renderScopeBar(active)}
+      ${state.studyScope === "longterm" ? renderOriginFilterBar() : ""}
 
       <div class="flashcard-stage">
         <div class="flashcard ${state.cardFlipped ? "is-flipped" : ""}" id="flashcardEl" role="button" tabindex="0" aria-label="Karte umdrehen">
           <div class="flashcard-face flashcard-front">
             <div class="subject-head">
               <div class="badge-row">
+                ${renderOriginBadge(current)}
+                ${state.studyScope === "longterm" && current._subject_short ? `<span class="badge">${escapeHtml(current._subject_short)}</span>` : ""}
                 <span class="badge">${escapeHtml(current.topic_id)}</span>
                 <span class="badge">${escapeHtml(current.cycle_label || "Block 1")}</span>
                 ${inPool ? '<span class="badge badge-accent">Pruefungspool</span>' : ""}
@@ -575,7 +662,7 @@
       ${state.cardFlipped && hasSteps ? `
         <details class="details-box" open>
           <summary>Schritt-fuer-Schritt-Rechenweg / Loesung (${current.solution_steps_html.length} Schritte)</summary>
-          <ol>${current.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+          <ol>${current.solution_steps_html.map((s) => `<li>${stripStepPrefixHtml(s)}</li>`).join("")}</ol>
         </details>
       ` : ""}
 
@@ -594,6 +681,7 @@
     `;
 
     bindScopeBar(container);
+    bindOriginFilterBar(container);
     container.querySelector("#cardsSubjectSel").addEventListener("change", (e) => selectSubject(e.target.value));
     container.querySelector("#cardPinBtn").addEventListener("click", () => {
       handleToggleTopicPool(current.topic_id, Boolean(current.is_longterm_pool));
@@ -656,11 +744,11 @@
       const idSet = new Set(customQuestionIds);
       pool = getAllQuestions().filter((q) => idSet.has(q.question_id) && q.mc_options && q.mc_options.length === 4);
     } else if (state.quizMode === "longterm") {
-      pool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && q.mc_options && q.mc_options.length === 4);
+      pool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
     } else if (state.quizMode === "weak") {
-      pool = getAllQuestions().filter((q) => isCardWeak(q.question_id) && q.mc_options && q.mc_options.length === 4);
+      pool = getAllQuestions().filter((q) => isCardWeak(q.question_id) && matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
     } else if (state.quizMode === "ap1") {
-      pool = shuffleArray(getAllQuestions().filter((q) => q.mc_options && q.mc_options.length === 4)).slice(0, 20);
+      pool = shuffleArray(getAllQuestions().filter((q) => matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4)).slice(0, 20);
     } else {
       pool = getQuestionsForCurrentScope().filter((q) => q.mc_options && q.mc_options.length === 4);
     }
@@ -705,6 +793,7 @@
     const active = getActiveSubject();
     if (!container || !active) return;
 
+    const showOriginBar = state.quizMode !== "scope" || state.studyScope === "longterm";
     const filterHtml = `
       <div class="filter-bar">
         <button type="button" class="chip ${state.quizMode === "scope" ? "is-active" : ""}" data-qmode="scope">${escapeHtml(active.short_title)}</button>
@@ -712,6 +801,7 @@
         <button type="button" class="chip ${state.quizMode === "weak" ? "is-active" : ""}" data-qmode="weak">Schwaechen</button>
         <button type="button" class="chip ${state.quizMode === "ap1" ? "is-active" : ""}" data-qmode="ap1">Gesamt-Mix (20)</button>
       </div>
+      ${showOriginBar ? renderOriginFilterBar() : ""}
     `;
 
     const q = state.quizQueue[state.quizIndex];
@@ -772,7 +862,7 @@
         ${hasSteps ? `
           <details class="details-box">
             <summary>Rechenweg / Loesungsschritte anzeigen (${q.solution_steps_html.length})</summary>
-            <ol>${q.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+            <ol>${q.solution_steps_html.map((s) => `<li>${stripStepPrefixHtml(s)}</li>`).join("")}</ol>
           </details>
         ` : ""}
       `;
@@ -784,6 +874,8 @@
         <div class="subject-head">
           <div class="badge-row">
             <span class="badge badge-accent num">Frage ${state.quizIndex + 1} / ${state.quizQueue.length}</span>
+            ${renderOriginBadge(q)}
+            ${state.quizMode !== "scope" && q._subject_short ? `<span class="badge">${escapeHtml(q._subject_short)}</span>` : ""}
             <span class="badge">${isMulti ? "Mehrere Antworten" : "Single Choice"}</span>
             <span class="badge">${escapeHtml(q.topic_id)}</span>
           </div>
@@ -832,9 +924,16 @@
   }
 
   function bindQuizFilterHandlers(container) {
+    bindOriginFilterBar(container);
     container.querySelectorAll("[data-qmode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.quizMode = btn.getAttribute("data-qmode");
+        const mode = btn.getAttribute("data-qmode");
+        state.quizMode = mode;
+        if (mode === "scope" && state.studyScope === "longterm") {
+          state.studyScope = "block";
+        } else if (mode === "longterm") {
+          state.studyScope = "longterm";
+        }
         initQuizSession();
         renderQuiz();
       });
@@ -845,10 +944,14 @@
   function getFilteredHaeppchen() {
     const active = getActiveSubject();
     const query = (state.poolSearch || "").trim().toLowerCase();
-    let list = state.poolFilterLongtermOnly || state.studyScope === "longterm" || query
+    const useAll = state.poolFilterLongtermOnly || state.studyScope === "longterm" || state.originFilter !== "all" || query;
+    let list = useAll
       ? getAllHaeppchen()
-      : (active ? (active.haeppchen || []).map((h) => Object.assign({ _subject_code: active.subject_code, _subject_short: active.short_title }, h)) : []);
+      : (active ? (active.haeppchen || []).map((h) => Object.assign({ _subject_code: active.subject_code, _subject_short: active.short_title, origin: h.origin || active.origin || "schule", origin_label: h.origin_label || active.origin_label || "Schule" }, h)) : []);
 
+    if (useAll && state.originFilter !== "all") {
+      list = list.filter((h) => matchesOriginFilter(h));
+    }
     if (state.poolFilterLongtermOnly) {
       list = list.filter((h) => isHaeppchenInLongtermPool(h));
     }
@@ -889,6 +992,7 @@
         <button type="button" class="chip ${state.poolView === "formulas" ? "is-active" : ""}" data-pview="formulas">Formeln & Normen</button>
         <button type="button" class="chip ${state.poolFilterLongtermOnly ? "is-active" : ""}" id="poolLongtermToggle">Nur IHK-Pruefungspool</button>
       </div>
+      ${renderOriginFilterBar()}
     `;
 
     if (!list.length) {
@@ -909,6 +1013,7 @@
             <div class="subject-head">
               <div>
                 <div class="badge-row">
+                  ${renderOriginBadge(h)}
                   <span class="badge">${escapeHtml(h._subject_short || active.short_title)}</span>
                   <span class="badge">${escapeHtml(h.haeppchen_id)}</span>
                   <span class="badge">${escapeHtml(h.cycle_label || "Block 1")}</span>
@@ -960,6 +1065,7 @@
         <div class="subject-head">
           <div class="badge-row">
             <span class="badge badge-accent num">Haeppchen ${idx + 1} / ${list.length}</span>
+            ${renderOriginBadge(item)}
             <span class="badge">${escapeHtml(item.cycle_label || "Block 1")}</span>
             <span class="badge">${escapeHtml(tracks)}</span>
             ${isDone ? '<span class="badge badge-success">Sitzt</span>' : ""}
@@ -1065,6 +1171,7 @@
   }
 
   function bindPoolControls(container) {
+    bindOriginFilterBar(container);
     const sel = container.querySelector("#haeppchenSubjectSel");
     if (sel) sel.addEventListener("change", (e) => selectSubject(e.target.value));
 
@@ -1121,18 +1228,27 @@
     let sourceCode = active.subject_code;
     let noCalc = active.no_calculator;
 
+    const originSuffix =
+      state.originFilter === "betrieb"
+        ? " · Nur Betrieb"
+        : state.originFilter === "schule"
+        ? " · Nur Schule"
+        : " · Schule + Betrieb";
+
     if (state.examSource === "longterm") {
-      rawPool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && q.mc_options && q.mc_options.length === 4);
-      label = "IHK-Pruefungspool (AP1/AP2 + Gepinnt)";
+      rawPool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
+      label = `IHK-Pruefungspool (AP1/AP2 + Gepinnt${originSuffix})`;
       sourceCode = "IHK-POOL";
       noCalc = false;
     } else if (state.examSource === "all") {
-      rawPool = getAllQuestions().filter((q) => q.mc_options && q.mc_options.length === 4);
-      label = "Gesamt-Mix (alle Faecher)";
+      rawPool = getAllQuestions().filter((q) => matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
+      label = `Gesamt-Mix (${state.originFilter === "all" ? "alle Faecher" : state.originFilter === "betrieb" ? "Nur Betrieb" : "Nur Schule"})`;
       sourceCode = "GESAMT-MIX";
       noCalc = false;
     } else {
-      rawPool = (active.questions || []).filter((q) => q.mc_options && q.mc_options.length === 4);
+      rawPool = (active.questions || [])
+        .map((q) => Object.assign({ origin: q.origin || active.origin || "schule", origin_label: q.origin_label || active.origin_label || "Schule" }, q))
+        .filter((q) => q.mc_options && q.mc_options.length === 4);
     }
 
     const pool = shuffleArray(rawPool).slice(0, state.examCount);
@@ -1289,6 +1405,7 @@
             <button type="button" class="chip ${state.examSource === "longterm" ? "is-active" : ""}" data-exsrc="longterm">IHK-Pruefungspool</button>
             <button type="button" class="chip ${state.examSource === "all" ? "is-active" : ""}" data-exsrc="all">Gesamt-Mix</button>
           </div>
+          ${state.examSource === "subject" ? "" : renderOriginFilterBar()}
           <div class="filter-bar">
             <button type="button" class="chip ${state.examCount === 10 ? "is-active" : ""}" data-excnt="10">10 Fragen</button>
             <button type="button" class="chip ${state.examCount === 20 ? "is-active" : ""}" data-excnt="20">20 Fragen</button>
@@ -1301,6 +1418,7 @@
         </div>
         ${audioCardHtml}
       `;
+      bindOriginFilterBar(container);
       container.querySelectorAll("[data-exsrc]").forEach((b) => {
         b.addEventListener("click", () => {
           state.examSource = b.getAttribute("data-exsrc");
@@ -1360,7 +1478,10 @@
         return `
           <div class="card">
             <div class="subject-head">
-              <span class="badge num">Aufgabe ${idx + 1} / ${ex.items.length}</span>
+              <div class="badge-row">
+                <span class="badge num">Aufgabe ${idx + 1} / ${ex.items.length}</span>
+                ${renderOriginBadge(item.question)}
+              </div>
               <span class="badge">${isMulti ? "Mehrere Antworten" : "Single Choice"}</span>
             </div>
             <h3 style="margin-top:10px">${item.question.flashcard_front_html}</h3>
@@ -1369,7 +1490,7 @@
             ${ex.finished && hasSteps ? `
               <details class="details-box">
                 <summary>Rechenweg / Loesungsschritte</summary>
-                <ol>${item.question.solution_steps_html.map((s) => `<li>${s}</li>`).join("")}</ol>
+                <ol>${item.question.solution_steps_html.map((s) => `<li>${stripStepPrefixHtml(s)}</li>`).join("")}</ol>
               </details>
             ` : ""}
           </div>
@@ -1474,9 +1595,14 @@
     const dl = document.getElementById("appMetaDl");
     if (dl && state.bundle) {
       const poolTopics = getAllHaeppchen().filter((h) => isHaeppchenInLongtermPool(h)).length;
+      const schuleSubjs = Number(state.bundle.summary.schule_subjects_count) || 0;
+      const betriebSubjs = Number(state.bundle.summary.betrieb_subjects_count) || 0;
+      const schuleQs = Number(state.bundle.summary.schule_questions_count) || 0;
+      const betriebQs = Number(state.bundle.summary.betrieb_questions_count) || 0;
       dl.innerHTML = `
         <dt>Bundle-Hash</dt><dd class="num">${escapeHtml(state.bundle.bundle_hash)}</dd>
         <dt>Faecher / Fragen</dt><dd class="num">${Number(state.bundle.summary.subjects_count)} / ${Number(state.bundle.summary.questions_count)}</dd>
+        <dt>Schule / Betrieb</dt><dd class="num">${schuleSubjs} (${schuleQs} Fr.) / ${betriebSubjs} (${betriebQs} Fr.)</dd>
         <dt>Pruefungspool-Themen</dt><dd class="num">${poolTopics} / ${Number(state.bundle.summary.haeppchen_count)}</dd>
         <dt>Netzwerk</dt><dd>${navigator.onLine ? "Online" : "Offline"}</dd>
         <dt>Revision</dt><dd class="num">${Number(state.progress.revision) || 1}</dd>

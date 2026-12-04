@@ -52,30 +52,63 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
     bundle = json.loads((REPO_ROOT / "public_bundle.json").read_text(encoding="utf-8"))
     assert bundle["schema_version"] == 2
     assert len(bundle["bundle_hash"]) == 16
-    assert bundle["summary"]["subjects_count"] == 10
-    assert bundle["summary"]["topics_count"] == 55
-    assert bundle["summary"]["haeppchen_count"] == 55
-    assert bundle["summary"]["questions_count"] == 156
-    assert bundle["summary"]["mc_ready_count"] == 156
-    assert bundle["summary"]["longterm_topics_count"] >= 40
-    assert bundle["summary"]["longterm_questions_count"] >= 100
+    assert bundle["summary"]["subjects_count"] == 11
+    assert bundle["summary"]["topics_count"] == 69
+    assert bundle["summary"]["haeppchen_count"] == 69
+    assert bundle["summary"]["questions_count"] == 198
+    assert bundle["summary"]["mc_ready_count"] == 198
+    assert bundle["summary"]["longterm_topics_count"] >= 53
+    assert bundle["summary"]["longterm_questions_count"] >= 140
+    assert bundle["summary"]["betrieb_subjects_count"] == 1
+    assert bundle["summary"]["schule_subjects_count"] == 10
+    assert bundle["summary"]["betrieb_questions_count"] == 42
+    assert bundle["summary"]["schule_questions_count"] == 156
 
     raw = json.dumps(bundle, ensure_ascii=False)
     assert "Korrektur Hinweis" not in raw
+    assert "[!IMPORTANT]" not in raw
+    assert "[!WARNING]" not in raw
 
+    origins_seen: set[str] = set()
     for subj in bundle["subjects"]:
         assert "drive_folder" not in subj
         assert "exam_date" not in subj
         assert "corrections" not in subj
         assert "knowledge_markdown" not in subj
+        assert subj["origin"] in {"betrieb", "schule"}
+        assert subj["origin_label"] in {"Betrieb", "Schule"}
+        origins_seen.add(subj["origin"])
         assert isinstance(subj["cycles"], list) and len(subj["cycles"]) >= 1
         assert subj["active_cycle"] in subj["cycles"]
+        for h in subj["haeppchen"]:
+            assert h["origin"] == subj["origin"]
+            assert h["origin_label"] == subj["origin_label"]
         for q in subj["questions"]:
             assert "source_ref" not in q
+            assert q["origin"] == subj["origin"]
+            assert q["origin_label"] == subj["origin_label"]
             assert len(q["mc_options"]) == 4
             assert len(q["mc_correct_indices"]) >= 1
             assert isinstance(q["exam_tracks"], list) and "KA" in q["exam_tracks"]
             assert isinstance(q["is_longterm_pool"], bool)
+
+    assert origins_seen == {"betrieb", "schule"}
+    betrieb_subjs = [s for s in bundle["subjects"] if s["subject_code"] == "Betrieb_ET"]
+    assert len(betrieb_subjs) == 1
+    assert betrieb_subjs[0]["origin"] == "betrieb"
+    assert betrieb_subjs[0]["origin_label"] == "Betrieb"
+    assert betrieb_subjs[0]["questions_count"] == 42
+
+
+def test_pwa_ui_contains_origin_badges_and_filters() -> None:
+    css = (REPO_ROOT / "styles.css").read_text(encoding="utf-8")
+    js = (REPO_ROOT / "app.js").read_text(encoding="utf-8")
+    assert ".badge-betrieb" in css
+    assert ".badge-schule" in css
+    assert ".subject-card.is-betrieb" in css
+    assert "renderOriginFilterBar" in js
+    assert "renderOriginBadge" in js
+    assert "matchesOriginFilter" in js
 
 
 def test_manifest_and_service_worker_subpath_compliance() -> None:
