@@ -11,6 +11,8 @@
   const PROGRESS_SCHEMA_VERSION = 2;
   const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
   const VALID_RATINGS = new Set(["again", "hard", "good", "easy"]);
+  const VALID_TOPIC_STATUSES = new Set(["open", "unsure", "mastered"]);
+  const TOPIC_STATUS_RANK = { open: 1, unsure: 2, mastered: 3 };
 
   function round2(val) {
     return Math.round(val * 100) / 100;
@@ -51,6 +53,7 @@
       pinned_topics: [],
       unpinned_topics: [],
       pinned_questions: [],
+      topic_status: {},
       exam_history: [],
     };
   }
@@ -133,6 +136,71 @@
       updated_at: ts,
       requeue_in_session: requeueInSession,
     };
+  }
+
+  /**
+   * Liefert exakte naechste SM-2-Intervall-Vorschau fuer alle 4 Bewertungsstufen.
+   */
+  function previewIntervals(card, todayIso) {
+    if (!isValidIsoDate(todayIso)) {
+      throw new Error("Ungueltiges ISO-Datum fuer Vorschau: " + todayIso);
+    }
+    const formatDays = (days) => {
+      const d = Math.max(0, Math.floor(Number(days) || 0));
+      if (d <= 0) return "in 3 Karten";
+      if (d === 1) return "1 Tag";
+      if (d < 30) return d + " Tage";
+      const months = Math.round(d / 30);
+      return months <= 1 ? "1 Monat" : months + " Monate";
+    };
+    const out = {};
+    for (const r of ["again", "hard", "good", "easy"]) {
+      const next = rateCard(card, r, todayIso, "1970-01-01T00:00:00Z");
+      out[r] = r === "again" ? "in 3 Karten" : formatDays(next.interval_days);
+    }
+    return out;
+  }
+
+  /**
+   * Gibt den persistenten Lernstatus eines Themas zurueck ("open" | "unsure" | "mastered").
+   */
+  function getTopicStatus(state, topicId) {
+    const tid = String(topicId || "").trim();
+    if (!tid || FORBIDDEN_KEYS.has(tid)) return "open";
+    const map = state && state.topic_status && typeof state.topic_status === "object" ? state.topic_status : null;
+    if (map && Object.prototype.hasOwnProperty.call(map, tid) && VALID_TOPIC_STATUSES.has(map[tid])) {
+      return map[tid];
+    }
+    const completed = Array.isArray(state && state.completed_haeppchen) ? state.completed_haeppchen : [];
+    return completed.includes(tid) ? "mastered" : "open";
+  }
+
+  /**
+   * Setzt den Lernstatus eines Themas ("open" | "unsure" | "mastered") konsistent mit completed_haeppchen.
+   */
+  function setTopicStatus(state, topicId, status) {
+    const tid = String(topicId || "").trim();
+    if (!tid || FORBIDDEN_KEYS.has(tid)) return state;
+    if (!VALID_TOPIC_STATUSES.has(status)) {
+      throw new Error("Ungueltiger Themen-Status: " + status);
+    }
+    const prevMap = (state && state.topic_status && typeof state.topic_status === "object") ? state.topic_status : {};
+    const nextMap = {};
+    for (const k of Object.keys(prevMap)) {
+      if (!FORBIDDEN_KEYS.has(k) && VALID_TOPIC_STATUSES.has(prevMap[k])) {
+        nextMap[k] = prevMap[k];
+      }
+    }
+    nextMap[tid] = status;
+
+    const doneSet = new Set(Array.isArray(state && state.completed_haeppchen) ? state.completed_haeppchen.map(String) : []);
+    if (status === "mastered") doneSet.add(tid);
+    else doneSet.delete(tid);
+
+    return Object.assign({}, state, {
+      topic_status: nextMap,
+      completed_haeppchen: Array.from(doneSet).sort(),
+    });
   }
 
   /**
@@ -292,6 +360,19 @@
     if (raw.last_study_date && !isValidIsoDate(raw.last_study_date)) {
       errors.push("last_study_date muss YYYY-MM-DD sein.");
     }
+    if (raw.topic_status !== undefined) {
+      if (typeof raw.topic_status !== "object" || raw.topic_status === null || Array.isArray(raw.topic_status)) {
+        errors.push("topic_status muss ein Objekt sein.");
+      } else {
+        for (const tid of Object.keys(raw.topic_status)) {
+          if (FORBIDDEN_KEYS.has(tid)) {
+            errors.push("Unzulaessiger Schluessel in topic_status: " + tid);
+          } else if (!VALID_TOPIC_STATUSES.has(raw.topic_status[tid])) {
+            errors.push("Ungueltiger Statuswert in topic_status fuer " + tid);
+          }
+        }
+      }
+    }
     return { valid: errors.length === 0, errors: errors };
   }
 
@@ -426,7 +507,26 @@
       mergedStreak = Math.max(mergedStreak, Math.max(0, Math.floor(Number(imp.streak_days) || 0)));
     }
 
-    // 6. focus_subject, daily_goal & revision
+    // 6. topic_status: deterministischer Merge (hoeherer Beherrschungsgrad gewinnt) + Abgleich mit completed_haeppchen
+    const mergedTopicStatus = {};
+    for (const src of [loc.topic_status || {}, imp.topic_status || {}]) {
+      for (const tid of Object.keys(src)) {
+        if (FORBIDDEN_KEYS.has(tid)) continue;
+        const val = src[tid];
+        if (!VALID_TOPIC_STATUSES.has(val)) continue;
+        const prev = mergedTopicStatus[tid];
+        if (!prev || TOPIC_STATUS_RANK[val] >= TOPIC_STATUS_RANK[prev]) {
+          mergedTopicStatus[tid] = val;
+        }
+      }
+    }
+    for (const tid of mergedHaeppchen) {
+      if (!Object.prototype.hasOwnProperty.call(mergedTopicStatus, tid)) {
+        mergedTopicStatus[tid] = "mastered";
+      }
+    }
+
+    // 7. focus_subject, daily_goal & revision
     const uLoc = String(loc.updated_at || "");
     const uImp = String(imp.updated_at || "");
     const impNewer = uImp > uLoc;
@@ -451,6 +551,7 @@
       pinned_topics: mergedPinnedTopics,
       unpinned_topics: mergedUnpinnedTopics,
       pinned_questions: mergedPinnedQuestions,
+      topic_status: mergedTopicStatus,
       exam_history: mergedExams,
     };
   }
@@ -460,6 +561,9 @@
     addDays,
     createEmptyProgress,
     rateCard,
+    previewIntervals,
+    getTopicStatus,
+    setTopicStatus,
     updateStreak,
     recordDailyReview,
     isTopicInLongtermPool,

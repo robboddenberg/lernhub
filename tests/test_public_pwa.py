@@ -53,21 +53,23 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
     assert bundle["schema_version"] == 2
     assert len(bundle["bundle_hash"]) == 16
     assert bundle["summary"]["subjects_count"] == 11
-    assert bundle["summary"]["topics_count"] == 69
-    assert bundle["summary"]["haeppchen_count"] == 69
-    assert bundle["summary"]["questions_count"] == 198
-    assert bundle["summary"]["mc_ready_count"] == 198
-    assert bundle["summary"]["longterm_topics_count"] >= 53
-    assert bundle["summary"]["longterm_questions_count"] >= 140
+    assert bundle["summary"]["topics_count"] == 72
+    assert bundle["summary"]["haeppchen_count"] == 72
+    assert bundle["summary"]["questions_count"] == 207
+    assert bundle["summary"]["mc_ready_count"] == 207
+    assert bundle["summary"]["longterm_topics_count"] >= 56
+    assert bundle["summary"]["longterm_questions_count"] >= 149
     assert bundle["summary"]["betrieb_subjects_count"] == 1
     assert bundle["summary"]["schule_subjects_count"] == 10
-    assert bundle["summary"]["betrieb_questions_count"] == 42
-    assert bundle["summary"]["schule_questions_count"] == 156
+    assert bundle["summary"]["betrieb_questions_count"] == 45
+    assert bundle["summary"]["schule_questions_count"] == 162
 
     raw = json.dumps(bundle, ensure_ascii=False)
     assert "Korrektur Hinweis" not in raw
     assert "[!IMPORTANT]" not in raw
     assert "[!WARNING]" not in raw
+    assert "<strong>Achtung:</strong></blockquote>" not in raw
+    assert "<strong>Wichtig:</strong></blockquote>" not in raw
 
     origins_seen: set[str] = set()
     for subj in bundle["subjects"]:
@@ -91,13 +93,14 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
             assert len(q["mc_correct_indices"]) >= 1
             assert isinstance(q["exam_tracks"], list) and "KA" in q["exam_tracks"]
             assert isinstance(q["is_longterm_pool"], bool)
+            assert isinstance(q["hints"], list) and len(q["hints"]) >= 1
 
     assert origins_seen == {"betrieb", "schule"}
     betrieb_subjs = [s for s in bundle["subjects"] if s["subject_code"] == "Betrieb_ET"]
     assert len(betrieb_subjs) == 1
     assert betrieb_subjs[0]["origin"] == "betrieb"
     assert betrieb_subjs[0]["origin_label"] == "Betrieb"
-    assert betrieb_subjs[0]["questions_count"] == 42
+    assert betrieb_subjs[0]["questions_count"] == 45
 
 
 def test_pwa_ui_contains_origin_badges_and_filters() -> None:
@@ -109,6 +112,11 @@ def test_pwa_ui_contains_origin_badges_and_filters() -> None:
     assert "renderOriginFilterBar" in js
     assert "renderOriginBadge" in js
     assert "matchesOriginFilter" in js
+    assert "evaluateActiveRecall" in js
+    assert "generateTrainerTask" in js
+    assert "parseHashRoute" in js
+    assert ".table-wrap" in css
+    assert ".topic-jump-grid" in css
 
 
 def test_manifest_and_service_worker_subpath_compliance() -> None:
@@ -256,6 +264,23 @@ assert.strictEqual(merged.daily_reviews["2026-12-04"], 4);
 assert.deepStrictEqual(merged.pinned_topics, ["DE-01", "EN-02"]);
 assert.deepStrictEqual(merged.unpinned_topics, []);
 assert.deepStrictEqual(merged.pinned_questions, ["Q-DE-01-001", "Q-LF03-01-001"]);
+
+// 7. Intervall-Vorschau & topic_status inkl. Prototype-Pollution-Abwehr
+const pv = sm2.previewIntervals(null, "2026-12-04");
+assert.strictEqual(pv.again, "in 3 Karten");
+assert.strictEqual(pv.hard, "1 Tag");
+assert.strictEqual(pv.good, "1 Tag");
+assert.strictEqual(pv.easy, "4 Tage");
+
+let st2 = sm2.createEmptyProgress("2026-12-04T10:00:00Z");
+st2 = sm2.setTopicStatus(st2, "BETR-01", "unsure");
+assert.strictEqual(sm2.getTopicStatus(st2, "BETR-01"), "unsure");
+st2 = sm2.setTopicStatus(st2, "BETR-01", "mastered");
+assert.strictEqual(sm2.getTopicStatus(st2, "BETR-01"), "mastered");
+assert.strictEqual(st2.completed_haeppchen.includes("BETR-01"), true);
+
+const malStatus = JSON.parse('{{"schema_version": 2, "topic_status": {{"__proto__": "mastered"}}}}');
+assert.strictEqual(sm2.validateProgressPayload(malStatus).valid, false);
 console.log("SM2_V21_NODE_TESTS_OK");
 """
     proc = subprocess.run(
