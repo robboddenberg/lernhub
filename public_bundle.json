@@ -1,19 +1,21 @@
 {
   "schema_version": 2,
-  "bundle_hash": "0d5e1865877e8206",
-  "generated_at": "2026-12-04T06:03:57Z",
+  "bundle_hash": "6fdb85d4b6b6a724",
+  "generated_at": "2026-12-04T06:15:17Z",
   "summary": {
     "subjects_count": 11,
-    "topics_count": 72,
-    "haeppchen_count": 72,
-    "questions_count": 207,
-    "mc_ready_count": 207,
-    "longterm_topics_count": 57,
-    "longterm_questions_count": 155,
+    "topics_count": 80,
+    "haeppchen_count": 80,
+    "questions_count": 223,
+    "mc_ready_count": 223,
+    "longterm_topics_count": 62,
+    "longterm_questions_count": 165,
+    "gemini_topics_count": 11,
+    "gemini_questions_count": 25,
     "betrieb_subjects_count": 1,
     "schule_subjects_count": 10,
-    "betrieb_questions_count": 45,
-    "schule_questions_count": 162
+    "betrieb_questions_count": 42,
+    "schule_questions_count": 156
   },
   "subjects": [
     {
@@ -39,6 +41,8 @@
       "mc_ready_count": 18,
       "longterm_topics_count": 6,
       "longterm_questions_count": 18,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 3,
       "topics": [
         {
           "topic_id": "LF01-01",
@@ -187,8 +191,8 @@
             "Kostenvergleich",
             "Make-or-Buy"
           ],
-          "origin": "schule",
-          "origin_label": "Schule"
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -382,8 +386,8 @@
         },
         {
           "haeppchen_id": "LF01-06",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -1346,8 +1350,8 @@
         {
           "question_id": "Q-LF01-06-001",
           "topic_id": "LF01-06",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -1405,8 +1409,8 @@
         {
           "question_id": "Q-LF01-06-002",
           "topic_id": "LF01-06",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -1464,8 +1468,8 @@
         {
           "question_id": "Q-LF01-06-003",
           "topic_id": "LF01-06",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -1547,6 +1551,8 @@
       "mc_ready_count": 23,
       "longterm_topics_count": 8,
       "longterm_questions_count": 23,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 3,
       "topics": [
         {
           "topic_id": "LF03-01",
@@ -1775,8 +1781,8 @@
             "LC",
             "SC"
           ],
-          "origin": "schule",
-          "origin_label": "Schule"
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -2069,8 +2075,8 @@
         },
         {
           "haeppchen_id": "LF03-08",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -3341,8 +3347,8 @@
         {
           "question_id": "Q-LF03-08-001",
           "topic_id": "LF03-08",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -3401,8 +3407,8 @@
         {
           "question_id": "Q-LF03-08-002",
           "topic_id": "LF03-08",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -3469,8 +3475,8 @@
         {
           "question_id": "Q-LF03-08-003",
           "topic_id": "LF03-08",
-          "origin": "schule",
-          "origin_label": "Schule",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "KA01",
           "cycle_label": "Block 1",
           "exam_tracks": [
@@ -3547,12 +3553,14 @@
       "no_formula_sheet": true,
       "sort_priority": 3,
       "description": "Lernen & Arbeiten (Lerntypen, Zeitplanung, Lernhemmungen, UKZ/KZG/LZG, Gehirn, Schlaf) sowie Sprache, Kommunikation & Paul Watzlawicks 5 Axiome.",
-      "topics_count": 4,
-      "haeppchen_count": 4,
-      "questions_count": 14,
-      "mc_ready_count": 14,
+      "topics_count": 5,
+      "haeppchen_count": 5,
+      "questions_count": 16,
+      "mc_ready_count": 16,
       "longterm_topics_count": 0,
       "longterm_questions_count": 0,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "DE-01",
@@ -3662,6 +3670,33 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "DE-05",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "Schulz von Thun & Gespraechsfuehrung",
+          "unterthema": "4-Ohren-/4-Seiten-Modell (Schulz von Thun), Ich-Botschaften & Aktives Zuhoeren (Carl Rogers)",
+          "fachgebiet": "Kommunikationspsychologie",
+          "exam_relevance": "Klassenarbeit",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "difficulty": 2,
+          "norms_formulas": "4 Ebenen: Sachebene, Selbstoffenbarung, Beziehung, Appell; Ich-Botschaft statt Du-Vorwurf",
+          "tags": [
+            "Schulz von Thun",
+            "4-Seiten-Modell",
+            "Sachebene",
+            "Selbstoffenbarung",
+            "Beziehung",
+            "Appell",
+            "Ich-Botschaft",
+            "Aktives Zuhoeren"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -3826,6 +3861,45 @@
             "Q-DE-04-012",
             "Q-DE-04-013",
             "Q-DE-04-014"
+          ]
+        },
+        {
+          "haeppchen_id": "DE-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "title": "4-Ohren-/4-Seiten-Modell (Schulz von Thun), Ich-Botschaften & Aktives Zuhoeren (Carl Rogers)",
+          "oberthema": "Schulz von Thun & Gespraechsfuehrung",
+          "intro_question": "Wie zerlegt man 'Im Serverraum ist es extrem warm!' nach Schulz von Thun und welches Ohr loest oft Konflikte aus?",
+          "intro_question_html": "Wie zerlegt man 'Im Serverraum ist es extrem warm!' nach Schulz von Thun und welches Ohr loest oft Konflikte aus?",
+          "core_explanation_html": "<ul><li><strong>Du-Botschaft (eskalierend):</strong> <em>\"Du machst deine Doku nie rechtzeitig!\"</em> (fuehrt zu Abwehr).</li><li><strong>Ich-Botschaft (konstruktiv, 3 Schritte):</strong> <strong>Beobachtung</strong> (<em>\"Mir faellt auf, dass die Uebergabedoku heute fehlt\"</em> ) + <strong>Wirkung/Gefuehl</strong> (<em>\"...das erschwert mir die Weiterarbeit beim Kunden\"</em>) + <strong>Wunsch</strong> (<em>\"Ich wuensche mir die Notizen bis 16 Uhr\"</em>).</li><li><strong>Aktives Zuhoeren:</strong> Ausreden lassen, Blickkontakt/Nicken, <strong>Paraphrasieren</strong> (<em>\"Habe ich richtig verstanden, dass...?\"</em>) und Gefuehle spiegeln.</li></ul>",
+          "speech_text": "Punkt: Du-Botschaft (eskalierend): \"Du machst deine Doku nie rechtzeitig!\" (fuehrt zu Abwehr). Punkt: Ich-Botschaft (konstruktiv, 3 Schritte): Beobachtung (\"Mir faellt auf, dass die Uebergabedoku heute fehlt\" ) + Wirkung/Gefuehl (\"...das erschwert mir die Weiterarbeit beim Kunden\") + Wunsch (\"Ich wuensche mir die Notizen bis 16 Uhr\"). Punkt: Aktives Zuhoeren: Ausreden lassen, Blickkontakt/Nicken, Paraphrasieren (\"Habe ich richtig verstanden, dass...?\") und Gefuehle spiegeln.",
+          "structure_box": {
+            "fachgebiet": "Kommunikationspsychologie",
+            "norms_formulas": "4 Ebenen: Sachebene, Selbstoffenbarung, Beziehung, Appell; Ich-Botschaft statt Du-Vorwurf",
+            "norms_formulas_html": "4 Ebenen: Sachebene, Selbstoffenbarung, Beziehung, Appell; Ich-Botschaft statt Du-Vorwurf",
+            "tags": [
+              "Schulz von Thun",
+              "4-Seiten-Modell",
+              "Sachebene",
+              "Selbstoffenbarung",
+              "Beziehung",
+              "Appell",
+              "Ich-Botschaft",
+              "Aktives Zuhoeren"
+            ],
+            "exam_relevance": "Klassenarbeit"
+          },
+          "exam_phrase": "Sache: Temperatur hoch. Selbstoffenbarung: Ich bin besorgt. Beziehung: Vorwurf ('Du kuemmerst dich nicht') vs. Vertrauen. Appell: Klima pruefen! Konflikte entstehen oft ueber das Beziehungsohr.",
+          "exam_phrase_html": "Sache: Temperatur hoch. Selbstoffenbarung: Ich bin besorgt. Beziehung: Vorwurf ('Du kuemmerst dich nicht') vs. Vertrauen. Appell: Klima pruefen! Konflikte entstehen oft ueber das Beziehungsohr.",
+          "related_question_ids": [
+            "Q-DE-05-015",
+            "Q-DE-05-016"
           ]
         }
       ],
@@ -4725,6 +4799,126 @@
           "mc_explanation_html": "Widersprueche zwischen Wort und Koerpersprache (4. Axiom), sich hochschaukelnde Machtkaempfe (5. Axiom), Stellvertreterstreits ueber die Beziehung (2. Axiom) und wechselseitige Interpunktion (3. Axiom) sind korrekt. Komplementaritaet ist erst problematisch, wenn sie erstarrt.",
           "speech_prompt": "Welche typischen Alltagsbeispiele entsprechen fachlich korrekt Watzlawicks Axiomen 2, 3, 4 und 5?",
           "speech_answer": "Antwort: Korrekt: Widerspruch Wort/Seufzer (Axiom 4), Ueberbieten (symmetrische Eskalation, Axiom 5), Spuelmaschine statt Wertschaetzung (Axiom 2), Noergeln/Rueckzug (Interpunktion, Axiom 3). Falsch: Komplementaritaet sei per se krankhaft.. Typische Pruefungsfalle: E faelschlich ankreuzen, weil Komplementaritaet pauschal mit Unterdrueckung gleichgesetzt wird.."
+        },
+        {
+          "question_id": "Q-DE-05-015",
+          "topic_id": "DE-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ein Kollege sagt beim Betreten des Raumes: 'Im Serverraum ist es heute extrem warm!' Analysiere diese Aussage vollstaendig mithilfe der vier Seiten nach Friedemann Schulz von Thun und benenne, auf welchem 'Ohr' Missverstaendnisse besonders haeufig entstehen.",
+          "prompt_html": "Ein Kollege sagt beim Betreten des Raumes: 'Im Serverraum ist es heute extrem warm!' Analysiere diese Aussage vollstaendig mithilfe der vier Seiten nach Friedemann Schulz von Thun und benenne, auf welchem 'Ohr' Missverstaendnisse besonders haeufig entstehen.",
+          "final_answer": "Sache: Temperatur hoch; Selbstoffenbarung: Sorge/Unwohlsein; Beziehung: Vorwurf vs. Kooperation; Appell: Klima pruefen! Haefige Konflikte durch ueberempfindliches Beziehungsohr.",
+          "final_answer_html": "Sache: Temperatur hoch; Selbstoffenbarung: Sorge/Unwohlsein; Beziehung: Vorwurf vs. Kooperation; Appell: Klima pruefen! Haefige Konflikte durch ueberempfindliches Beziehungsohr.",
+          "solution_steps": [
+            "1. Sachebene: Die aktuelle Raumtemperatur im Serverraum liegt ungewoehnlich hoch.",
+            "2. Selbstoffenbarung: Der Sprecher sorgt sich um die Ausfallsicherheit oder findet die Hitze unangenehm.",
+            "3. Beziehungsseite: Je nach Tonfall z. B. 'Ich traue dir zu, das zu loesen' oder vorwurfsvoll 'Du kontrollierst die Klimaanlage nicht richtig'.",
+            "4. Appellseite: 'Pruefe bitte sofort die Klimaanlage / oeffne die Tuer!'",
+            "5. Konfliktohr: Besonders haeufig eskalieren Gespraeche, wenn der Hoerer sachliche Aussagen auf dem Beziehungsohr als persoenlichen Angriff deutet."
+          ],
+          "solution_steps_html": [
+            "1. Sachebene: Die aktuelle Raumtemperatur im Serverraum liegt ungewoehnlich hoch.",
+            "2. Selbstoffenbarung: Der Sprecher sorgt sich um die Ausfallsicherheit oder findet die Hitze unangenehm.",
+            "3. Beziehungsseite: Je nach Tonfall z. B. 'Ich traue dir zu, das zu loesen' oder vorwurfsvoll 'Du kontrollierst die Klimaanlage nicht richtig'.",
+            "4. Appellseite: 'Pruefe bitte sofort die Klimaanlage / oeffne die Tuer!'",
+            "5. Konfliktohr: Besonders haeufig eskalieren Gespraeche, wenn der Hoerer sachliche Aussagen auf dem Beziehungsohr als persoenlichen Angriff deutet."
+          ],
+          "hints": [
+            "Die 4 Seiten sind: Sache, Selbstoffenbarung, Beziehung, Appell.",
+            "Auf welchem Ohr interpretiert ein Empfaenger oft persoenliche Vorwuerfe in neutrale Saetze hinein?"
+          ],
+          "common_pitfalls": "Selbstoffenbarung ('was sagt es ueber den Sender?') und Appell ('was soll der Hoerer tun?') miteinander verwechseln.",
+          "common_pitfalls_html": "Selbstoffenbarung ('was sagt es ueber den Sender?') und Appell ('was soll der Hoerer tun?') miteinander verwechseln.",
+          "flashcard_front": "Wie zerlegt man 'Im Serverraum ist es extrem warm!' nach Schulz von Thun und welches Ohr loest oft Konflikte aus?",
+          "flashcard_front_html": "Wie zerlegt man 'Im Serverraum ist es extrem warm!' nach Schulz von Thun und welches Ohr loest oft Konflikte aus?",
+          "flashcard_back": "Sache: Temperatur hoch. Selbstoffenbarung: Ich bin besorgt. Beziehung: Vorwurf ('Du kuemmerst dich nicht') vs. Vertrauen. Appell: Klima pruefen! Konflikte entstehen oft ueber das Beziehungsohr.",
+          "flashcard_back_html": "Sache: Temperatur hoch. Selbstoffenbarung: Ich bin besorgt. Beziehung: Vorwurf ('Du kuemmerst dich nicht') vs. Vertrauen. Appell: Klima pruefen! Konflikte entstehen oft ueber das Beziehungsohr.",
+          "mc_options": [
+            "Die 4 Seiten lauten Sender, Kanal, Empfaenger und Rauschen; Konflikte entstehen nur auf der Sachebene.",
+            "Sache (Fakt), Selbstoffenbarung (Sender-Gefuehl), Beziehung (Status/Vorwurf), Appell (Handlungsaufforderung); besonders anfaellig ist das Beziehungsohr.",
+            "Der Appell drueckt ausschliesslich Fakten aus; die Selbstoffenbarung verlangt immer eine sofortige Handlung vom Empfaenger.",
+            "Nach Schulz von Thun enthaelt eine reine Sachinformation niemals Beziehungs- oder Appellaspekte."
+          ],
+          "mc_options_html": [
+            "Die 4 Seiten lauten Sender, Kanal, Empfaenger und Rauschen; Konflikte entstehen nur auf der Sachebene.",
+            "Sache (Fakt), Selbstoffenbarung (Sender-Gefuehl), Beziehung (Status/Vorwurf), Appell (Handlungsaufforderung); besonders anfaellig ist das Beziehungsohr.",
+            "Der Appell drueckt ausschliesslich Fakten aus; die Selbstoffenbarung verlangt immer eine sofortige Handlung vom Empfaenger.",
+            "Nach Schulz von Thun enthaelt eine reine Sachinformation niemals Beziehungs- oder Appellaspekte."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "Jede Nachricht hat immer alle 4 Ebenen. Hoert der Empfaenger stark auf dem Beziehungsohr, fasst er neutrale Feststellungen leicht als Abwertung oder Vorwurf auf.",
+          "mc_explanation_html": "Jede Nachricht hat immer alle 4 Ebenen. Hoert der Empfaenger stark auf dem Beziehungsohr, fasst er neutrale Feststellungen leicht als Abwertung oder Vorwurf auf.",
+          "speech_prompt": "Wie zerlegt man 'Im Serverraum ist es extrem warm!' nach Schulz von Thun und welches Ohr loest oft Konflikte aus?",
+          "speech_answer": "Antwort: Sache: Temperatur hoch. Selbstoffenbarung: Ich bin besorgt. Beziehung: Vorwurf ('Du kuemmerst dich nicht') vs. Vertrauen. Appell: Klima pruefen! Konflikte entstehen oft ueber das Beziehungsohr.. Typische Pruefungsfalle: Selbstoffenbarung ('was sagt es ueber den Sender?') und Appell ('was soll der Hoerer tun?') miteinander verwechseln.."
+        },
+        {
+          "question_id": "Q-DE-05-016",
+          "topic_id": "DE-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Warum eskalieren Du-Botschaften wie 'Du unterbrichst mich dauernd und hoerst nie zu!'? Forme diesen Satz in eine dreiteilige Ich-Botschaft um und nenne zwei Methoden des Aktiven Zuhoerens.",
+          "prompt_html": "Warum eskalieren Du-Botschaften wie 'Du unterbrichst mich dauernd und hoerst nie zu!'? Forme diesen Satz in eine dreiteilige Ich-Botschaft um und nenne zwei Methoden des Aktiven Zuhoerens.",
+          "final_answer": "Du-Botschaft erzeugt Gegenwehr; Ich-Botschaft = konkrete Beobachtung + eigenes Gefuehl/Wirkung + konkreter Wunsch; Aktives Zuhoeren = Paraphrasieren + nonverbale Zuwendung/Nachfragen.",
+          "final_answer_html": "Du-Botschaft erzeugt Gegenwehr; Ich-Botschaft = konkrete Beobachtung + eigenes Gefuehl/Wirkung + konkreter Wunsch; Aktives Zuhoeren = Paraphrasieren + nonverbale Zuwendung/Nachfragen.",
+          "solution_steps": [
+            "1. Problem Du-Botschaft: Pauschale Verallgemeinerungen ('immer', 'nie') wirken als Angriff und loesen Rechtfertigung oder Gegenangriff aus.",
+            "2. Ich-Botschaft (Beobachtung + Wirkung + Wunsch): 'Wenn meine Saetze waehrend meiner Vorstellung unterbrochen werden (Beobachtung), verliere ich den Faden und fuehle mich gestresst (Wirkung). Ich wuensche mir, meinen Punkt kurz zu Ende ausfuehren zu duerfen (Wunsch).'",
+            "3. Aktives Zuhoeren: Paraphrasieren (Inhalt in eigenen Worten pruefend wiederholen), offene Rueckfragen stellen und nonverbale Aufmerksamkeit (Blickkontakt, Ausreden lassen)."
+          ],
+          "solution_steps_html": [
+            "1. Problem Du-Botschaft: Pauschale Verallgemeinerungen ('immer', 'nie') wirken als Angriff und loesen Rechtfertigung oder Gegenangriff aus.",
+            "2. Ich-Botschaft (Beobachtung + Wirkung + Wunsch): 'Wenn meine Saetze waehrend meiner Vorstellung unterbrochen werden (Beobachtung), verliere ich den Faden und fuehle mich gestresst (Wirkung). Ich wuensche mir, meinen Punkt kurz zu Ende ausfuehren zu duerfen (Wunsch).'",
+            "3. Aktives Zuhoeren: Paraphrasieren (Inhalt in eigenen Worten pruefend wiederholen), offene Rueckfragen stellen und nonverbale Aufmerksamkeit (Blickkontakt, Ausreden lassen)."
+          ],
+          "hints": [
+            "Vermeide Reizwoerter wie 'immer', 'nie' und starte statt mit 'Du' mit der eigenen Wahrnehmung.",
+            "Beim Aktiven Zuhoeren spiegelt man das Gehoerte mit eigenen Worten (Paraphrasieren)."
+          ],
+          "common_pitfalls": "Sogenannte 'verkappte Du-Botschaften' formulieren wie 'Ich fuehle, dass du ein schlechter Zuhoerer bist!' (bleibt ein Vorwurf).",
+          "common_pitfalls_html": "Sogenannte 'verkappte Du-Botschaften' formulieren wie 'Ich fuehle, dass du ein schlechter Zuhoerer bist!' (bleibt ein Vorwurf).",
+          "flashcard_front": "Wie ist eine konstruktive Ich-Botschaft aufgebaut und woran erkennt man Aktives Zuhoeren?",
+          "flashcard_front_html": "Wie ist eine konstruktive Ich-Botschaft aufgebaut und woran erkennt man Aktives Zuhoeren?",
+          "flashcard_back": "Ich-Botschaft: 1) Konkrete Beobachtung ohne Wertung, 2) eigene Wirkung/Gefuehl, 3) konkreter Wunsch. Aktives Zuhoeren: Ausreden lassen, Blickkontakt, Paraphrasieren ('Verstehe ich richtig, dass...').",
+          "flashcard_back_html": "Ich-Botschaft: 1) Konkrete Beobachtung ohne Wertung, 2) eigene Wirkung/Gefuehl, 3) konkreter Wunsch. Aktives Zuhoeren: Ausreden lassen, Blickkontakt, Paraphrasieren ('Verstehe ich richtig, dass...').",
+          "mc_options": [
+            "'Ich finde, du arbeitest unzuverlaessig!' ist eine mustergueltige Ich-Botschaft.",
+            "Aktives Zuhoeren bedeutet, sofort eigene Ratschlaege und Gegenvorwuerfe einzubringen.",
+            "Ich-Botschaft = Beobachtung + Wirkung/Gefuehl + Wunsch; Aktives Zuhoeren = Ausreden lassen, Paraphrasieren & offenes Nachfragen.",
+            "Du-Botschaften mit Woertern wie 'immer' und 'nie' sind besonders deeskalierend."
+          ],
+          "mc_options_html": [
+            "'Ich finde, du arbeitest unzuverlaessig!' ist eine mustergueltige Ich-Botschaft.",
+            "Aktives Zuhoeren bedeutet, sofort eigene Ratschlaege und Gegenvorwuerfe einzubringen.",
+            "Ich-Botschaft = Beobachtung + Wirkung/Gefuehl + Wunsch; Aktives Zuhoeren = Ausreden lassen, Paraphrasieren &amp; offenes Nachfragen.",
+            "Du-Botschaften mit Woertern wie 'immer' und 'nie' sind besonders deeskalierend."
+          ],
+          "mc_correct_indices": [
+            2
+          ],
+          "mc_explanation": "Echte Ich-Botschaften trennen objektive Beobachtung von subjektiver Wirkung und konkretem Wunsch; Paraphrasieren sichert das gegenseitige Verstaendnis.",
+          "mc_explanation_html": "Echte Ich-Botschaften trennen objektive Beobachtung von subjektiver Wirkung und konkretem Wunsch; Paraphrasieren sichert das gegenseitige Verstaendnis.",
+          "speech_prompt": "Wie ist eine konstruktive Ich-Botschaft aufgebaut und woran erkennt man Aktives Zuhoeren?",
+          "speech_answer": "Antwort: Ich-Botschaft: 1) Konkrete Beobachtung ohne Wertung, 2) eigene Wirkung/Gefuehl, 3) konkreter Wunsch. Aktives Zuhoeren: Ausreden lassen, Blickkontakt, Paraphrasieren ('Verstehe ich richtig, dass...').. Typische Pruefungsfalle: Sogenannte 'verkappte Du-Botschaften' formulieren wie 'Ich fuehle, dass du ein schlechter Zuhoerer bist!' (bleibt ein Vorwurf).."
         }
       ]
     },
@@ -4745,12 +4939,14 @@
       "no_formula_sheet": true,
       "sort_priority": 4,
       "description": "Unit 121 bis 123 (at/on/in, on time vs in time, at/in the end) sowie Debating: Four-Day Workweek (32 h vs 4x10 h, Health Risks, Phrases & Vocab).",
-      "topics_count": 4,
-      "haeppchen_count": 4,
-      "questions_count": 14,
-      "mc_ready_count": 14,
+      "topics_count": 5,
+      "haeppchen_count": 5,
+      "questions_count": 16,
+      "mc_ready_count": 16,
       "longterm_topics_count": 0,
       "longterm_questions_count": 0,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "EN-01",
@@ -4851,6 +5047,31 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "EN-05",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "IT False Friends & Helpdesk-Kommunikation",
+          "unterthema": "Typische IT-False-Friends (actual, eventually, sensible, BECOME) sowie hoefliche Support-/Business-E-Mails",
+          "fachgebiet": "Technical & Business English",
+          "exam_relevance": "Klassenarbeit",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "difficulty": 2,
+          "norms_formulas": "actual = tatsaechlich (nicht aktuell=current); eventually = schliesslich (nicht eventuell=possibly); could you please...",
+          "tags": [
+            "False Friends",
+            "actual vs current",
+            "eventually vs possibly",
+            "become vs get",
+            "Technical Support",
+            "Business Email"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -5006,6 +5227,43 @@
             "Q-EN-04-012",
             "Q-EN-04-013",
             "Q-EN-04-014"
+          ]
+        },
+        {
+          "haeppchen_id": "EN-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "title": "Typische IT-False-Friends (actual, eventually, sensible, BECOME) sowie hoefliche Support-/Business-E-Mails",
+          "oberthema": "IT False Friends & Helpdesk-Kommunikation",
+          "intro_question": "Was bedeuten die False Friends 'actually', 'eventually', 'become' und 'sensible', und welche englischen Begriffe sind fuer aktuell/eventuell/bekommen/sensibel richtig?",
+          "intro_question_html": "Was bedeuten die False Friends 'actually', 'eventually', 'become' und 'sensible', und welche englischen Begriffe sind fuer aktuell/eventuell/bekommen/sensibel richtig?",
+          "core_explanation_html": "<div class=\"table-wrap\"><table><thead><tr><th>Englisches Wort</th><th>Haefiger Irrtum (FALSCH!)</th><th>Echte Bedeutung</th><th>Korrektes englisches Wort fuer deutschen Begriff</th></tr></thead><tbody><tr><td><strong><code>actual / actually</code></strong></td><td>aktuell</td><td><strong>tatsaechlich / eigentlich</strong></td><td>aktuell = <strong><code>current / currently / up-to-date</code></strong></td></tr><tr><td><strong><code>eventually</code></strong></td><td>eventuell</td><td><strong>schliesslich / letztendlich</strong></td><td>eventuell = <strong><code>possibly / maybe / perhaps</code></strong></td></tr><tr><td><strong><code>become</code></strong></td><td>bekommen</td><td><strong>werden</strong></td><td>bekommen = <strong><code>to get / to receive</code></strong></td></tr><tr><td><strong><code>sensible</code></strong></td><td>sensibel (empfindlich)</td><td><strong>vernuenftig / sinnvoll</strong></td><td>sensibel/vertraulich = <strong><code>sensitive</code></strong> (z. B. <em>sensitive data</em>)</td></tr><tr><td><strong><code>protocol</code></strong></td><td>Besprechungs-/Fehlerprotokoll</td><td><strong>Regelwerk / Netzprotokoll / Etikette</strong></td><td>Sitzungsprotokoll = <strong><code>minutes</code></strong>; Logdatei = <strong><code>log / report</code></strong></td></tr></tbody></table></div>",
+          "speech_text": ", Englisches Wort , Haefiger Irrtum (FALSCH!) , Echte Bedeutung , Korrektes englisches Wort fuer deutschen Begriff , , actual / actually , aktuell , tatsaechlich / eigentlich , aktuell = current / currently / up-to-date , , eventually , eventuell , schliesslich / letztendlich , eventuell = possibly / maybe / perhaps , , become , bekommen , werden , bekommen = to get / to receive , , sensible , sensibel (empfindlich) , vernuenftig / sinnvoll , sensibel/vertraulich = sensitive (z. B. sensitive data) , , protocol , Besprechungs-/Fehlerprotokoll , Regelwerk / Netzprotokoll / Etikette , Sitzungsprotokoll = minutes; Logdatei = log / report ,",
+          "structure_box": {
+            "fachgebiet": "Technical & Business English",
+            "norms_formulas": "actual = tatsaechlich (nicht aktuell=current); eventually = schliesslich (nicht eventuell=possibly); could you please...",
+            "norms_formulas_html": "actual = tatsaechlich (nicht aktuell=current); eventually = schliesslich (nicht eventuell=possibly); could you please...",
+            "tags": [
+              "False Friends",
+              "actual vs current",
+              "eventually vs possibly",
+              "become vs get",
+              "Technical Support",
+              "Business Email"
+            ],
+            "exam_relevance": "Klassenarbeit"
+          },
+          "exam_phrase": "actually = tatsaechlich (aktuell: currently); eventually = schliesslich (eventuell: possibly); become = werden (bekommen: receive/get); sensible = vernuenftig (sensibel/vertraulich: sensitive).",
+          "exam_phrase_html": "actually = tatsaechlich (aktuell: currently); eventually = schliesslich (eventuell: possibly); become = werden (bekommen: receive/get); sensible = vernuenftig (sensibel/vertraulich: sensitive).",
+          "related_question_ids": [
+            "Q-EN-05-015",
+            "Q-EN-05-016"
           ]
         }
       ],
@@ -5871,6 +6129,128 @@
           "mc_explanation_html": "Ein praxistaugliches IT-Modell kombiniert 32-36 h bei vollem Gehalt (100-80-100-Prinzip) mit versetzten Teams (Mo-Do und Di-Fr) fuer lueckenlosen Kundensupport sowie einem klaren Blick auf Handover- und Ausfallrisiken.",
           "speech_prompt": "Welche 6 Bausteine braucht ein Viertagewochen-Modell fuer ein 100-Mitarbeiter-IT-Unternehmen (Entwicklung + Support)?",
           "speech_answer": "Antwort: 1) Hours: 32-36 h (keine 10-12 h), 2) Salary: 100 % (100-80-100), 3) Productivity: KPIs & weniger Meetings, 4) Availability: Mo-Do/Di-Fr-Rotation fuer Mo-Fr, 5) Well-being: right to disconnect, 6) Disadvantages: Handover & Engpaesse.. Typische Pruefungsfalle: Die Kundenerreichbarkeit (Montag bis Freitag) vergessen, indem alle 100 Mitarbeiter am selben Tag (z. B. Freitag) frei bekommen, oder die moeglichen Nachteile ausblenden.."
+        },
+        {
+          "question_id": "Q-EN-05-015",
+          "topic_id": "EN-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Korrigiere die False Friends in folgender IT-Notiz: 'Actually (aktuell) our team will become (bekommen) a sensible (vertraulich/sensibel) protocol (Pruefbericht), eventually (vielleicht) tomorrow.' Gib fuer jedes der vier englischen Woerter die richtige Vokabel an.",
+          "prompt_html": "Korrigiere die False Friends in folgender IT-Notiz: 'Actually (aktuell) our team will become (bekommen) a sensible (vertraulich/sensibel) protocol (Pruefbericht), eventually (vielleicht) tomorrow.' Gib fuer jedes der vier englischen Woerter die richtige Vokabel an.",
+          "final_answer": "aktuell -> currently; bekommen -> receive/get; sensibel -> sensitive; Pruefbericht -> report/log; eventuell -> possibly.",
+          "final_answer_html": "aktuell -&gt; currently; bekommen -&gt; receive/get; sensibel -&gt; sensitive; Pruefbericht -&gt; report/log; eventuell -&gt; possibly.",
+          "solution_steps": [
+            "1. aktuell = currently / up to date (nicht actually = tatsaechlich).",
+            "2. bekommen = to receive / to get (nicht become = werden).",
+            "3. vertraulich/sensibel = sensitive (z. B. sensitive data, nicht sensible = vernuenftig).",
+            "4. Pruef-/Sitzungsbericht = report / log / minutes (protocol meint im Englischen Netzwerk-/Verhaltensregeln).",
+            "5. vielleicht/eventuell = possibly / maybe (nicht eventually = schliesslich)."
+          ],
+          "solution_steps_html": [
+            "1. aktuell = currently / up to date (nicht actually = tatsaechlich).",
+            "2. bekommen = to receive / to get (nicht become = werden).",
+            "3. vertraulich/sensibel = sensitive (z. B. sensitive data, nicht sensible = vernuenftig).",
+            "4. Pruef-/Sitzungsbericht = report / log / minutes (protocol meint im Englischen Netzwerk-/Verhaltensregeln).",
+            "5. vielleicht/eventuell = possibly / maybe (nicht eventually = schliesslich)."
+          ],
+          "hints": [
+            "'Actually' heisst in Wirklichkeit 'tatsaechlich', waehrend 'become' 'werden' bedeutet.",
+            "Denke bei 'sensitive data' an den englischen DSGVO-Begriff."
+          ],
+          "common_pitfalls": "'Sensitive' und 'sensible' verwechseln ('sensible password' bedeutet ein vernuenftiges Passwort, nicht sensible Daten).",
+          "common_pitfalls_html": "'Sensitive' und 'sensible' verwechseln ('sensible password' bedeutet ein vernuenftiges Passwort, nicht sensible Daten).",
+          "flashcard_front": "Was bedeuten die False Friends 'actually', 'eventually', 'become' und 'sensible', und welche englischen Begriffe sind fuer aktuell/eventuell/bekommen/sensibel richtig?",
+          "flashcard_front_html": "Was bedeuten die False Friends 'actually', 'eventually', 'become' und 'sensible', und welche englischen Begriffe sind fuer aktuell/eventuell/bekommen/sensibel richtig?",
+          "flashcard_back": "actually = tatsaechlich (aktuell: currently); eventually = schliesslich (eventuell: possibly); become = werden (bekommen: receive/get); sensible = vernuenftig (sensibel/vertraulich: sensitive).",
+          "flashcard_back_html": "actually = tatsaechlich (aktuell: currently); eventually = schliesslich (eventuell: possibly); become = werden (bekommen: receive/get); sensible = vernuenftig (sensibel/vertraulich: sensitive).",
+          "mc_options": [
+            "actually = aktuell; eventually = vielleicht; become = bekommen; sensible = vertraulich.",
+            "actually = tatsaechlich (aktuell -> currently); eventually = schliesslich (eventuell -> possibly); become = werden (bekommen -> receive); sensible = vernuenftig (sensibel -> sensitive).",
+            "sensible bedeutet ausschliesslich 'unsichtbar', und receive bedeutet 'werden'.",
+            "protocol ist das einzige englische Wort fuer ein Meeting-Protokoll (minutes existiert nicht)."
+          ],
+          "mc_options_html": [
+            "actually = aktuell; eventually = vielleicht; become = bekommen; sensible = vertraulich.",
+            "actually = tatsaechlich (aktuell -&gt; currently); eventually = schliesslich (eventuell -&gt; possibly); become = werden (bekommen -&gt; receive); sensible = vernuenftig (sensibel -&gt; sensitive).",
+            "sensible bedeutet ausschliesslich 'unsichtbar', und receive bedeutet 'werden'.",
+            "protocol ist das einzige englische Wort fuer ein Meeting-Protokoll (minutes existiert nicht)."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "In IT-Dokumentationen fuehren False Friends oft zu Missverstaendnissen: sensitive data (nicht sensible), currently (nicht actually), receive (nicht become) und possibly (nicht eventually).",
+          "mc_explanation_html": "In IT-Dokumentationen fuehren False Friends oft zu Missverstaendnissen: sensitive data (nicht sensible), currently (nicht actually), receive (nicht become) und possibly (nicht eventually).",
+          "speech_prompt": "Was bedeuten die False Friends 'actually', 'eventually', 'become' und 'sensible', und welche englischen Begriffe sind fuer aktuell/eventuell/bekommen/sensibel richtig?",
+          "speech_answer": "Antwort: actually = tatsaechlich (aktuell: currently); eventually = schliesslich (eventuell: possibly); become = werden (bekommen: receive/get); sensible = vernuenftig (sensibel/vertraulich: sensitive).. Typische Pruefungsfalle: 'Sensitive' und 'sensible' verwechseln ('sensible password' bedeutet ein vernuenftiges Passwort, nicht sensible Daten).."
+        },
+        {
+          "question_id": "Q-EN-05-016",
+          "topic_id": "EN-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Helpdesk-Ticket: Ein Kollege hat den Anhang mit der VPN-Anleitung nicht geoeffnet und soll seinen Laptop neu starten. Formuliere diesen Absatz im professionellen Business-English hoeflich statt im direkten Befehlston ('Open PDF and reboot!').",
+          "prompt_html": "Helpdesk-Ticket: Ein Kollege hat den Anhang mit der VPN-Anleitung nicht geoeffnet und soll seinen Laptop neu starten. Formuliere diesen Absatz im professionellen Business-English hoeflich statt im direkten Befehlston ('Open PDF and reboot!').",
+          "final_answer": "'Please find attached the VPN setup guide. Could you please restart your laptop and let us know if the issue persists? Please do not hesitate to contact us if you need further assistance. Kind regards,'",
+          "final_answer_html": "'Please find attached the VPN setup guide. Could you please restart your laptop and let us know if the issue persists? Please do not hesitate to contact us if you need further assistance. Kind regards,'",
+          "solution_steps": [
+            "1. Einstieg & Dank: 'Thank you for contacting IT support.'",
+            "2. Anhang hoeflich verweisen: 'Please find attached the step-by-step VPN setup guide.'",
+            "3. Hoefliche Bitte (Modalverb + indirect question): 'Could you please restart your laptop and let us know if the issue persists?'",
+            "4. Professioneller Abschluss: 'Please do not hesitate to reach out if you need any further assistance. Kind regards,...'"
+          ],
+          "solution_steps_html": [
+            "1. Einstieg &amp; Dank: 'Thank you for contacting IT support.'",
+            "2. Anhang hoeflich verweisen: 'Please find attached the step-by-step VPN setup guide.'",
+            "3. Hoefliche Bitte (Modalverb + indirect question): 'Could you please restart your laptop and let us know if the issue persists?'",
+            "4. Professioneller Abschluss: 'Please do not hesitate to reach out if you need any further assistance. Kind regards,...'"
+          ],
+          "hints": [
+            "Standardformulierung fuer Anhaenge: 'Please find attached...'",
+            "Direkte Imperative durch 'Could you please...' ersetzen."
+          ],
+          "common_pitfalls": "Woertliche Uebersetzung aus dem Deutschen ('See in the appendix...' oder direkter Imperativ 'Restart now!').",
+          "common_pitfalls_html": "Woertliche Uebersetzung aus dem Deutschen ('See in the appendix...' oder direkter Imperativ 'Restart now!').",
+          "flashcard_front": "Wie verweist man in einer hoeflichen Support-E-Mail auf einen Anhang und bittet professionell um einen Neustart?",
+          "flashcard_front_html": "Wie verweist man in einer hoeflichen Support-E-Mail auf einen Anhang und bittet professionell um einen Neustart?",
+          "flashcard_back": "'Please find attached the setup guide. Could you please restart your device and let us know if the issue persists? Kind regards,'",
+          "flashcard_back_html": "'Please find attached the setup guide. Could you please restart your device and let us know if the issue persists? Kind regards,'",
+          "mc_options": [
+            "'Look into the appendix! You must reboot immediately. Greeting,'",
+            "'I send you in the attachment and you become the guide. Do restart now.'",
+            "'Please find attached the guide. Could you please restart your device and let me know if the issue persists? Kind regards,'",
+            "'Here is file attached. Eventually restart soon. Bye,'"
+          ],
+          "mc_options_html": [
+            "'Look into the appendix! You must reboot immediately. Greeting,'",
+            "'I send you in the attachment and you become the guide. Do restart now.'",
+            "'Please find attached the guide. Could you please restart your device and let me know if the issue persists? Kind regards,'",
+            "'Here is file attached. Eventually restart soon. Bye,'"
+          ],
+          "mc_correct_indices": [
+            2
+          ],
+          "mc_explanation": "'Please find attached...' und 'Could you please...' mit 'Kind regards' sind der Standard im professionellen internationalen IT-Support.",
+          "mc_explanation_html": "'Please find attached...' und 'Could you please...' mit 'Kind regards' sind der Standard im professionellen internationalen IT-Support.",
+          "speech_prompt": "Wie verweist man in einer hoeflichen Support-E-Mail auf einen Anhang und bittet professionell um einen Neustart?",
+          "speech_answer": "Antwort: 'Please find attached the setup guide. Could you please restart your device and let us know if the issue persists? Kind regards,'. Typische Pruefungsfalle: Woertliche Uebersetzung aus dem Deutschen ('See in the appendix...' oder direkter Imperativ 'Restart now!').."
         }
       ]
     },
@@ -5897,6 +6277,8 @@
       "mc_ready_count": 45,
       "longterm_topics_count": 15,
       "longterm_questions_count": 45,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 3,
       "topics": [
         {
           "topic_id": "BETR-01",
@@ -6364,8 +6746,8 @@
             "Ah",
             "Wh"
           ],
-          "origin": "betrieb",
-          "origin_label": "Betrieb"
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -6991,8 +7373,8 @@
         },
         {
           "haeppchen_id": "BETR-15",
-          "origin": "betrieb",
-          "origin_label": "Betrieb",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "MOD01",
           "cycle_label": "Praxisblock 1",
           "exam_tracks": [
@@ -9782,8 +10164,8 @@
         {
           "question_id": "Q-BETR-15-043",
           "topic_id": "BETR-15",
-          "origin": "betrieb",
-          "origin_label": "Betrieb",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "MOD01",
           "cycle_label": "Praxisblock 1",
           "exam_tracks": [
@@ -9846,8 +10228,8 @@
         {
           "question_id": "Q-BETR-15-044",
           "topic_id": "BETR-15",
-          "origin": "betrieb",
-          "origin_label": "Betrieb",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "MOD01",
           "cycle_label": "Praxisblock 1",
           "exam_tracks": [
@@ -9906,8 +10288,8 @@
         {
           "question_id": "Q-BETR-15-045",
           "topic_id": "BETR-15",
-          "origin": "betrieb",
-          "origin_label": "Betrieb",
+          "origin": "gemini",
+          "origin_label": "Gemini",
           "cycle": "MOD01",
           "cycle_label": "Praxisblock 1",
           "exam_tracks": [
@@ -9989,12 +10371,14 @@
       "no_formula_sheet": true,
       "sort_priority": 5,
       "description": "Stellenwertsysteme, Basis-Exponent-Logik, Bibi-Formel (5-Punkte-Schema), Divisionsrestverfahren, Hexadezimalsystem (Basis 16) & 4-Bit-Nibbles.",
-      "topics_count": 4,
-      "haeppchen_count": 4,
-      "questions_count": 14,
-      "mc_ready_count": 14,
-      "longterm_topics_count": 4,
-      "longterm_questions_count": 14,
+      "topics_count": 5,
+      "haeppchen_count": 5,
+      "questions_count": 16,
+      "mc_ready_count": 16,
+      "longterm_topics_count": 5,
+      "longterm_questions_count": 16,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "LF04-01",
@@ -10093,6 +10477,34 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "LF04-05",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "Binaerarithmetik & Dateigroessen",
+          "unterthema": "Binaere Addition, Zweierkomplement (Vorzeichen) sowie Bild- und Audio-Speicherbedarfsrechnung",
+          "fachgebiet": "Zahlensysteme & Datenmengen",
+          "exam_relevance": "AP1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "difficulty": 3,
+          "norms_formulas": "Zweierkomplement: Invertieren + 1; Bild = Breite * Hoehe * Farbtiefe / 8; Audio = f_s * Bit * Kanaele * t / 8",
+          "tags": [
+            "Binaere Addition",
+            "Uebertrag",
+            "Zweierkomplement",
+            "RGB 24 Bit",
+            "Bildgroesse",
+            "Abtastrate",
+            "Audiodatei",
+            "MiB"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -10223,7 +10635,7 @@
           "oberthema": "Zahlensysteme",
           "intro_question": "Welchen Dezimalwert hat die Hexadezimalzahl 3FAC_16 im 5-Punkte-Schema?",
           "intro_question_html": "Welchen Dezimalwert hat die Hexadezimalzahl 3FAC_16 im 5-Punkte-Schema?",
-          "core_explanation_html": "<p>Da <span class=\"math-inline\">16 = 2<sup>4</sup></span> gilt, laesst sich jede Hexadezimalziffer verlustfrei und ohne Dezimal-Zwischenschritt in genau <strong>4 Bits (1 Nibble)</strong> umwandeln und umgekehrt:</p>\n<ul><li><strong>Dual -&gt; Hex:</strong> Bitfolge <strong>von rechts</strong> in 4er-Bloecke gruppieren (links ggf. mit Nullen auf 4 Bit auffuellen) und jeden Block mit <code>8-4-2-1</code> in <code>0..F</code> uebersetzen.</li><li><strong>Hex -&gt; Dual:</strong> Jede Hex-Ziffer einzeln als 4-Bit-Block schreiben (fuehrende Nullen innerhalb der Bloecke niemals weglassen!).</li><li><strong>Praxisbeispiele aus den Unterrichtszahlen:</strong></li><li><span class=\"math-inline\">777<sub>10</sub> = 1100001001<sub>2</sub> -> underbrace0011<sub>3</sub>\\ underbrace0000<sub>0</sub>\\ underbrace1001<sub>9</sub> =</span> <strong><span class=\"math-inline\">309<sub>16</sub></span></strong></li><li><span class=\"math-inline\">8394<sub>10</sub> = 10000011001010<sub>2</sub> -> underbrace0010<sub>2</sub>\\ underbrace0000<sub>0</sub>\\ underbrace1100<sub>C</sub>\\ underbrace1010<sub>A</sub> =</span> <strong><span class=\"math-inline\">20CA<sub>16</sub></span></strong></li><li><span class=\"math-inline\">765432<sub>10</sub> = underbrace1011<sub>B</sub>\\ underbrace1010<sub>A</sub>\\ underbrace1101<sub>D</sub>\\ underbrace1111<sub>F</sub>\\ underbrace1000<sub>8</sub> =</span> <strong><span class=\"math-inline\">BADF8<sub>16</sub></span></strong></li><li><span class=\"math-inline\">3FAC<sub>16</sub> -> underbrace0011<sub>3</sub>\\ underbrace1111<sub>F</sub>\\ underbrace1010<sub>A</sub>\\ underbrace1100<sub>C</sub> =</span> <strong><span class=\"math-inline\">0011\\ 1111\\ 1010\\ 1100<sub>2</sub></span></strong> (<span class=\"math-inline\">16300<sub>10</sub></span>)</li><li><span class=\"math-inline\">1011\\ 0111\\ 0101\\ 0010<sub>2</sub></span> (Woche 2) <span class=\"math-inline\">-></span> <strong><span class=\"math-inline\">B752<sub>16</sub></span></strong> (<span class=\"math-inline\">46930<sub>10</sub></span>)</li></ul>",
+          "core_explanation_html": "<p>Da <span class=\"math-inline\">16 = 2<sup>4</sup></span> gilt, laesst sich jede Hexadezimalziffer verlustfrei und ohne Dezimal-Zwischenschritt in genau <strong>4 Bits (1 Nibble)</strong> umwandeln und umgekehrt:</p>\n<ul><li><strong>Dual -&gt; Hex:</strong> Bitfolge <strong>von rechts</strong> in 4er-Bloecke gruppieren (links ggf. mit Nullen auf 4 Bit auffuellen) und jeden Block mit <code>8-4-2-1</code> in <code>0..F</code> uebersetzen.</li><li><strong>Hex -&gt; Dual:</strong> Jede Hex-Ziffer einzeln als 4-Bit-Block schreiben (fuehrende Nullen innerhalb der Bloecke niemals weglassen!).</li><li><strong>Praxisbeispiele aus den Unterrichtszahlen:</strong></li><li><span class=\"math-inline\">777<sub>10</sub> = 1100001001<sub>2</sub> -> underbrace0011<sub>3</sub>\\ underbrace0000<sub>0</sub>\\ underbrace1001<sub>9</sub> =</span> <strong><span class=\"math-inline\">309<sub>16</sub></span></strong></li><li><span class=\"math-inline\">8394<sub>10</sub> = 10000011001010<sub>2</sub> -> underbrace0010<sub>2</sub>\\ underbrace0000<sub>0</sub>\\ underbrace1100<sub>C</sub>\\ underbrace1010<sub>A</sub> =</span> <strong><span class=\"math-inline\">20CA<sub>16</sub></span></strong></li><li><span class=\"math-inline\">765432<sub>10</sub> = underbrace1011<sub>B</sub>\\ underbrace1010<sub>A</sub>\\ underbrace1101<sub>D</sub>\\ underbrace1111<sub>F</sub>\\ underbrace1000<sub>8</sub> =</span> <strong><span class=\"math-inline\">BADF8<sub>16</sub></span></strong></li><li><span class=\"math-inline\">3FAC<sub>16</sub> -> underbrace0011<sub>3</sub>\\ underbrace1111<sub>F</sub>\\ underbrace1010<sub>A</sub>\\ underbrace1100<sub>C</sub> =</span> <strong><span class=\"math-inline\">0011\\ 1111\\ 1010\\ 1100<sub>2</sub></span></strong> (<span class=\"math-inline\">16300<sub>10</sub></span>)</li><li><span class=\"math-inline\">1011\\ 0111\\ 0101\\ 0010<sub>2</sub></span> (Woche 2) <span class=\"math-inline\">-></span> <strong><span class=\"math-inline\">B752<sub>16</sub></span></strong> (<span class=\"math-inline\">46930<sub>10</sub></span>)</li></ul>\n<p>---</p>",
           "speech_text": "Da 16 = 2^4 gilt, laesst sich jede Hexadezimalziffer verlustfrei und ohne Dezimal-Zwischenschritt in genau 4 Bits (1 Nibble) umwandeln und umgekehrt: Punkt: Dual fuehrt zu Hex: Bitfolge von rechts in 4er-Bloecke gruppieren (links ggf. mit Nullen auf 4 Bit auffuellen) und jeden Block mit 8-4-2-1 in 0..F uebersetzen. Punkt: Hex fuehrt zu Dual: Jede Hex-Ziffer einzeln als 4-Bit-Block schreiben (fuehrende Nullen innerhalb der Bloecke niemals weglassen!). Punkt: Praxisbeispiele aus den Unterrichtszahlen: Punkt: 777_ 10 = 1100001001_2 to underbrace 0011 _ 3 underbrace 0000 _ 0 underbrace 1001 _ 9 = 309_ 16 Punkt: 8394_ 10 = 10000011001010_2 to underbrace 0010 _ 2 underbrace 0000 _ 0 underbrace 1100 _ C underbrace 1010 _ A = 20 CA _ 16 Punkt: 765432_ 10 = underbrace 1011 _ B underbrace 1010 _ A underbrace 1101 _ D underbrace 1111 _ F underbrace 1000 _ 8 = BADF8 _ 16 Punkt: 3 FAC _ 16 to underbrace 0011 _ 3 underbrace 1111 _ F underbrace 1010 _ A underbrace 1100 _ C = 0011 1111 1010 1100_2 (16300_ 10 ) Punkt: 1011 0111 0101 0010_2 (Woche 2) to B752 _ 16 (46930_ 10 )",
           "structure_box": {
             "fachgebiet": "Mathematik & Informatik",
@@ -10246,6 +10658,46 @@
             "Q-LF04-04-012",
             "Q-LF04-04-013",
             "Q-LF04-04-014"
+          ]
+        },
+        {
+          "haeppchen_id": "LF04-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "title": "Binaere Addition, Zweierkomplement (Vorzeichen) sowie Bild- und Audio-Speicherbedarfsrechnung",
+          "oberthema": "Binaerarithmetik & Dateigroessen",
+          "intro_question": "Wie lautet -25 im 8-Bit-Zweierkomplement und was ergibt 0010 1101 + 0001 0111 binaer?",
+          "intro_question_html": "Wie lautet -25 im 8-Bit-Zweierkomplement und was ergibt 0010 1101 + 0001 0111 binaer?",
+          "core_explanation_html": "<ul><li><strong>Rechenregeln binaere Addition:</strong> <span class=\"math-inline\">0+0=0</span>, <span class=\"math-inline\">0+1=1</span>, <span class=\"math-inline\">1+1=0 (Uebertrag 1)</span>, <span class=\"math-inline\">1+1+1=1 (Uebertrag 1)</span>.</li><li><strong>Zweierkomplement fuer negative Zahlen (ohne Subtrahierwerk):</strong></li><li>Positive Zahl in 8 Bit darstellen (MSB = <code>0</code> fuer positiv, <code>1</code> fuer negativ).</li><li>Alle Bits invertieren (<code>Einerkomplement</code>: <code>0 &lt;-&gt; 1</code>).</li><li><strong><code>+ 1</code></strong> addieren.</li><li><strong>Beispiel <code>-18</code> in 8 Bit:</strong> <span class=\"math-inline\">+18 = texttt0001 0010 xrightarrowinvert. texttt1110 1101 xrightarrow+1 mathbftexttt1110 1110</span>.</li><li><strong>Wertebereich 8 Bit (signed):</strong> <strong><span class=\"math-inline\">-128</span> bis <span class=\"math-inline\">+127</span></strong> (unsigned: <span class=\"math-inline\">0</span> bis <span class=\"math-inline\">255</span>).</li></ul>",
+          "speech_text": "Punkt: Rechenregeln binaere Addition: 0+0=0, 0+1=1, 1+1=0 (Uebertrag 1), 1+1+1=1 (Uebertrag 1). Punkt: Zweierkomplement fuer negative Zahlen (ohne Subtrahierwerk): 1. Positive Zahl in 8 Bit darstellen (MSB = 0 fuer positiv, 1 fuer negativ). 2. Alle Bits invertieren (Einerkomplement: 0 < fuehrt zu 1). 3. + 1 addieren. Punkt: Beispiel -18 in 8 Bit: +18 = tt 0001 0010 xrightarrow invert. tt 1110 1101 xrightarrow +1 mathbf tt 1110 1110 . Punkt: Wertebereich 8 Bit (signed): -128 bis +127 (unsigned: 0 bis 255).",
+          "structure_box": {
+            "fachgebiet": "Zahlensysteme & Datenmengen",
+            "norms_formulas": "Zweierkomplement: Invertieren + 1; Bild = Breite * Hoehe * Farbtiefe / 8; Audio = f_s * Bit * Kanaele * t / 8",
+            "norms_formulas_html": "Zweierkomplement: Invertieren + 1; Bild = Breite * Hoehe * Farbtiefe / 8; Audio = f_s * Bit * Kanaele * t / 8",
+            "tags": [
+              "Binaere Addition",
+              "Uebertrag",
+              "Zweierkomplement",
+              "RGB 24 Bit",
+              "Bildgroesse",
+              "Abtastrate",
+              "Audiodatei",
+              "MiB"
+            ],
+            "exam_relevance": "AP1"
+          },
+          "exam_phrase": "+25 = 0001 1001 -> invertiert 1110 0110 -> +1 = 1110 0111 (-25). Addition 0010 1101 (45) + 0001 0111 (23) = 0100 0100 (68).",
+          "exam_phrase_html": "+25 = 0001 1001 -&gt; invertiert 1110 0110 -&gt; +1 = 1110 0111 (-25). Addition 0010 1101 (45) + 0001 0111 (23) = 0100 0100 (68).",
+          "related_question_ids": [
+            "Q-LF04-05-015",
+            "Q-LF04-05-016"
           ]
         }
       ],
@@ -11217,6 +11669,138 @@
           "mc_explanation_html": "Weil 16 = 2^4 ist, wird von rechts in 4er-Bloecken gruppiert: 1011=B, 1010=A, 1101=D, 1111=F, 1000=8 ergibt BADF8_16, und 3FAC_16 zerfaellt je Ziffer in 4 Bits inklusive fuehrender Nullen bei 3 (0011).",
           "speech_prompt": "Wie rechnet man Dual < fuehrt zu Hex direkt ueber 4-Bit-Nibbles um: (a) 1011 1010 1101 1111 1000_2 fuehrt zu Hex, (b) 3FAC_16 fuehrt zu 16-Bit-Dual?",
           "speech_answer": "Antwort: Da 16 = 2^4 gilt, entspricht jede Hex-Ziffer einem 4-Bit-Nibble (8-4-2-1): (a) 1011=B, 1010=A, 1101=D, 1111=F, 1000=8 fuehrt zu BADF8_16; (b) 3=0011, F=1111, A=1010, C=1100 fuehrt zu 0011 1111 1010 1100_2.. Typische Pruefungsfalle: 4-Bit-Gruppen von links statt von rechts bilden (fuehrt bei nicht durch 4 teilbarer Bitlaenge zu falschen Nibbles) oder fuehrende Nullen innerhalb eines Nibbles weglassen (z. B. 3 als 11 statt 0011 mitten in der Zahl).."
+        },
+        {
+          "question_id": "Q-LF04-05-015",
+          "topic_id": "LF04-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "calculation",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Rechnerarchitektur 8-Bit: (1) Wandle die negative Dezimalzahl -25 in das 8-Bit-Zweierkomplement um. (2) Addiere anschliessend binaer die beiden Bytes 0010 1101 (45) + 0001 0111 (23) und gib das Ergebnis binaer und dezimal an.",
+          "prompt_html": "Rechnerarchitektur 8-Bit: (1) Wandle die negative Dezimalzahl -25 in das 8-Bit-Zweierkomplement um. (2) Addiere anschliessend binaer die beiden Bytes 0010 1101 (45) + 0001 0111 (23) und gib das Ergebnis binaer und dezimal an.",
+          "final_answer": "-25 im 8-Bit-Zweierkomplement = 1110 0111; Binaersumme = 0100 0100 (dezimal 68).",
+          "final_answer_html": "-25 im 8-Bit-Zweierkomplement = 1110 0111; Binaersumme = 0100 0100 (dezimal 68).",
+          "solution_steps": [
+            "1. +25 in 8 Bit: 16 + 8 + 1 = 0001",
+            "1001.",
+            "2. Invertieren (Einerkomplement): 1110",
+            "0110.",
+            "3. + 1 addieren (Zweierkomplement): 1110 0110 + 1 = 1110 0111 (= -128 + 64 + 32 + 4 + 2 + 1 = -25).",
+            "4. Binaeraddition von rechts nach links: 0010 1101 + 0001 0111 = 0100",
+            "0100.",
+            "5. Dezimalprobe: 64 + 4 = 68 (45 + 23 = 68)."
+          ],
+          "solution_steps_html": [
+            "1. +25 in 8 Bit: 16 + 8 + 1 = 0001",
+            "1001.",
+            "2. Invertieren (Einerkomplement): 1110",
+            "0110.",
+            "3. + 1 addieren (Zweierkomplement): 1110 0110 + 1 = 1110 0111 (= -128 + 64 + 32 + 4 + 2 + 1 = -25).",
+            "4. Binaeraddition von rechts nach links: 0010 1101 + 0001 0111 = 0100",
+            "0100.",
+            "5. Dezimalprobe: 64 + 4 = 68 (45 + 23 = 68)."
+          ],
+          "hints": [
+            "Zweierkomplement immer in 3 Schritten: Dualzahl bilden -> alle Bits umkippen -> +1 addieren.",
+            "Probe nach der Addition im Dezimalsystem machen: 45 + 23."
+          ],
+          "common_pitfalls": "Nach dem Invertieren das abschliessende +1 vergessen (liefert das Einerkomplement 1110 0110 statt -25).",
+          "common_pitfalls_html": "Nach dem Invertieren das abschliessende +1 vergessen (liefert das Einerkomplement 1110 0110 statt -25).",
+          "flashcard_front": "Wie lautet -25 im 8-Bit-Zweierkomplement und was ergibt 0010 1101 + 0001 0111 binaer?",
+          "flashcard_front_html": "Wie lautet -25 im 8-Bit-Zweierkomplement und was ergibt 0010 1101 + 0001 0111 binaer?",
+          "flashcard_back": "+25 = 0001 1001 -> invertiert 1110 0110 -> +1 = 1110 0111 (-25). Addition 0010 1101 (45) + 0001 0111 (23) = 0100 0100 (68).",
+          "flashcard_back_html": "+25 = 0001 1001 -&gt; invertiert 1110 0110 -&gt; +1 = 1110 0111 (-25). Addition 0010 1101 (45) + 0001 0111 (23) = 0100 0100 (68).",
+          "mc_options": [
+            "-25 = 1110 0111; Summe = 0100 0100 (68).",
+            "-25 = 1110 0110; Summe = 0100 0010 (66).",
+            "-25 = 1001 1001; Summe = 0011 1100 (60).",
+            "-25 = 1110 1000; Summe = 0101 0100 (84)."
+          ],
+          "mc_options_html": [
+            "-25 = 1110 0111; Summe = 0100 0100 (68).",
+            "-25 = 1110 0110; Summe = 0100 0010 (66).",
+            "-25 = 1001 1001; Summe = 0011 1100 (60).",
+            "-25 = 1110 1000; Summe = 0101 0100 (84)."
+          ],
+          "mc_correct_indices": [
+            0
+          ],
+          "mc_explanation": "Zweierkomplement entsteht durch Invertieren aller Bits (1110 0110) plus Addition von 1 (1110 0111). 45 + 23 ergibt 68 = 64 + 4 = 0100 0100.",
+          "mc_explanation_html": "Zweierkomplement entsteht durch Invertieren aller Bits (1110 0110) plus Addition von 1 (1110 0111). 45 + 23 ergibt 68 = 64 + 4 = 0100 0100.",
+          "speech_prompt": "Wie lautet -25 im 8-Bit-Zweierkomplement und was ergibt 0010 1101 + 0001 0111 binaer?",
+          "speech_answer": "Antwort: +25 = 0001 1001 fuehrt zu invertiert 1110 0110 fuehrt zu +1 = 1110 0111 (-25). Addition 0010 1101 (45) + 0001 0111 (23) = 0100 0100 (68).. Typische Pruefungsfalle: Nach dem Invertieren das abschliessende +1 vergessen (liefert das Einerkomplement 1110 0110 statt -25).."
+        },
+        {
+          "question_id": "Q-LF04-05-016",
+          "topic_id": "LF04-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "calculation",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Eine Digitalkamera speichert unkomprimierte Rohbilder mit 4000 x 3000 Pixeln bei 24 Bit Farbtiefe (True Color RGB). Wie gross ist eine einzelne unkomprimierte Bilddatei in MB (dezimal, Faktor 1000^2) und in MiB (binaer, Faktor 1024^2, gerundet auf 1 Nachkommastelle)?",
+          "prompt_html": "Eine Digitalkamera speichert unkomprimierte Rohbilder mit 4000 x 3000 Pixeln bei 24 Bit Farbtiefe (True Color RGB). Wie gross ist eine einzelne unkomprimierte Bilddatei in MB (dezimal, Faktor 1000^2) und in MiB (binaer, Faktor 1024^2, gerundet auf 1 Nachkommastelle)?",
+          "final_answer": "36.000.000 Byte = 36 MB (dezimal) bzw. ca. 34,3 MiB (binaer).",
+          "final_answer_html": "36.000.000 Byte = 36 MB (dezimal) bzw. ca. 34,3 MiB (binaer).",
+          "solution_steps": [
+            "1. Gesamtanzahl Pixel: 4000 * 3000 = 12.000.000 Pixel (12 Megapixel).",
+            "2. Farbtiefe in Byte: 24 Bit / 8 = 3 Byte pro Pixel.",
+            "3. Gesamte Bytezahl: 12.000.000 * 3 Byte = 36.000.000 Byte.",
+            "4. Dezimal (MB): 36.000.000 / 1.000.000 = 36 MB.",
+            "5. Binaer (MiB): 36.000.000 / (1024 * 1024) = 36.000.000 / 1.048.576 = ca. 34,33 -> 34,3 MiB."
+          ],
+          "solution_steps_html": [
+            "1. Gesamtanzahl Pixel: 4000 * 3000 = 12.000.000 Pixel (12 Megapixel).",
+            "2. Farbtiefe in Byte: 24 Bit / 8 = 3 Byte pro Pixel.",
+            "3. Gesamte Bytezahl: 12.000.000 * 3 Byte = 36.000.000 Byte.",
+            "4. Dezimal (MB): 36.000.000 / 1.000.000 = 36 MB.",
+            "5. Binaer (MiB): 36.000.000 / (1024 * 1024) = 36.000.000 / 1.048.576 = ca. 34,33 -&gt; 34,3 MiB."
+          ],
+          "hints": [
+            "Erst Pixelzahl berechnen, dann Bit in Byte teilen (24 Bit = 3 Byte).",
+            "MB teilt durch 1.000.000 (10^6), MiB teilt durch 1.048.576 (1024^2)."
+          ],
+          "common_pitfalls": "Mit 24 multiplizieren statt durch 8 in Byte umzurechnen (liefert den 8-fachen Wert in Mbit statt MB).",
+          "common_pitfalls_html": "Mit 24 multiplizieren statt durch 8 in Byte umzurechnen (liefert den 8-fachen Wert in Mbit statt MB).",
+          "flashcard_front": "Wie viel Speicher belegt ein unkomprimiertes 4000 x 3000 Bild bei 24 Bit RGB in MB und MiB?",
+          "flashcard_front_html": "Wie viel Speicher belegt ein unkomprimiertes 4000 x 3000 Bild bei 24 Bit RGB in MB und MiB?",
+          "flashcard_back": "12.000.000 Pixel * 3 Byte = 36.000.000 Byte = 36 MB (dezimal) bzw. 36.000.000 / 1.048.576 = ca. 34,3 MiB (binaer).",
+          "flashcard_back_html": "12.000.000 Pixel * 3 Byte = 36.000.000 Byte = 36 MB (dezimal) bzw. 36.000.000 / 1.048.576 = ca. 34,3 MiB (binaer).",
+          "mc_options": [
+            "28,8 MB bzw. 27,5 MiB",
+            "36 MB bzw. ca. 34,3 MiB",
+            "288 MB bzw. 274,7 MiB",
+            "36 MB bzw. 36 MiB (kein Unterschied zwischen MB und MiB)"
+          ],
+          "mc_options_html": [
+            "28,8 MB bzw. 27,5 MiB",
+            "36 MB bzw. ca. 34,3 MiB",
+            "288 MB bzw. 274,7 MiB",
+            "36 MB bzw. 36 MiB (kein Unterschied zwischen MB und MiB)"
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "24 Bit entsprechen 3 Byte pro Pixel: 12 Mio. * 3 = 36 Mio. Byte = 36 MB. Geteilt durch 1.024^2 ergeben sich ca. 34,3 MiB.",
+          "mc_explanation_html": "24 Bit entsprechen 3 Byte pro Pixel: 12 Mio. * 3 = 36 Mio. Byte = 36 MB. Geteilt durch 1.024^2 ergeben sich ca. 34,3 MiB.",
+          "speech_prompt": "Wie viel Speicher belegt ein unkomprimiertes 4000 x 3000 Bild bei 24 Bit RGB in MB und MiB?",
+          "speech_answer": "Antwort: 12.000.000 Pixel * 3 Byte = 36.000.000 Byte = 36 MB (dezimal) bzw. 36.000.000 / 1.048.576 = ca. 34,3 MiB (binaer).. Typische Pruefungsfalle: Mit 24 multiplizieren statt durch 8 in Byte umzurechnen (liefert den 8-fachen Wert in Mbit statt MB).."
         }
       ]
     },
@@ -11237,12 +11821,14 @@
       "no_formula_sheet": true,
       "sort_priority": 6,
       "description": "Algorithmen-Eigenschaften, Python Grundlagen in Thonny, 13 Datenqualitaetskriterien, CSV, XML & DTD.",
-      "topics_count": 4,
-      "haeppchen_count": 4,
-      "questions_count": 10,
-      "mc_ready_count": 10,
-      "longterm_topics_count": 4,
-      "longterm_questions_count": 10,
+      "topics_count": 5,
+      "haeppchen_count": 5,
+      "questions_count": 12,
+      "mc_ready_count": 12,
+      "longterm_topics_count": 5,
+      "longterm_questions_count": 12,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "LF05-01",
@@ -11343,6 +11929,34 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "LF05-05",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "Kontrollstrukturen & JSON",
+          "unterthema": "Verzweigungen (if/elif/else), Schleifen (for vs. while), Struktogramm (Nassi-Shneiderman) & JSON vs. XML",
+          "fachgebiet": "Programmierung & Datenformate",
+          "exam_relevance": "AP1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "difficulty": 3,
+          "norms_formulas": "for (zaehlgesteuert) vs. while (kopfgesteuert); JSON {key: value}, [Array]; keine Kommentare in Standard-JSON",
+          "tags": [
+            "if elif else",
+            "for-Schleife",
+            "while-Schleife",
+            "Nassi-Shneiderman",
+            "Struktogramm",
+            "JSON",
+            "API",
+            "Schluessel-Wert"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -11473,7 +12087,7 @@
           "oberthema": "XML & DTD",
           "intro_question": "Welche 4 Bedingungen machen ein XML-Dokument wohlgeformt und was unterscheidet 'wohlgeformt' von 'gueltig'?",
           "intro_question_html": "Welche 4 Bedingungen machen ein XML-Dokument wohlgeformt und was unterscheidet 'wohlgeformt' von 'gueltig'?",
-          "core_explanation_html": "<ul><li><strong>XML vs. HTML:</strong> HTML hat feste Tags fuer Webdarstellung; XML ist <strong>extensible</strong> (eigene beschreibende Tags zur strukturierten Datenspeicherung).</li><li><strong>Wohlgeformtheit (4 Grundregeln):</strong></li><li>Genau <strong>ein</strong> Wurzelelement (z. B. <code>&lt;fahrauftrag&gt;</code>).</li><li>Jeder Start-Tag hat exakt einen passenden End-Tag.</li><li>Elemente duerfen verschachtelt sein, sich aber <strong>nicht ueberlappen</strong>.</li><li>Attributwerte stehen in Anfuehrungszeichen (<code>name=\"Alan\"</code>).</li><li><strong>DTD (Dokumenttyp-Definition) &amp; Gueltigkeit:</strong> Legt Strukturregeln fest (<code>&lt;!ELEMENT name (vorname, nachname)&gt;</code>, <code>#PCDATA</code> = Text, <code>*</code> = 0 oder mehr, <code>+</code> = mindestens 1). Eine gegen ihre DTD gepruefte und passende XML-Datei heisst <strong>gueltig</strong> (und ist immer auch wohlgeformt).</li></ul>\n<blockquote><strong>Korrekturhinweis:</strong> Im abgedruckten Beispiel <code>&lt;fahrauftrag&gt;</code> stehen <code>&lt;nachname&gt;Meier&gt;&lt;/nachname&gt;</code> und <code>&lt;nachname&gt;Stenz&gt;&lt;/nachname&gt;</code> mit einem ueberfluessigen <code>&gt;</code> im Textwert. Sauber notiert heisst es <code>&lt;nachname&gt;Meier&lt;/nachname&gt;</code> und <code>&lt;nachname&gt;Stenz&lt;/nachname&gt;</code>.</blockquote>",
+          "core_explanation_html": "<ul><li><strong>XML vs. HTML:</strong> HTML hat feste Tags fuer Webdarstellung; XML ist <strong>extensible</strong> (eigene beschreibende Tags zur strukturierten Datenspeicherung).</li><li><strong>Wohlgeformtheit (4 Grundregeln):</strong></li><li>Genau <strong>ein</strong> Wurzelelement (z. B. <code>&lt;fahrauftrag&gt;</code>).</li><li>Jeder Start-Tag hat exakt einen passenden End-Tag.</li><li>Elemente duerfen verschachtelt sein, sich aber <strong>nicht ueberlappen</strong>.</li><li>Attributwerte stehen in Anfuehrungszeichen (<code>name=\"Alan\"</code>).</li><li><strong>DTD (Dokumenttyp-Definition) &amp; Gueltigkeit:</strong> Legt Strukturregeln fest (<code>&lt;!ELEMENT name (vorname, nachname)&gt;</code>, <code>#PCDATA</code> = Text, <code>*</code> = 0 oder mehr, <code>+</code> = mindestens 1). Eine gegen ihre DTD gepruefte und passende XML-Datei heisst <strong>gueltig</strong> (und ist immer auch wohlgeformt).</li></ul>\n<blockquote><strong>Korrekturhinweis:</strong> Im abgedruckten Beispiel <code>&lt;fahrauftrag&gt;</code> stehen <code>&lt;nachname&gt;Meier&gt;&lt;/nachname&gt;</code> und <code>&lt;nachname&gt;Stenz&gt;&lt;/nachname&gt;</code> mit einem ueberfluessigen <code>&gt;</code> im Textwert. Sauber notiert heisst es <code>&lt;nachname&gt;Meier&lt;/nachname&gt;</code> und <code>&lt;nachname&gt;Stenz&lt;/nachname&gt;</code>.</blockquote>\n<p>---</p>",
           "speech_text": "Punkt: XML vs. HTML: HTML hat feste Tags fuer Webdarstellung; XML ist extensible (eigene beschreibende Tags zur strukturierten Datenspeicherung). Punkt: Wohlgeformtheit (4 Grundregeln): 1. Genau ein Wurzelelement (z. B. <fahrauftrag>). 2. Jeder Start-Tag hat exakt einen passenden End-Tag. 3. Elemente duerfen verschachtelt sein, sich aber nicht ueberlappen. 4. Attributwerte stehen in Anfuehrungszeichen (name=\"Alan\"). Punkt: DTD (Dokumenttyp-Definition) & Gueltigkeit: Legt Strukturregeln fest (<!ELEMENT name (vorname, nachname)>, #PCDATA = Text, * = 0 oder mehr, + = mindestens 1). Eine gegen ihre DTD gepruefte und passende XML-Datei heisst gueltig (und ist immer auch wohlgeformt). > Korrekturhinweis: > Im abgedruckten Beispiel <fahrauftrag> stehen <nachname>Meier></nachname> und <nachname>Stenz></nachname> mit einem ueberfluessigen > im Textwert. Sauber notiert heisst es <nachname>Meier</nachname> und <nachname>Stenz</nachname>.",
           "structure_box": {
             "fachgebiet": "Datenbanken & Datenformate",
@@ -11494,6 +12108,46 @@
             "Q-LF05-04-008",
             "Q-LF05-04-009",
             "Q-LF05-04-010"
+          ]
+        },
+        {
+          "haeppchen_id": "LF05-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "title": "Verzweigungen (if/elif/else), Schleifen (for vs. while), Struktogramm (Nassi-Shneiderman) & JSON vs. XML",
+          "oberthema": "Kontrollstrukturen & JSON",
+          "intro_question": "Was ergibt `for i in range(1, 5):` mit `if i % 2 == 0: summe += i`, wann nutzt man `while` und wann droht eine Endlosschleife?",
+          "intro_question_html": "Was ergibt `for i in range(1, 5):` mit `if i % 2 == 0: summe += i`, wann nutzt man `while` und wann droht eine Endlosschleife?",
+          "core_explanation_html": "<p>Jeder Algorithmus laesst sich im <strong>Nassi-Shneiderman-Struktogramm</strong> (DIN 66261) aus drei Grundstrukturen zusammensetzen:</p>\n<ul><li><strong>Sequenz (Folge):</strong> Unbedingte Anweisungen untereinander.</li><li><strong>Verzweigung (<code>if / elif / else</code>):</strong> Prueft eine Bedingung; Python nutzt fuer Gleichheit <code>==</code> (nicht <code>=</code>), Einrueckung (4 Leerzeichen) bestimmt den Codeblock.</li><li><strong>Schleifen (Iteration):</strong></li><li><strong><code>for</code>-Schleife (zaehlgesteuert / ueber Sequenz):</strong> z. B. <code>for i in range(1, 6):</code> durchlaeuft die Werte <code>1, 2, 3, 4, 5</code> (Stoppwert <code>6</code> ist <strong>exklusive</strong>!).</li><li><strong><code>while</code>-Schleife (kopfgesteuert / bedingungsgesteuert):</strong> laeuft solange Bedingung <code>True</code> ist (Abbruchbedingung anpassen, sonst Endlosschleife!).</li></ul>",
+          "speech_text": "Jeder Algorithmus laesst sich im Nassi-Shneiderman-Struktogramm (DIN 66261) aus drei Grundstrukturen zusammensetzen: Punkt: Sequenz (Folge): Unbedingte Anweisungen untereinander. Punkt: Verzweigung (if / elif / else): Prueft eine Bedingung; Python nutzt fuer Gleichheit == (nicht =), Einrueckung (4 Leerzeichen) bestimmt den Codeblock. Punkt: Schleifen (Iteration): Punkt: for-Schleife (zaehlgesteuert / ueber Sequenz): z. B. for i in range(1, 6): durchlaeuft die Werte 1, 2, 3, 4, 5 (Stoppwert 6 ist exklusive!). Punkt: while-Schleife (kopfgesteuert / bedingungsgesteuert): laeuft solange Bedingung True ist (Abbruchbedingung anpassen, sonst Endlosschleife!).",
+          "structure_box": {
+            "fachgebiet": "Programmierung & Datenformate",
+            "norms_formulas": "for (zaehlgesteuert) vs. while (kopfgesteuert); JSON {key: value}, [Array]; keine Kommentare in Standard-JSON",
+            "norms_formulas_html": "for (zaehlgesteuert) vs. while (kopfgesteuert); JSON {key: value}, [Array]; keine Kommentare in Standard-JSON",
+            "tags": [
+              "if elif else",
+              "for-Schleife",
+              "while-Schleife",
+              "Nassi-Shneiderman",
+              "Struktogramm",
+              "JSON",
+              "API",
+              "Schluessel-Wert"
+            ],
+            "exam_relevance": "AP1"
+          },
+          "exam_phrase": "summe = 6 (range(1,5) liefert 1..4; gerade sind 2 und 4). `while` nutzt man bei vorher unbekannter Wiederholungszahl; Endlosschleife entsteht, wenn die Abbruchbedingung im Rumpf nie geaendert wird.",
+          "exam_phrase_html": "summe = 6 (range(1,5) liefert 1..4; gerade sind 2 und 4). `while` nutzt man bei vorher unbekannter Wiederholungszahl; Endlosschleife entsteht, wenn die Abbruchbedingung im Rumpf nie geaendert wird.",
+          "related_question_ids": [
+            "Q-LF05-05-011",
+            "Q-LF05-05-012"
           ]
         }
       ],
@@ -12106,6 +12760,138 @@
           "mc_explanation_html": "CSV ordnet Werte nur ueber feste Spaltenpositionen zu und stoesst bei verschachtelten Listen an Grenzen. XML bildet Hierarchien klar ueber Tags ab und erlaubt eine Strukturpruefung.",
           "speech_prompt": "Warum eignet sich XML fuer komplexe, verschachtelte Datenstrukturen deutlich besser als CSV?",
           "speech_answer": "Antwort: XML speichert Daten selbstbeschreibend ueber benannte Tags in beliebig tiefen Baumstrukturen (inkl. 1:n-Listen) und laesst sich formal per DTD/Schema pruefen.. Typische Pruefungsfalle: XML mit HTML gleichsetzen (HTML hat feste Layout-Tags, XML ist erweiterbar fuer Daten).."
+        },
+        {
+          "question_id": "Q-LF05-05-011",
+          "topic_id": "LF05-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Python & Algorithmen: Gegeben ist `summe = 0`, danach `for i in range(1, 5):` mit `if i % 2 == 0: summe = summe + i`. Welchen Endwert hat `summe`, wann waehlt man stattdessen eine `while`-Schleife und wie entsteht dort eine typische Endlosschleife?",
+          "prompt_html": "Python &amp; Algorithmen: Gegeben ist `summe = 0`, danach `for i in range(1, 5):` mit `if i % 2 == 0: summe = summe + i`. Welchen Endwert hat `summe`, wann waehlt man stattdessen eine `while`-Schleife und wie entsteht dort eine typische Endlosschleife?",
+          "final_answer": "summe = 6 (nur i=2 und i=4, da range(1,5) bei 4 endet). `while` fuer unbekannte Laufzeit; Endlosschleife entsteht, wenn die Bedingungsvariable im Rumpf nie aktualisiert wird.",
+          "final_answer_html": "summe = 6 (nur i=2 und i=4, da range(1,5) bei 4 endet). `while` fuer unbekannte Laufzeit; Endlosschleife entsteht, wenn die Bedingungsvariable im Rumpf nie aktualisiert wird.",
+          "solution_steps": [
+            "1. `range(1, 5)` erzeugt exakt die Werte 1, 2, 3, 4 (5 ist nicht enthalten).",
+            "2. `i % 2 == 0` (Modulo-Rest 0 = gerade Zahl) trifft zu fuer i = 2 und i = 4 -> summe = 0 + 2 + 4 =",
+            "6.",
+            "3. Einsatz `while`: Immer dann, wenn die Zahl der Durchlaeufe vorab unbekannt ist (z. B. Benutzereingabe bis 'ende' oder Warten auf Sensorwert).",
+            "4. Endlosschleife: Tritt auf, wenn innerhalb der `while`-Schleife keine Anweisung die gepruefte Bedingung irgendwann auf `False` aendert."
+          ],
+          "solution_steps_html": [
+            "1. `range(1, 5)` erzeugt exakt die Werte 1, 2, 3, 4 (5 ist nicht enthalten).",
+            "2. `i % 2 == 0` (Modulo-Rest 0 = gerade Zahl) trifft zu fuer i = 2 und i = 4 -&gt; summe = 0 + 2 + 4 =",
+            "6.",
+            "3. Einsatz `while`: Immer dann, wenn die Zahl der Durchlaeufe vorab unbekannt ist (z. B. Benutzereingabe bis 'ende' oder Warten auf Sensorwert).",
+            "4. Endlosschleife: Tritt auf, wenn innerhalb der `while`-Schleife keine Anweisung die gepruefte Bedingung irgendwann auf `False` aendert."
+          ],
+          "hints": [
+            "Der zweite Parameter in Python `range(start, stop)` ist immer exklusive!",
+            "Der Modulo-Operator `%` liefert den ganzzahligen Divisionsrest."
+          ],
+          "common_pitfalls": "Die 5 noch mitaddieren (`2 + 4 + 5` oder `2 + 4` vergessen dass 5 draussen bleibt, was `summe = 6` hier nicht aendert, aber bei `range(1, 6)` zu 6 statt 12 fuehren wuerde) oder `=` (Zuweisung) mit `==` (Vergleich) verwechseln.",
+          "common_pitfalls_html": "Die 5 noch mitaddieren (`2 + 4 + 5` oder `2 + 4` vergessen dass 5 draussen bleibt, was `summe = 6` hier nicht aendert, aber bei `range(1, 6)` zu 6 statt 12 fuehren wuerde) oder `=` (Zuweisung) mit `==` (Vergleich) verwechseln.",
+          "flashcard_front": "Was ergibt `for i in range(1, 5):` mit `if i % 2 == 0: summe += i`, wann nutzt man `while` und wann droht eine Endlosschleife?",
+          "flashcard_front_html": "Was ergibt `for i in range(1, 5):` mit `if i % 2 == 0: summe += i`, wann nutzt man `while` und wann droht eine Endlosschleife?",
+          "flashcard_back": "summe = 6 (range(1,5) liefert 1..4; gerade sind 2 und 4). `while` nutzt man bei vorher unbekannter Wiederholungszahl; Endlosschleife entsteht, wenn die Abbruchbedingung im Rumpf nie geaendert wird.",
+          "flashcard_back_html": "summe = 6 (range(1,5) liefert 1..4; gerade sind 2 und 4). `while` nutzt man bei vorher unbekannter Wiederholungszahl; Endlosschleife entsteht, wenn die Abbruchbedingung im Rumpf nie geaendert wird.",
+          "mc_options": [
+            "summe = 10; `while` nutzt man nur fuer exakte Zaehlschleifen mit fester Laenge.",
+            "summe = 6 (i=2 und i=4); `while` bei unbekannter Laufzeit; Endlosschleife ohne Bedingungsaenderung.",
+            "summe = 12, weil Python den Endwert 5 bei `range(1, 5)` immer einschliesst.",
+            "Syntaxfehler, weil der Vergleich in Python `i % 2 = 0` lauten muss."
+          ],
+          "mc_options_html": [
+            "summe = 10; `while` nutzt man nur fuer exakte Zaehlschleifen mit fester Laenge.",
+            "summe = 6 (i=2 und i=4); `while` bei unbekannter Laufzeit; Endlosschleife ohne Bedingungsaenderung.",
+            "summe = 12, weil Python den Endwert 5 bei `range(1, 5)` immer einschliesst.",
+            "Syntaxfehler, weil der Vergleich in Python `i % 2 = 0` lauten muss."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "`range(1, 5)` zaehlt 1, 2, 3, 4 (5 exklusive). Gerade Zahlen davon sind 2 und 4 (Summe 6). Bei `while` bleibt der Schleifendurchlauf ohne Aenderung der Pruefvariable unendlich.",
+          "mc_explanation_html": "`range(1, 5)` zaehlt 1, 2, 3, 4 (5 exklusive). Gerade Zahlen davon sind 2 und 4 (Summe 6). Bei `while` bleibt der Schleifendurchlauf ohne Aenderung der Pruefvariable unendlich.",
+          "speech_prompt": "Was ergibt for i in range(1, 5): mit if i % 2 == 0: summe += i, wann nutzt man while und wann droht eine Endlosschleife?",
+          "speech_answer": "Antwort: summe = 6 (range(1,5) liefert 1..4; gerade sind 2 und 4). while nutzt man bei vorher unbekannter Wiederholungszahl; Endlosschleife entsteht, wenn die Abbruchbedingung im Rumpf nie geaendert wird.. Typische Pruefungsfalle: Die 5 noch mitaddieren (2 + 4 + 5 oder 2 + 4 vergessen dass 5 draussen bleibt, was summe = 6 hier nicht aendert, aber bei range(1, 6) zu 6 statt 12 fuehren wuerde) oder = (Zuweisung) mit == (Vergleich) verwechseln.."
+        },
+        {
+          "question_id": "Q-LF05-05-012",
+          "topic_id": "LF05-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ordne die beiden Text-Datenformate JSON und XML korrekt ihren Merkmalen (Syntax, native Datentypen, Validierung per Schema, Overhead) und Einsatzgebieten zu.",
+          "prompt_html": "Ordne die beiden Text-Datenformate JSON und XML korrekt ihren Merkmalen (Syntax, native Datentypen, Validierung per Schema, Overhead) und Einsatzgebieten zu.",
+          "final_answer": "JSON = Schluessel-Wert, geringe Groesse, native Typen, REST-APIs (keine Kommentare); XML = Tags/Attribute, Kommentare + DTD/XSD-Schema, hoeherer Overhead.",
+          "final_answer_html": "JSON = Schluessel-Wert, geringe Groesse, native Typen, REST-APIs (keine Kommentare); XML = Tags/Attribute, Kommentare + DTD/XSD-Schema, hoeherer Overhead.",
+          "solution_steps": [
+            "1. JSON: Schlanke Schluessel-Wert-Paare `{\"key\": \"wert\"}` und Arrays `[...]`",
+            "unterstuetzt nativ String, Number, Boolean, null",
+            "geringer Overhead",
+            "Standard fuer REST-APIs und Webanwendungen.",
+            "2. XML: Hierarchische Start-/End-Tags `<tag>...</tag>` plus Attribute",
+            "ermoeglicht Kommentare (`<!-- -->`) und strenge Validierung ueber DTD oder XSD-Schema",
+            "groesserer Bandbreitenbedarf",
+            "typisch fuer Dokument-/SEPA-/Enterprise-Schnittstellen."
+          ],
+          "solution_steps_html": [
+            "1. JSON: Schlanke Schluessel-Wert-Paare `{\"key\": \"wert\"}` und Arrays `[...]`",
+            "unterstuetzt nativ String, Number, Boolean, null",
+            "geringer Overhead",
+            "Standard fuer REST-APIs und Webanwendungen.",
+            "2. XML: Hierarchische Start-/End-Tags `&lt;tag&gt;...&lt;/tag&gt;` plus Attribute",
+            "ermoeglicht Kommentare (`&lt;!-- --&gt;`) und strenge Validierung ueber DTD oder XSD-Schema",
+            "groesserer Bandbreitenbedarf",
+            "typisch fuer Dokument-/SEPA-/Enterprise-Schnittstellen."
+          ],
+          "hints": [
+            "Ueberlege, welches Format in Web-APIs direkt in ein Python-Dictionary oder JavaScript-Objekt umgewandelt wird.",
+            "Standard-JSON erlaubt bewusst keine Kommentare."
+          ],
+          "common_pitfalls": "Kommentare (`//` oder `#`) in eine echte `.json`-Datei schreiben (fuehrt sofort zum Syntaxfehler beim Parsen).",
+          "common_pitfalls_html": "Kommentare (`//` oder `#`) in eine echte `.json`-Datei schreiben (fuehrt sofort zum Syntaxfehler beim Parsen).",
+          "flashcard_front": "Wie unterscheiden sich JSON und XML in Aufbau, Datentypen, Overhead und Einsatzgebiet?",
+          "flashcard_front_html": "Wie unterscheiden sich JSON und XML in Aufbau, Datentypen, Overhead und Einsatzgebiet?",
+          "flashcard_back": "JSON: kompakter (`{key: value}`), native Typen (`Number`, `Bool`, `null`), keine Kommentare, Standard fuer REST-APIs. XML: Start-/End-Tags, mehr Overhead, erlaubt Kommentare und DTD/XSD-Schemata.",
+          "flashcard_back_html": "JSON: kompakter (`{key: value}`), native Typen (`Number`, `Bool`, `null`), keine Kommentare, Standard fuer REST-APIs. XML: Start-/End-Tags, mehr Overhead, erlaubt Kommentare und DTD/XSD-Schemata.",
+          "mc_options": [
+            "JSON nutzt `<tag>`-Paare und DTD; XML besteht aus `{key: value}` und laeuft ohne Tags.",
+            "Beide Formate erlauben `//`-Kommentare und speichern binaere Bilder nativ ohne Base64.",
+            "JSON ist kompakter ({key: value}, native Typen, REST-APIs); XML hat mehr Tag-Overhead, erlaubt Kommentare und strenge DTD/XSD-Schemata.",
+            "XML besitzt grundsätzlich geringeren Overhead als JSON, weil End-Tags automatisch komprimiert werden."
+          ],
+          "mc_options_html": [
+            "JSON nutzt `&lt;tag&gt;`-Paare und DTD; XML besteht aus `{key: value}` und laeuft ohne Tags.",
+            "Beide Formate erlauben `//`-Kommentare und speichern binaere Bilder nativ ohne Base64.",
+            "JSON ist kompakter ({key: value}, native Typen, REST-APIs); XML hat mehr Tag-Overhead, erlaubt Kommentare und strenge DTD/XSD-Schemata.",
+            "XML besitzt grundsätzlich geringeren Overhead als JSON, weil End-Tags automatisch komprimiert werden."
+          ],
+          "mc_correct_indices": [
+            2
+          ],
+          "mc_explanation": "JSON spart schliessende Tag-Namen, bildet Datentypen direkt ab und dominiert Web-APIs; XML punktet bei streng validierten Dokumentformaten via XSD/DTD.",
+          "mc_explanation_html": "JSON spart schliessende Tag-Namen, bildet Datentypen direkt ab und dominiert Web-APIs; XML punktet bei streng validierten Dokumentformaten via XSD/DTD.",
+          "speech_prompt": "Wie unterscheiden sich JSON und XML in Aufbau, Datentypen, Overhead und Einsatzgebiet?",
+          "speech_answer": "Antwort: JSON: kompakter ( key: value ), native Typen (Number, Bool, null), keine Kommentare, Standard fuer REST-APIs. XML: Start-/End-Tags, mehr Overhead, erlaubt Kommentare und DTD/XSD-Schemata.. Typische Pruefungsfalle: Kommentare (// oder #) in eine echte .json-Datei schreiben (fuehrt sofort zum Syntaxfehler beim Parsen).."
         }
       ]
     },
@@ -12126,12 +12912,14 @@
       "no_formula_sheet": true,
       "sort_priority": 7,
       "description": "Duales System, IHK/HWK, BBiG (§§ 11-22), JArbSchG, sozialer Arbeitsschutz (ArbZG, BUrlG, MuSchG, BEEG, SGB IX, KSchG) & technischer Arbeitsschutz (ArbSchG, ProdSG, DGUV).",
-      "topics_count": 5,
-      "haeppchen_count": 5,
-      "questions_count": 15,
-      "mc_ready_count": 15,
-      "longterm_topics_count": 5,
-      "longterm_questions_count": 15,
+      "topics_count": 6,
+      "haeppchen_count": 6,
+      "questions_count": 17,
+      "mc_ready_count": 17,
+      "longterm_topics_count": 6,
+      "longterm_questions_count": 17,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "WK-01",
@@ -12269,6 +13057,40 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "WK-06",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "Sozialversicherung, Vertraege & Rechtsformen",
+          "unterthema": "Die 5 Saeulen der Sozialversicherung, BGB-Vertragsarten (Kauf/Werk/Dienst) & Unternehmensrechtsformen",
+          "fachgebiet": "Wirtschaft & Recht",
+          "exam_relevance": "AP1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "difficulty": 3,
+          "norms_formulas": "5 Saeulen: KV, RV, AV, PV (paritaetisch ~50/50) + UV (100% Arbeitgeber); §§ 433, 611, 631 BGB",
+          "tags": [
+            "Sozialversicherung",
+            "KV",
+            "RV",
+            "AV",
+            "PV",
+            "UV",
+            "Werkvertrag",
+            "Dienstvertrag",
+            "Kaufvertrag",
+            "GmbH",
+            "UG",
+            "OHG",
+            "KG",
+            "AG"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -12472,6 +13294,52 @@
           "related_question_ids": [
             "Q-WK-05-014",
             "Q-WK-05-015"
+          ]
+        },
+        {
+          "haeppchen_id": "WK-06",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "title": "Die 5 Saeulen der Sozialversicherung, BGB-Vertragsarten (Kauf/Werk/Dienst) & Unternehmensrechtsformen",
+          "oberthema": "Sozialversicherung, Vertraege & Rechtsformen",
+          "intro_question": "Welche Sozialversicherung zahlt der Arbeitgeber zu 100 % allein und was trennt Werkvertrag vs. Dienstvertrag?",
+          "intro_question_html": "Welche Sozialversicherung zahlt der Arbeitgeber zu 100 % allein und was trennt Werkvertrag vs. Dienstvertrag?",
+          "core_explanation_html": "<ul><li><strong>Ausbildungsordnung (<code>AO</code>) regelt:</strong> Staatliche Anerkennung/Bezeichnung (<code>§ 1 AO</code>), Ausbildungsdauer (<code>§ 2 AO</code>, bei Fachinformatik/IT-SE <code>3 Jahre</code>), Struktur &amp; Zielsetzung (<code>§ 3 AO</code>), Ausbildungsberufsbild (<code>§ 10 AO</code>), Ausbildungsrahmenplan (<code>§ 11 AO</code>, zeitliche/sachliche Gliederung als bundeseinheitliche Grundlage fuer den individuellen betrieblichen Ausbildungsplan nach <code>§ 12 AO</code>), Pruefungsanforderungen (<code>§ 15 AO</code>).</li><li><strong>Vertragsabschluss mit Minderjaehrigen (<code>§§ 106, 107 BGB</code> + <code>§ 11 BBiG</code>):</strong> Minderjaehrige (7 bis unter 18 Jahre) sind <strong>beschraenkt geschaeftsfaehig</strong>. Da ein Berufsausbildungsvertrag nicht lediglich rechtlich vorteilhaft ist (neben der Verguetung entstehen Arbeits-, Lern-, Sorgfalts- und Schweigepflichten), ist die <strong>Einwilligung/Unterschrift der gesetzlichen Vertreter (Eltern)</strong> zwingend erforderlich.</li><li><strong>Muster-Vertragskontrolle:</strong></li><li><em>Elektronischer Versand + nur Unterschrift Minderjaehriger:</em> ungueltig -&gt; <strong>Schriftform</strong> + Unterschrift gesetzlicher Vertreter (<code>§ 11 BBiG</code>, <code>§§ 106, 107 BGB</code>).</li><li><em>Dauer 4 Jahre:</em> IT- und kaufmaennische Berufe nach AO dauern regulaer <strong>3 Jahre</strong> (<code>§ 2 AO</code>).</li><li><em>Taeglich 10 Stunden:</em> nach <code>§ 8 JArbSchG</code> max. <strong>8 h/Tag, 40 h/Woche</strong> fuer Jugendliche.</li><li><em>Probezeit 6 Monate:</em> nach <code>§ 20 BBiG</code> mindestens 1, <strong>hoechstens 4 Monate</strong>.</li><li><em>0 EUR im 1. Jahr / sinkend im 4. Jahr:</em> nach <code>§ 17 Abs. 1 BBiG</code> muss eine angemessene, <strong>mindestens jaehrlich ansteigende</strong> Verguetung gezahlt werden.</li><li><em>Zahlung am 15. des Folgemonats:</em> Verstoss gegen `§ 18 Abs. 2</li></ul>",
+          "speech_text": "Punkt: Ausbildungsordnung (AO) regelt: Staatliche Anerkennung/Bezeichnung (§ 1 AO), Ausbildungsdauer (§ 2 AO, bei Fachinformatik/IT-SE 3 Jahre), Struktur & Zielsetzung (§ 3 AO), Ausbildungsberufsbild (§ 10 AO), Ausbildungsrahmenplan (§ 11 AO, zeitliche/sachliche Gliederung als bundeseinheitliche Grundlage fuer den individuellen betrieblichen Ausbildungsplan nach § 12 AO), Pruefungsanforderungen (§ 15 AO). Punkt: Vertragsabschluss mit Minderjaehrigen (§§ 106, 107 BGB + § 11 BBiG): Minderjaehrige (7 bis unter 18 Jahre) sind beschraenkt geschaeftsfaehig. Da ein Berufsausbildungsvertrag nicht lediglich rechtlich vorteilhaft ist (neben der Verguetung entstehen Arbeits-, Lern-, Sorgfalts- und Schweigepflichten), ist die Einwilligung/Unterschrift der gesetzlichen Vertreter (Eltern) zwingend erforderlich. Punkt: Muster-Vertragskontrolle: Punkt: Elektronischer Versand + nur Unterschrift Minderjaehriger: ungueltig fuehrt zu Schriftform + Unterschrift gesetzlicher Vertreter (§ 11 BBiG, §§ 106, 107 BGB). Punkt: Dauer 4 Jahre: IT- und kaufmaennische Berufe nach AO dauern regulaer 3 Jahre (§ 2 AO). Punkt: Taeglich 10 Stunden: nach § 8 JArbSchG max. 8 h/Tag, 40 h/Woche fuer Jugendliche. Punkt: Pr",
+          "structure_box": {
+            "fachgebiet": "Wirtschaft & Recht",
+            "norms_formulas": "5 Saeulen: KV, RV, AV, PV (paritaetisch ~50/50) + UV (100% Arbeitgeber); §§ 433, 611, 631 BGB",
+            "norms_formulas_html": "5 Saeulen: KV, RV, AV, PV (paritaetisch ~50/50) + UV (100% Arbeitgeber); §§ 433, 611, 631 BGB",
+            "tags": [
+              "Sozialversicherung",
+              "KV",
+              "RV",
+              "AV",
+              "PV",
+              "UV",
+              "Werkvertrag",
+              "Dienstvertrag",
+              "Kaufvertrag",
+              "GmbH",
+              "UG",
+              "OHG",
+              "KG",
+              "AG"
+            ],
+            "exam_relevance": "AP1"
+          },
+          "exam_phrase": "Unfallversicherung (UV) traegt der Arbeitgeber zu 100 % allein (KV/RV/AV/Basis-PV geteilt). Werkvertrag (§ 631) schuldet einen konkreten Erfolg/Abnahme; Dienstvertrag (§ 611) schuldet die Taetigkeit nach Zeit.",
+          "exam_phrase_html": "Unfallversicherung (UV) traegt der Arbeitgeber zu 100 % allein (KV/RV/AV/Basis-PV geteilt). Werkvertrag (§ 631) schuldet einen konkreten Erfolg/Abnahme; Dienstvertrag (§ 611) schuldet die Taetigkeit nach Zeit.",
+          "related_question_ids": [
+            "Q-WK-06-016",
+            "Q-WK-06-017"
           ]
         }
       ],
@@ -13426,6 +14294,140 @@
           "mc_explanation_html": "Intern traegt der Arbeitgeber die Hauptverantwortung, unterstuetzt von Betriebsrat (§ 87 BetrVG) und Sicherheitsbeauftragten (§ 22 SGB VII). Extern erlassen die Berufsgenossenschaften (DGUV) UVV samt Bussgeldern, waehrend staatliche Gewerbeaufsichtsaemter Gesetze per Zwang durchsetzen.",
           "speech_prompt": "Welche internen und externen Akteure ueberwachen den Arbeitsschutz, und welche Beispiele gehoeren zu ArbStaettV und Berufskrankheiten?",
           "speech_answer": "Antwort: Intern: AG (Hauptverantwortung), Betriebsrat (§ 87 BetrVG), Sicherheitsbeauftragte. Extern: BG/DGUV (UVV, Busse bis 10.000 EUR), Gewerbeaufsicht (Kontrolle, Zwang). ArbStaettV: Laerm/Licht/Notausgang; Berufskrankheiten: Haut, Wirbelsaeule, Atemwege.. Typische Pruefungsfalle: Gewerbeaufsichtsaemter (staatlich, polizeiliche Durchsetzung) und Berufsgenossenschaften (Unfallversicherungstraeger, UVV) verwechseln oder die Sicherheitsingenieure statt des Arbeitgebers als Hauptverantwortliche nennen.."
+        },
+        {
+          "question_id": "Q-WK-06-016",
+          "topic_id": "WK-06",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "single_choice",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Welche Kombination zu den 5 Saeulen der gesetzlichen Sozialversicherung sowie zum Unterschied zwischen Werkvertrag und Dienstvertrag (§§ 611 / 631 BGB) ist fachlich KORREKT?\nA) Die gesetzliche Rentenversicherung zahlt der Arbeitgeber zu 100 % allein.\nB) Die gesetzliche Unfallversicherung (UV) traegt der Arbeitgeber allein zu 100 %; beim Werkvertrag wird ein Erfolg geschuldet, beim Dienstvertrag die Taetigkeit.\nC) Beim Werkvertrag nach § 631 BGB schuldet der Auftragnehmer nur das Bemuehen ohne Abnahmepflicht.\nD) Die Kfz-Haftpflichtversicherung bildet offiziell die fuenfte Saeule der Sozialversicherung.",
+          "prompt_html": "Welche Kombination zu den 5 Saeulen der gesetzlichen Sozialversicherung sowie zum Unterschied zwischen Werkvertrag und Dienstvertrag (§§ 611 / 631 BGB) ist fachlich KORREKT?\nA) Die gesetzliche Rentenversicherung zahlt der Arbeitgeber zu 100 % allein.\nB) Die gesetzliche Unfallversicherung (UV) traegt der Arbeitgeber allein zu 100 %; beim Werkvertrag wird ein Erfolg geschuldet, beim Dienstvertrag die Taetigkeit.\nC) Beim Werkvertrag nach § 631 BGB schuldet der Auftragnehmer nur das Bemuehen ohne Abnahmepflicht.\nD) Die Kfz-Haftpflichtversicherung bildet offiziell die fuenfte Saeule der Sozialversicherung.",
+          "final_answer": "B (Unfallversicherung = 100 % Arbeitgeber; Werkvertrag = geschuldeter Erfolg; Dienstvertrag = geschuldete Taetigkeit).",
+          "final_answer_html": "B (Unfallversicherung = 100 % Arbeitgeber; Werkvertrag = geschuldeter Erfolg; Dienstvertrag = geschuldete Taetigkeit).",
+          "solution_steps": [
+            "1. 5 Saeulen der Sozialversicherung: Kranken-, Renten-, Arbeitslosen-, Pflege- und Unfallversicherung.",
+            "2. Beitragstraeger: KV, RV, AV und Basis-PV werden paritaetisch von Arbeitgeber und Arbeitnehmer getragen",
+            "ausschliesslich die Unfallversicherung (Berufsgenossenschaft) finanziert der Arbeitgeber zu 100 % allein.",
+            "3. BGB-Vertraege: Werkvertrag (§ 631) = Erfolg geschuldet (z. B. funktionsfaehiges Netzwerk nach Abnahme)",
+            "Dienstvertrag (§ 611) = taetiges Bemuehen nach Zeit (z. B. Arbeitsvertrag, Schulung)."
+          ],
+          "solution_steps_html": [
+            "1. 5 Saeulen der Sozialversicherung: Kranken-, Renten-, Arbeitslosen-, Pflege- und Unfallversicherung.",
+            "2. Beitragstraeger: KV, RV, AV und Basis-PV werden paritaetisch von Arbeitgeber und Arbeitnehmer getragen",
+            "ausschliesslich die Unfallversicherung (Berufsgenossenschaft) finanziert der Arbeitgeber zu 100 % allein.",
+            "3. BGB-Vertraege: Werkvertrag (§ 631) = Erfolg geschuldet (z. B. funktionsfaehiges Netzwerk nach Abnahme)",
+            "Dienstvertrag (§ 611) = taetiges Bemuehen nach Zeit (z. B. Arbeitsvertrag, Schulung)."
+          ],
+          "hints": [
+            "Denke an die Berufsgenossenschaft fuer Arbeits- und Wegeunfaelle: Wer traegt diesen Beitrag allein?",
+            "Eselsbruecke: Beim WERK-Vertrag muss am Ende ein fertiges WERK (Erfolg) abgenommen werden."
+          ],
+          "common_pitfalls": "Werk- und Dienstvertrag vertauschen oder vermuten, der Arbeitnehmer zahle die Unfallversicherung zur Haelfte mit.",
+          "common_pitfalls_html": "Werk- und Dienstvertrag vertauschen oder vermuten, der Arbeitnehmer zahle die Unfallversicherung zur Haelfte mit.",
+          "flashcard_front": "Welche Sozialversicherung zahlt der Arbeitgeber zu 100 % allein und was trennt Werkvertrag vs. Dienstvertrag?",
+          "flashcard_front_html": "Welche Sozialversicherung zahlt der Arbeitgeber zu 100 % allein und was trennt Werkvertrag vs. Dienstvertrag?",
+          "flashcard_back": "Unfallversicherung (UV) traegt der Arbeitgeber zu 100 % allein (KV/RV/AV/Basis-PV geteilt). Werkvertrag (§ 631) schuldet einen konkreten Erfolg/Abnahme; Dienstvertrag (§ 611) schuldet die Taetigkeit nach Zeit.",
+          "flashcard_back_html": "Unfallversicherung (UV) traegt der Arbeitgeber zu 100 % allein (KV/RV/AV/Basis-PV geteilt). Werkvertrag (§ 631) schuldet einen konkreten Erfolg/Abnahme; Dienstvertrag (§ 611) schuldet die Taetigkeit nach Zeit.",
+          "mc_options": [
+            "Rentenversicherung zahlt der Arbeitgeber allein; Werkvertrag schuldet nur Taetigkeit ohne Abnahme.",
+            "Unfallversicherung traegt der Arbeitgeber zu 100 % allein; Werkvertrag schuldet konkreten Erfolg (§ 631), Dienstvertrag Taetigkeit (§ 611).",
+            "Krankenversicherung zahlt der Arbeitnehmer zu 100 % allein; Dienstvertrag schuldet immer fertige Hardware.",
+            "Kfz-Haftpflicht ist die 5. Saeule der gesetzlichen Sozialversicherung."
+          ],
+          "mc_options_html": [
+            "Rentenversicherung zahlt der Arbeitgeber allein; Werkvertrag schuldet nur Taetigkeit ohne Abnahme.",
+            "Unfallversicherung traegt der Arbeitgeber zu 100 % allein; Werkvertrag schuldet konkreten Erfolg (§ 631), Dienstvertrag Taetigkeit (§ 611).",
+            "Krankenversicherung zahlt der Arbeitnehmer zu 100 % allein; Dienstvertrag schuldet immer fertige Hardware.",
+            "Kfz-Haftpflicht ist die 5. Saeule der gesetzlichen Sozialversicherung."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "Die Berufsgenossenschaften (Unfallversicherung) werden allein durch den Arbeitgeber finanziert. Beim Werkvertrag ist der abgenommene Erfolg geschuldet, beim Dienstvertrag nur die Arbeitsleistung.",
+          "mc_explanation_html": "Die Berufsgenossenschaften (Unfallversicherung) werden allein durch den Arbeitgeber finanziert. Beim Werkvertrag ist der abgenommene Erfolg geschuldet, beim Dienstvertrag nur die Arbeitsleistung.",
+          "speech_prompt": "Welche Sozialversicherung zahlt der Arbeitgeber zu 100 % allein und was trennt Werkvertrag vs. Dienstvertrag?",
+          "speech_answer": "Antwort: Unfallversicherung (UV) traegt der Arbeitgeber zu 100 % allein (KV/RV/AV/Basis-PV geteilt). Werkvertrag (§ 631) schuldet einen konkreten Erfolg/Abnahme; Dienstvertrag (§ 611) schuldet die Taetigkeit nach Zeit.. Typische Pruefungsfalle: Werk- und Dienstvertrag vertauschen oder vermuten, der Arbeitnehmer zahle die Unfallversicherung zur Haelfte mit.."
+        },
+        {
+          "question_id": "Q-WK-06-017",
+          "topic_id": "WK-06",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ein IT-Gruenderteam waehlt zwischen OHG, KG, GmbH, UG (haftungsbeschraenkt) und AG. Ordne jede Rechtsform der korrekten Aussage zu Haftung (Vollhafter/Privatvermoegen vs. beschraenkt auf Gesellschaftsvermoegen) und gesetzlichem Mindeststammkapital zu.",
+          "prompt_html": "Ein IT-Gruenderteam waehlt zwischen OHG, KG, GmbH, UG (haftungsbeschraenkt) und AG. Ordne jede Rechtsform der korrekten Aussage zu Haftung (Vollhafter/Privatvermoegen vs. beschraenkt auf Gesellschaftsvermoegen) und gesetzlichem Mindeststammkapital zu.",
+          "final_answer": "OHG: kein Mindestkapital, alle unbeschraenkt; KG: Komplementaer voll vs. Kommanditist nur Einlage; GmbH: 25.000 EUR beschraenkt; UG: ab 1 EUR (25 % Ansparpflicht); AG: 50.000 EUR.",
+          "final_answer_html": "OHG: kein Mindestkapital, alle unbeschraenkt; KG: Komplementaer voll vs. Kommanditist nur Einlage; GmbH: 25.000 EUR beschraenkt; UG: ab 1 EUR (25 % Ansparpflicht); AG: 50.000 EUR.",
+          "solution_steps": [
+            "1. OHG (Personengesellschaft): Kein Mindestkapital",
+            "alle Gesellschafter haften unbeschraenkt auch mit ihrem Privatvermoegen.",
+            "2. KG (Personengesellschaft): Kein Mindestkapital",
+            "mindestens ein Komplementaer haftet voll/unbeschraenkt, der Kommanditist nur bis zur Hoehe seiner Einlage.",
+            "3. GmbH (Kapitalgesellschaft): Mindeststammkapital 25.000 EUR",
+            "Haftung auf Gesellschaftsvermoegen beschraenkt.",
+            "4. UG (haftungsbeschraenkt): Gruendung ab 1 EUR moeglich, aber Pflicht zur Bildung einer Ruecklage (25 % des Jahresgewinns), bis 25.000 EUR erreicht sind.",
+            "5. AG: Grundkapital mindestens 50.000 EUR",
+            "Organe Vorstand, Aufsichtsrat, Hauptversammlung."
+          ],
+          "solution_steps_html": [
+            "1. OHG (Personengesellschaft): Kein Mindestkapital",
+            "alle Gesellschafter haften unbeschraenkt auch mit ihrem Privatvermoegen.",
+            "2. KG (Personengesellschaft): Kein Mindestkapital",
+            "mindestens ein Komplementaer haftet voll/unbeschraenkt, der Kommanditist nur bis zur Hoehe seiner Einlage.",
+            "3. GmbH (Kapitalgesellschaft): Mindeststammkapital 25.000 EUR",
+            "Haftung auf Gesellschaftsvermoegen beschraenkt.",
+            "4. UG (haftungsbeschraenkt): Gruendung ab 1 EUR moeglich, aber Pflicht zur Bildung einer Ruecklage (25 % des Jahresgewinns), bis 25.000 EUR erreicht sind.",
+            "5. AG: Grundkapital mindestens 50.000 EUR",
+            "Organe Vorstand, Aufsichtsrat, Hauptversammlung."
+          ],
+          "hints": [
+            "Kapitalgesellschaften (GmbH, UG, AG) haften grundsaetzlich nur mit dem Gesellschaftsvermoegen.",
+            "Merke bei der KG: Komplementaer klingt 'komplett' (Vollhafter!), Kommanditist haftet nur mit seiner Einlage."
+          ],
+          "common_pitfalls": "Komplementaer und Kommanditist in der KG verwechseln oder fuer die GmbH 50.000 EUR statt 25.000 EUR angeben.",
+          "common_pitfalls_html": "Komplementaer und Kommanditist in der KG verwechseln oder fuer die GmbH 50.000 EUR statt 25.000 EUR angeben.",
+          "flashcard_front": "Wie unterscheiden sich OHG, KG, GmbH, UG und AG bei Haftung und Mindestkapital?",
+          "flashcard_front_html": "Wie unterscheiden sich OHG, KG, GmbH, UG und AG bei Haftung und Mindestkapital?",
+          "flashcard_back": "OHG: alle haften voll/privat, kein Mindestkapital. KG: Komplementaer voll, Kommanditist Einlage. GmbH: 25.000 EUR, beschraenkt. UG: ab 1 EUR + 25 % Gewinnruecklage. AG: 50.000 EUR.",
+          "flashcard_back_html": "OHG: alle haften voll/privat, kein Mindestkapital. KG: Komplementaer voll, Kommanditist Einlage. GmbH: 25.000 EUR, beschraenkt. UG: ab 1 EUR + 25 % Gewinnruecklage. AG: 50.000 EUR.",
+          "mc_options": [
+            "GmbH verlangt mindestens 50.000 EUR Stammkapital; bei der OHG haften Gesellschafter nie mit Privatvermoegen.",
+            "In der KG haftet der Kommanditist unbeschraenkt mit Privatvermoegen und der Komplementaer nur mit der Einlage.",
+            "OHG: alle privat/voll; KG: Komplementaer voll / Kommanditist Einlage; GmbH: 25.000 EUR beschraenkt; UG: ab 1 EUR + 25 % Ruecklage; AG: 50.000 EUR.",
+            "Die UG darf alle Gewinne sofort zu 100 % ausschuetteten, ohne Ruecklagen aufzubauen."
+          ],
+          "mc_options_html": [
+            "GmbH verlangt mindestens 50.000 EUR Stammkapital; bei der OHG haften Gesellschafter nie mit Privatvermoegen.",
+            "In der KG haftet der Kommanditist unbeschraenkt mit Privatvermoegen und der Komplementaer nur mit der Einlage.",
+            "OHG: alle privat/voll; KG: Komplementaer voll / Kommanditist Einlage; GmbH: 25.000 EUR beschraenkt; UG: ab 1 EUR + 25 % Ruecklage; AG: 50.000 EUR.",
+            "Die UG darf alle Gewinne sofort zu 100 % ausschuetteten, ohne Ruecklagen aufzubauen."
+          ],
+          "mc_correct_indices": [
+            2
+          ],
+          "mc_explanation": "GmbH (25.000 EUR), UG (ab 1 EUR mit 25 % Thesaurierungspflicht) und AG (50.000 EUR) sind haftungsbeschraenkte Kapitalgesellschaften; bei OHG/KG haften Vollhafter persoenlich.",
+          "mc_explanation_html": "GmbH (25.000 EUR), UG (ab 1 EUR mit 25 % Thesaurierungspflicht) und AG (50.000 EUR) sind haftungsbeschraenkte Kapitalgesellschaften; bei OHG/KG haften Vollhafter persoenlich.",
+          "speech_prompt": "Wie unterscheiden sich OHG, KG, GmbH, UG und AG bei Haftung und Mindestkapital?",
+          "speech_answer": "Antwort: OHG: alle haften voll/privat, kein Mindestkapital. KG: Komplementaer voll, Kommanditist Einlage. GmbH: 25.000 EUR, beschraenkt. UG: ab 1 EUR + 25 % Gewinnruecklage. AG: 50.000 EUR.. Typische Pruefungsfalle: Komplementaer und Kommanditist in der KG verwechseln oder fuer die GmbH 50.000 EUR statt 25.000 EUR angeben.."
         }
       ]
     },
@@ -13446,12 +14448,14 @@
       "no_formula_sheet": true,
       "sort_priority": 8,
       "description": "Generationenvertrag, Wahlrecht, Oekologisch-soziale Marktwirtschaft (FOES vs OekMa), Altreifen-Pyrolyse, EU Circular Economy Act (CEA), Waermepumpe & Luftfahrt-ETS.",
-      "topics_count": 4,
-      "haeppchen_count": 4,
-      "questions_count": 13,
-      "mc_ready_count": 13,
+      "topics_count": 5,
+      "haeppchen_count": 5,
+      "questions_count": 15,
+      "mc_ready_count": 15,
       "longterm_topics_count": 0,
       "longterm_questions_count": 0,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "GK-01",
@@ -13554,6 +14558,35 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "GK-05",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "Gewaltenteilung, Bund & EU",
+          "unterthema": "Horizontale & foederale Gewaltenteilung (GG Art. 20), Bundestag vs. Bundesrat sowie EU-Organe",
+          "fachgebiet": "Politik & Staatsaufbau",
+          "exam_relevance": "Klassenarbeit",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "difficulty": 2,
+          "norms_formulas": "GG Art. 20 (Ewigkeitsklausel): Demokratie, Rechts-, Sozial-, Bundesstaat; Legislative/Exekutive/Judikative",
+          "tags": [
+            "Gewaltenteilung",
+            "Legislative",
+            "Exekutive",
+            "Judikative",
+            "GG Art. 20",
+            "Bundestag",
+            "Bundesrat",
+            "Foederalismus",
+            "EU-Kommission",
+            "EU-Parlament"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -13643,7 +14676,7 @@
           "oberthema": "Wirtschaft & Umwelt",
           "intro_question": "Warum braucht eine oekologisch-soziale Marktwirtschaft globale Regeln, und welche Aufgaben haben ILO und UNEP?",
           "intro_question_html": "Warum braucht eine oekologisch-soziale Marktwirtschaft globale Regeln, und welche Aufgaben haben ILO und UNEP?",
-          "core_explanation_html": "<div class=\"table-wrap\"><table><thead><tr><th>Bereich</th><th>Oekologische Bewertung</th><th>Begrenzungen / Risiken</th><th>Umweltpolitisches Steuerungsinstrument (Bruecke zu <code>GK-03</code>)</th></tr></thead><tbody><tr><td><strong>a) Altreifen-Recycling (Pyrum)</strong></td><td><strong>Sehr positiv:</strong> 72 % weniger CO2/Tonne (Fraunhofer), ersetzt fossile Primaerrohstoffe, schliesst Kreislauf.</td><td>Hohe Werkskosten (ca. 60 Mio. EUR), teure Logistik, 27 uneinheitliche EU-Abfallregeln.</td><td><strong>Ordnungsrecht &amp; Binnenmarktrahmen</strong> (EU CEA: Rezyklat-Mindestquoten, einheitliche Abfallregeln).</td></tr><tr><td><strong>b) Waermepumpe</strong></td><td><strong>Grundsaetzlich sehr positiv</strong> (bis 75 % Umweltwaerme, besonders mit PV), aber <strong>stark abhaengig</strong> von Gebaeudestandard &amp; Einbauzeitpunkt.</td><td>Schlechte Bilanz bei unsaniertem Altbau mit hoher Vorlauftemperatur oder Fruehtausch junger Gasheizungen; Mitnahmeeffekte &amp; Buerokratie.</td><td><strong>Spannungsfeld Subventionen vs. Marktpreis:</strong> Staatliche Foerderung (FOES-nahe Investitionslenkung) vs. CO2-Preis via <strong>EU-ETS 2</strong> ab 2028 (OekMa/RWI-Position).</td></tr><tr><td><strong>c) Emissionshandel in der Luftfahrt</strong></td><td><strong>Bisher schwach, kuenftig grosses Hebelpotenzial:</strong> 70 bis 80 EUR/t CO2 senkt Emissionen bislang nicht; ab 2028 mit Nicht-CO2-Anreizen bis 1,9 Bio. EUR Schaden vermeidbar.</td><td>Wachstumseffekt frisst Technik auf; Nicht-CO2 bisher unbepreist; 12 Mrd. EUR/Jahr Steuerprivilegien in D.</td><td><strong>Verursacherprinzip &amp; Cap-and-Trade</strong> (EU-ETS) + <strong>Subventionsabbau</strong> + flankierendes <strong>Ordnungsrecht</strong> (SAF-Quoten, Kurzstreckenregeln).</td></tr></tbody></table></div>",
+          "core_explanation_html": "<div class=\"table-wrap\"><table><thead><tr><th>Bereich</th><th>Oekologische Bewertung</th><th>Begrenzungen / Risiken</th><th>Umweltpolitisches Steuerungsinstrument (Bruecke zu <code>GK-03</code>)</th></tr></thead><tbody><tr><td><strong>a) Altreifen-Recycling (Pyrum)</strong></td><td><strong>Sehr positiv:</strong> 72 % weniger CO2/Tonne (Fraunhofer), ersetzt fossile Primaerrohstoffe, schliesst Kreislauf.</td><td>Hohe Werkskosten (ca. 60 Mio. EUR), teure Logistik, 27 uneinheitliche EU-Abfallregeln.</td><td><strong>Ordnungsrecht &amp; Binnenmarktrahmen</strong> (EU CEA: Rezyklat-Mindestquoten, einheitliche Abfallregeln).</td></tr><tr><td><strong>b) Waermepumpe</strong></td><td><strong>Grundsaetzlich sehr positiv</strong> (bis 75 % Umweltwaerme, besonders mit PV), aber <strong>stark abhaengig</strong> von Gebaeudestandard &amp; Einbauzeitpunkt.</td><td>Schlechte Bilanz bei unsaniertem Altbau mit hoher Vorlauftemperatur oder Fruehtausch junger Gasheizungen; Mitnahmeeffekte &amp; Buerokratie.</td><td><strong>Spannungsfeld Subventionen vs. Marktpreis:</strong> Staatliche Foerderung (FOES-nahe Investitionslenkung) vs. CO2-Preis via <strong>EU-ETS 2</strong> ab 2028 (OekMa/RWI-Position).</td></tr><tr><td><strong>c) Emissionshandel in der Luftfahrt</strong></td><td><strong>Bisher schwach, kuenftig grosses Hebelpotenzial:</strong> 70 bis 80 EUR/t CO2 senkt Emissionen bislang nicht; ab 2028 mit Nicht-CO2-Anreizen bis 1,9 Bio. EUR Schaden vermeidbar.</td><td>Wachstumseffekt frisst Technik auf; Nicht-CO2 bisher unbepreist; 12 Mrd. EUR/Jahr Steuerprivilegien in D.</td><td><strong>Verursacherprinzip &amp; Cap-and-Trade</strong> (EU-ETS) + <strong>Subventionsabbau</strong> + flankierendes <strong>Ordnungsrecht</strong> (SAF-Quoten, Kurzstreckenregeln).</td></tr></tbody></table></div>\n<p>---</p>",
           "speech_text": ", Bereich , Oekologische Bewertung , Begrenzungen / Risiken , Umweltpolitisches Steuerungsinstrument (Bruecke zu GK-03) , , a) Altreifen-Recycling (Pyrum) , Sehr positiv: 72 % weniger CO2/Tonne (Fraunhofer), ersetzt fossile Primaerrohstoffe, schliesst Kreislauf. , Hohe Werkskosten (ca. 60 Mio. EUR), teure Logistik, 27 uneinheitliche EU-Abfallregeln. , Ordnungsrecht & Binnenmarktrahmen (EU CEA: Rezyklat-Mindestquoten, einheitliche Abfallregeln). , , b) Waermepumpe , Grundsaetzlich sehr positiv (bis 75 % Umweltwaerme, besonders mit PV), aber stark abhaengig von Gebaeudestandard & Einbauzeitpunkt. , Schlechte Bilanz bei unsaniertem Altbau mit hoher Vorlauftemperatur oder Fruehtausch junger Gasheizungen; Mitnahmeeffekte & Buerokratie. , Spannungsfeld Subventionen vs. Marktpreis: Staatliche Foerderung (FOES-nahe Investitionslenkung) vs. CO2-Preis via EU-ETS 2 ab 2028 (OekMa/RWI-Position). , , c) Emissionshandel in der Luftfahrt , Bisher schwach, kuenftig grosses Hebelpotenzial: 70 bis 80 EUR/t CO2 senkt Emissionen bislang nicht; ab 2028 mit Nicht-CO2-Anreizen bis 1,9 Bio. EUR Schaden vermeidbar. , Wachstumseffekt frisst Technik auf; Nicht-CO2 bisher unbepreist; 12 Mrd. EUR/Jahr Steuerpr",
           "structure_box": {
             "fachgebiet": "Gemeinschaftskunde",
@@ -13710,6 +14743,47 @@
             "Q-GK-04-011",
             "Q-GK-04-012",
             "Q-GK-04-013"
+          ]
+        },
+        {
+          "haeppchen_id": "GK-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "title": "Horizontale & foederale Gewaltenteilung (GG Art. 20), Bundestag vs. Bundesrat sowie EU-Organe",
+          "oberthema": "Gewaltenteilung, Bund & EU",
+          "intro_question": "Was tun Legislative, Exekutive und Judikative, wo gehoert die Polizei hin und wie trennt man Bundestag vs. Bundesrat?",
+          "intro_question_html": "Was tun Legislative, Exekutive und Judikative, wo gehoert die Polizei hin und wie trennt man Bundestag vs. Bundesrat?",
+          "core_explanation_html": "<ul><li><strong>Staatsstrukturprinzipien (durch Ewigkeitsklausel Art. 79 Abs. 3 GG unantastbar!):</strong> <strong>Demokratie</strong>, <strong>Republik</strong>, <strong>Bundesstaat</strong> (Foederalismus), <strong>Rechtsstaat</strong>, <strong>Sozialstaat</strong>.</li><li><strong>Bundestag vs. Bundesrat:</strong> Im Bundestag sitzen direkt gewaehlte Abgeordnete (vertritt das Bundesvolk, waehlt Kanzler). Im Bundesrat sitzen Mitglieder der <strong>Landesregierungen</strong> (vertritt Bundeslaender; bei Zustimmungsgesetzen kein Gesetz ohne Bundesrats-Ja!).</li></ul>",
+          "speech_text": "Punkt: Staatsstrukturprinzipien (durch Ewigkeitsklausel Art. 79 Abs. 3 GG unantastbar!): Demokratie, Republik, Bundesstaat (Foederalismus), Rechtsstaat, Sozialstaat. Punkt: Bundestag vs. Bundesrat: Im Bundestag sitzen direkt gewaehlte Abgeordnete (vertritt das Bundesvolk, waehlt Kanzler). Im Bundesrat sitzen Mitglieder der Landesregierungen (vertritt Bundeslaender; bei Zustimmungsgesetzen kein Gesetz ohne Bundesrats-Ja!).",
+          "structure_box": {
+            "fachgebiet": "Politik & Staatsaufbau",
+            "norms_formulas": "GG Art. 20 (Ewigkeitsklausel): Demokratie, Rechts-, Sozial-, Bundesstaat; Legislative/Exekutive/Judikative",
+            "norms_formulas_html": "GG Art. 20 (Ewigkeitsklausel): Demokratie, Rechts-, Sozial-, Bundesstaat; Legislative/Exekutive/Judikative",
+            "tags": [
+              "Gewaltenteilung",
+              "Legislative",
+              "Exekutive",
+              "Judikative",
+              "GG Art. 20",
+              "Bundestag",
+              "Bundesrat",
+              "Foederalismus",
+              "EU-Kommission",
+              "EU-Parlament"
+            ],
+            "exam_relevance": "Klassenarbeit"
+          },
+          "exam_phrase": "Legislative = Gesetzgebung (Bundestag/Bundesrat). Exekutive = Ausfuehrung (Regierung, Verwaltung, Polizei!). Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Vertreter der 16 Landesregierungen.",
+          "exam_phrase_html": "Legislative = Gesetzgebung (Bundestag/Bundesrat). Exekutive = Ausfuehrung (Regierung, Verwaltung, Polizei!). Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Vertreter der 16 Landesregierungen.",
+          "related_question_ids": [
+            "Q-GK-05-014",
+            "Q-GK-05-015"
           ]
         }
       ],
@@ -14495,6 +15569,128 @@
           "mc_explanation_html": "Stetiges Passagierwachstum und guenstige Steuerregeln kompensieren technische Fortschritte beim Kerosinverbrauch. Den groessten kurz- bis mittelfristigen Effekt bieten angepasste Flugrouten gegen langlebige Kondensstreifen sowie verbindliche SAF-Quoten und reformierte Preisanreize ab 2028.",
           "speech_prompt": "Warum sinkt die Klimawirkung der Luftfahrt bisher nicht, welche Massnahmen haben den groessten Hebel und wie wirkt der Emissionshandel?",
           "speech_answer": "Antwort: Verkehrswachstum und Steuerprivilegien zehren Effizienzgewinne auf. Staerkste Hebel: Flugrouten gegen Nicht-CO2-Effekte (Kondensstreifen), SAF-Quoten und Subventionsabbau. EU-ETS wirkt bisher schwach, bietet ab 2028 aber hohe Lenkungschancen.. Typische Pruefungsfalle: Nur CO2 betrachten und die doppelt so klimaschaedlichen Nicht-CO2-Effekte (Kondensstreifen) uebersehen.."
+        },
+        {
+          "question_id": "Q-GK-05-014",
+          "topic_id": "GK-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ordne die drei staatlichen Gewalten (Legislative, Exekutive, Judikative) ihrer Funktion sowie konkreten deutschen Institutionen zu, und erklaere knapp den Unterschied zwischen Bundestag und Bundesrat.",
+          "prompt_html": "Ordne die drei staatlichen Gewalten (Legislative, Exekutive, Judikative) ihrer Funktion sowie konkreten deutschen Institutionen zu, und erklaere knapp den Unterschied zwischen Bundestag und Bundesrat.",
+          "final_answer": "Legislative = Gesetzgebung (Bundestag/Bundesrat); Exekutive = Regierung/Verwaltung/Polizei; Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Landesregierungen.",
+          "final_answer_html": "Legislative = Gesetzgebung (Bundestag/Bundesrat); Exekutive = Regierung/Verwaltung/Polizei; Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Landesregierungen.",
+          "solution_steps": [
+            "1. Legislative (gesetzgebende Gewalt): Beraet und beschliesst Gesetze -> Bundestag und unter Mitwirkung Bundesrat.",
+            "2. Exekutive (ausfuehrende Gewalt): Fuehrt Gesetze aus und regiert/verwaltet -> Bundesregierung/Kanzler, Ministerien, Polizei, Behoerden.",
+            "3. Judikative (rechtsprechende Gewalt): Ueberprueft Recht und Urteile unabhaengig -> Bundesverfassungsgericht und Fachgerichte.",
+            "4. Bundestag vs. Bundesrat: Der Bundestag vertritt als direkt gewaehltes Parlament alle Buerger und waehlt den Bundeskanzler",
+            "der Bundesrat vertritt die 16 Landesregierungen (keine direkt gewaehlten Abgeordneten)."
+          ],
+          "solution_steps_html": [
+            "1. Legislative (gesetzgebende Gewalt): Beraet und beschliesst Gesetze -&gt; Bundestag und unter Mitwirkung Bundesrat.",
+            "2. Exekutive (ausfuehrende Gewalt): Fuehrt Gesetze aus und regiert/verwaltet -&gt; Bundesregierung/Kanzler, Ministerien, Polizei, Behoerden.",
+            "3. Judikative (rechtsprechende Gewalt): Ueberprueft Recht und Urteile unabhaengig -&gt; Bundesverfassungsgericht und Fachgerichte.",
+            "4. Bundestag vs. Bundesrat: Der Bundestag vertritt als direkt gewaehltes Parlament alle Buerger und waehlt den Bundeskanzler",
+            "der Bundesrat vertritt die 16 Landesregierungen (keine direkt gewaehlten Abgeordneten)."
+          ],
+          "hints": [
+            "Denke an die lateinischen Wortstaemme: lex (Gesetz), exsequi (ausfuehren), iudex (Richter).",
+            "Wer waehlt den Bundeskanzler, und wer vertritt die 16 Bundeslaender?"
+          ],
+          "common_pitfalls": "Die Polizei zur Judikative zaehlen (sie gehoert zur ausfuehrenden Gewalt = Exekutive!) oder Bundesrat und Bundesversammlung verwechseln.",
+          "common_pitfalls_html": "Die Polizei zur Judikative zaehlen (sie gehoert zur ausfuehrenden Gewalt = Exekutive!) oder Bundesrat und Bundesversammlung verwechseln.",
+          "flashcard_front": "Was tun Legislative, Exekutive und Judikative, wo gehoert die Polizei hin und wie trennt man Bundestag vs. Bundesrat?",
+          "flashcard_front_html": "Was tun Legislative, Exekutive und Judikative, wo gehoert die Polizei hin und wie trennt man Bundestag vs. Bundesrat?",
+          "flashcard_back": "Legislative = Gesetzgebung (Bundestag/Bundesrat). Exekutive = Ausfuehrung (Regierung, Verwaltung, Polizei!). Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Vertreter der 16 Landesregierungen.",
+          "flashcard_back_html": "Legislative = Gesetzgebung (Bundestag/Bundesrat). Exekutive = Ausfuehrung (Regierung, Verwaltung, Polizei!). Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Vertreter der 16 Landesregierungen.",
+          "mc_options": [
+            "Polizei und Staatsanwaltschaft gehoeren zur Judikative; der Bundesrat waehlt direkt den Bundeskanzler.",
+            "Legislative = Gesetzgebung (Bundestag), Exekutive = Regierung/Polizei/Verwaltung, Judikative = Gerichte; Bundesrat vertritt Landesregierungen.",
+            "Der Bundestag besteht ausschliesslich aus Ministerpraesidenten der 16 Bundeslaender.",
+            "Das Bundesverfassungsgericht gehoert zur ausfuehrenden Exekutive."
+          ],
+          "mc_options_html": [
+            "Polizei und Staatsanwaltschaft gehoeren zur Judikative; der Bundesrat waehlt direkt den Bundeskanzler.",
+            "Legislative = Gesetzgebung (Bundestag), Exekutive = Regierung/Polizei/Verwaltung, Judikative = Gerichte; Bundesrat vertritt Landesregierungen.",
+            "Der Bundestag besteht ausschliesslich aus Ministerpraesidenten der 16 Bundeslaender.",
+            "Das Bundesverfassungsgericht gehoert zur ausfuehrenden Exekutive."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "Die Polizei fuehrt Gesetze aus (Exekutive). Nur Gerichte gehoeren zur Judikative. Der Bundestag wird direkt gewaehlt, waehrend der Bundesrat aus Vertretern der Landesregierungen besteht.",
+          "mc_explanation_html": "Die Polizei fuehrt Gesetze aus (Exekutive). Nur Gerichte gehoeren zur Judikative. Der Bundestag wird direkt gewaehlt, waehrend der Bundesrat aus Vertretern der Landesregierungen besteht.",
+          "speech_prompt": "Was tun Legislative, Exekutive und Judikative, wo gehoert die Polizei hin und wie trennt man Bundestag vs. Bundesrat?",
+          "speech_answer": "Antwort: Legislative = Gesetzgebung (Bundestag/Bundesrat). Exekutive = Ausfuehrung (Regierung, Verwaltung, Polizei!). Judikative = Gerichte. Bundestag = vom Volk gewaehlt; Bundesrat = Vertreter der 16 Landesregierungen.. Typische Pruefungsfalle: Die Polizei zur Judikative zaehlen (sie gehoert zur ausfuehrenden Gewalt = Exekutive!) oder Bundesrat und Bundesversammlung verwechseln.."
+        },
+        {
+          "question_id": "Q-GK-05-015",
+          "topic_id": "GK-05",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA"
+          ],
+          "is_longterm_pool": false,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Politik in Bund und Europa: (1) Welche Grundprinzipien duerfen laut Ewigkeitsklausel (Art. 79 Abs. 3 GG i. V. m. Art. 1 und 20 GG) niemals abgeschafft werden? (2) Welche Rolle uebernehmen die EU-Kommission und das Europaeische Parlament bei EU-Gesetzen?",
+          "prompt_html": "Politik in Bund und Europa: (1) Welche Grundprinzipien duerfen laut Ewigkeitsklausel (Art. 79 Abs. 3 GG i. V. m. Art. 1 und 20 GG) niemals abgeschafft werden? (2) Welche Rolle uebernehmen die EU-Kommission und das Europaeische Parlament bei EU-Gesetzen?",
+          "final_answer": "Ewigkeitsklausel schuetzt Art. 1 (Menschenwuerde) & Art. 20 (Demokratie, Republik, Rechtsstaat, Sozialstaat, Bundesstaat). EU-Kommission = Initiativrecht & Kontrolle; EU-Parlament = gewaehlter Mitgesetzgeber.",
+          "final_answer_html": "Ewigkeitsklausel schuetzt Art. 1 (Menschenwuerde) &amp; Art. 20 (Demokratie, Republik, Rechtsstaat, Sozialstaat, Bundesstaat). EU-Kommission = Initiativrecht &amp; Kontrolle; EU-Parlament = gewaehlter Mitgesetzgeber.",
+          "solution_steps": [
+            "1. Ewigkeitsklausel (Art. 79 Abs. 3 GG): Schuetzt die Menschenwuerde/Menschenrechte (Art. 1) sowie die fuenf Staatsprinzipien aus Art. 20 GG: Demokratie, Republik, Bundesstaat (Foederalismus), Rechtsstaat und Sozialstaat.",
+            "2. EU-Kommission: Besitzt das Initiativrecht (schlaegt neue EU-Richtlinien/-Verordnungen vor) und kontrolliert als 'Hueterin der Vertraege' deren Einhaltung.",
+            "3. Europaeisches Parlament: Direkt von den Buergern gewaehlt",
+            "verhandelt und beschliesst EU-Gesetze gleichberechtigt mit dem Rat der EU (Ministerrat) und kontrolliert Haushalt sowie Kommission."
+          ],
+          "solution_steps_html": [
+            "1. Ewigkeitsklausel (Art. 79 Abs. 3 GG): Schuetzt die Menschenwuerde/Menschenrechte (Art. 1) sowie die fuenf Staatsprinzipien aus Art. 20 GG: Demokratie, Republik, Bundesstaat (Foederalismus), Rechtsstaat und Sozialstaat.",
+            "2. EU-Kommission: Besitzt das Initiativrecht (schlaegt neue EU-Richtlinien/-Verordnungen vor) und kontrolliert als 'Hueterin der Vertraege' deren Einhaltung.",
+            "3. Europaeisches Parlament: Direkt von den Buergern gewaehlt",
+            "verhandelt und beschliesst EU-Gesetze gleichberechtigt mit dem Rat der EU (Ministerrat) und kontrolliert Haushalt sowie Kommission."
+          ],
+          "hints": [
+            "Art. 20 GG nennt 5 Staatsprinzipien plus die Gewaltenteilung.",
+            "In der EU schlaegt nicht das Parlament Gesetze vor, sondern ein eigenes Exekutivorgan."
+          ],
+          "common_pitfalls": "Annehmen, der Bundestag koenne mit Zweidrittelmehrheit einfach das Demokratie- oder Bundesstaatsprinzip abschaffen (verboten durch Art. 79 Abs. 3 GG!), oder glauben, das EU-Parlament habe das alleinige Gesetzesinitiativrecht.",
+          "common_pitfalls_html": "Annehmen, der Bundestag koenne mit Zweidrittelmehrheit einfach das Demokratie- oder Bundesstaatsprinzip abschaffen (verboten durch Art. 79 Abs. 3 GG!), oder glauben, das EU-Parlament habe das alleinige Gesetzesinitiativrecht.",
+          "flashcard_front": "Was schuetzt die Ewigkeitsklausel (Art. 79 Abs. 3 GG) und wie teilen sich EU-Kommission und EU-Parlament die Gesetzgebung?",
+          "flashcard_front_html": "Was schuetzt die Ewigkeitsklausel (Art. 79 Abs. 3 GG) und wie teilen sich EU-Kommission und EU-Parlament die Gesetzgebung?",
+          "flashcard_back": "Art. 79 Abs. 3 GG schuetzt Art. 1 (Menschenwuerde) & Art. 20 (Demokratie, Rechts-, Sozial-, Bundesstaat, Republik). EU-Kommission besitzt das Gesetzesinitiativrecht; EU-Parlament und Rat der EU beschliessen gemeinsam.",
+          "flashcard_back_html": "Art. 79 Abs. 3 GG schuetzt Art. 1 (Menschenwuerde) &amp; Art. 20 (Demokratie, Rechts-, Sozial-, Bundesstaat, Republik). EU-Kommission besitzt das Gesetzesinitiativrecht; EU-Parlament und Rat der EU beschliessen gemeinsam.",
+          "mc_options": [
+            "Mit 2/3-Mehrheit darf der Bundestag Demokratie und Bundesstaatlichkeit jederzeit per Gesetz abschaffen.",
+            "Ewigkeitsklausel schuetzt Art. 1 & Art. 20 GG; EU-Kommission macht Gesetzesvorschlaege, EU-Parlament + Ministerrat beschliessen gemeinsam.",
+            "Das Europaeische Parlament arbeitet als alleinige Regierung ohne Abstimmung mit den Mitgliedstaaten.",
+            "Die EU-Kommission besteht nur aus deutschen Abgeordneten und darf ausschliesslich Urteile faellen."
+          ],
+          "mc_options_html": [
+            "Mit 2/3-Mehrheit darf der Bundestag Demokratie und Bundesstaatlichkeit jederzeit per Gesetz abschaffen.",
+            "Ewigkeitsklausel schuetzt Art. 1 &amp; Art. 20 GG; EU-Kommission macht Gesetzesvorschlaege, EU-Parlament + Ministerrat beschliessen gemeinsam.",
+            "Das Europaeische Parlament arbeitet als alleinige Regierung ohne Abstimmung mit den Mitgliedstaaten.",
+            "Die EU-Kommission besteht nur aus deutschen Abgeordneten und darf ausschliesslich Urteile faellen."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "Art. 79 Abs. 3 GG schuetzt den Kern von Menschenwuerde, Demokratie, Rechts-, Sozial- und Bundesstaat unveraenderlich. In der EU liegt das Initiativrecht bei der Kommission.",
+          "mc_explanation_html": "Art. 79 Abs. 3 GG schuetzt den Kern von Menschenwuerde, Demokratie, Rechts-, Sozial- und Bundesstaat unveraenderlich. In der EU liegt das Initiativrecht bei der Kommission.",
+          "speech_prompt": "Was schuetzt die Ewigkeitsklausel (Art. 79 Abs. 3 GG) und wie teilen sich EU-Kommission und EU-Parlament die Gesetzgebung?",
+          "speech_answer": "Antwort: Art. 79 Abs. 3 GG schuetzt Art. 1 (Menschenwuerde) & Art. 20 (Demokratie, Rechts-, Sozial-, Bundesstaat, Republik). EU-Kommission besitzt das Gesetzesinitiativrecht; EU-Parlament und Rat der EU beschliessen gemeinsam.. Typische Pruefungsfalle: Annehmen, der Bundestag koenne mit Zweidrittelmehrheit einfach das Demokratie- oder Bundesstaatsprinzip abschaffen (verboten durch Art. 79 Abs. 3 GG!), oder glauben, das EU-Parlament habe das alleinige Gesetzesinitiativrecht.."
         }
       ]
     },
@@ -14515,12 +15711,14 @@
       "no_formula_sheet": true,
       "sort_priority": 9,
       "description": "KI-Potenziale (Lernabschnitt 1 Musterbetrieb), Wirtschaftlichkeit, Risiken/Datenschutz, LLMs (Tokens & Tokenizer) und die 7 Prompt-Strukturbausteine (Lernabschnitt 2).",
-      "topics_count": 3,
-      "haeppchen_count": 3,
-      "questions_count": 11,
-      "mc_ready_count": 11,
-      "longterm_topics_count": 0,
-      "longterm_questions_count": 0,
+      "topics_count": 4,
+      "haeppchen_count": 4,
+      "questions_count": 13,
+      "mc_ready_count": 13,
+      "longterm_topics_count": 1,
+      "longterm_questions_count": 2,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "KI-01",
@@ -14600,6 +15798,33 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "KI-04",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "EU AI Act, DSGVO & RAG",
+          "unterthema": "EU AI Act (4 Risikoklassen), DSGVO-Anforderungen bei KI & RAG vs. Fine-Tuning",
+          "fachgebiet": "KI-Recht & Architektur",
+          "exam_relevance": "AP1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "difficulty": 3,
+          "norms_formulas": "EU AI Act (VO (EU) 2024/1689): Verboten, Hochrisiko, Begrenztes Risiko, Minimal; DSGVO Art. 5/6",
+          "tags": [
+            "EU AI Act",
+            "Risikoklassen",
+            "Transparenzpflicht",
+            "DSGVO",
+            "Datenminimierung",
+            "RAG",
+            "Fine-Tuning"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -14721,6 +15946,45 @@
             "Q-KI-03-009",
             "Q-KI-03-010",
             "Q-KI-03-011"
+          ]
+        },
+        {
+          "haeppchen_id": "KI-04",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "title": "EU AI Act (4 Risikoklassen), DSGVO-Anforderungen bei KI & RAG vs. Fine-Tuning",
+          "oberthema": "EU AI Act, DSGVO & RAG",
+          "intro_question": "Wie ordnet der EU AI Act Social Scoring, Bewerber-Screening, Kunden-Chatbot und Spam-Filter den 4 Risikoklassen zu?",
+          "intro_question_html": "Wie ordnet der EU AI Act Social Scoring, Bewerber-Screening, Kunden-Chatbot und Spam-Filter den 4 Risikoklassen zu?",
+          "core_explanation_html": "<ul><li><strong>DSGVO-Grundsaetze bei KI-Prompts:</strong> Keine personenbezogenen Kundendaten (Namen, Adressen, Vertraege) ungeschwaerzt in oeffentliche Cloud-LLMs ohne Auftragsverarbeitungsvertrag (<code>AVV</code>) und Training-Opt-out senden (<strong>Datenminimierung</strong> &amp; <strong>Zweckbindung</strong>).</li><li><strong><code>RAG</code> (Retrieval Augmented Generation):</strong> Das Modell sucht aktuelle Firmen-Dokumente zur Laufzeit in einer Vektordatenbank und fuegt sie in den Prompt ein -&gt; <strong>Quellen belegbar, taeglich aktuell, Rechte-gesteuert, guenstig</strong> (Standard fuer Firmenwissen!).</li><li><strong><code>Fine-Tuning</code>:</strong> Nachtrainieren von Modellgewichten fuer einen bestimmten Stil/Tonfall -&gt; <strong>teuer, Wissen altert schnell, keine sichere Faktenquelle gegen Halluzinationen</strong>.</li></ul>",
+          "speech_text": "Punkt: DSGVO-Grundsaetze bei KI-Prompts: Keine personenbezogenen Kundendaten (Namen, Adressen, Vertraege) ungeschwaerzt in oeffentliche Cloud-LLMs ohne Auftragsverarbeitungsvertrag (AVV) und Training-Opt-out senden (Datenminimierung & Zweckbindung). Punkt: RAG (Retrieval Augmented Generation): Das Modell sucht aktuelle Firmen-Dokumente zur Laufzeit in einer Vektordatenbank und fuegt sie in den Prompt ein fuehrt zu Quellen belegbar, taeglich aktuell, Rechte-gesteuert, guenstig (Standard fuer Firmenwissen!). Punkt: Fine-Tuning: Nachtrainieren von Modellgewichten fuer einen bestimmten Stil/Tonfall fuehrt zu teuer, Wissen altert schnell, keine sichere Faktenquelle gegen Halluzinationen.",
+          "structure_box": {
+            "fachgebiet": "KI-Recht & Architektur",
+            "norms_formulas": "EU AI Act (VO (EU) 2024/1689): Verboten, Hochrisiko, Begrenztes Risiko, Minimal; DSGVO Art. 5/6",
+            "norms_formulas_html": "EU AI Act (VO (EU) 2024/1689): Verboten, Hochrisiko, Begrenztes Risiko, Minimal; DSGVO Art. 5/6",
+            "tags": [
+              "EU AI Act",
+              "Risikoklassen",
+              "Transparenzpflicht",
+              "DSGVO",
+              "Datenminimierung",
+              "RAG",
+              "Fine-Tuning"
+            ],
+            "exam_relevance": "AP1"
+          },
+          "exam_phrase": "Social Scoring = Verboten; Bewerber-Screening (HR) = Hochrisiko (menschliche Aufsicht & Doku); Website-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimales Risiko.",
+          "exam_phrase_html": "Social Scoring = Verboten; Bewerber-Screening (HR) = Hochrisiko (menschliche Aufsicht &amp; Doku); Website-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimales Risiko.",
+          "related_question_ids": [
+            "Q-KI-04-012",
+            "Q-KI-04-013"
           ]
         }
       ],
@@ -15433,6 +16697,124 @@
           "mc_explanation_html": "Beispiele und Pruefkriterien verbessern die Steuerung, und ein Review des reinen Prompts deckt Luecken objektiv auf; da LLMs probabilistisch arbeiten, bleibt menschliche Endkontrolle dennoch unverzichtbar.",
           "speech_prompt": "Wozu dienen Few-Shot-Beispiele, Pruefkriterien und Partner-Review ohne KI-Output, und warum bleibt Endkontrolle Pflicht?",
           "speech_answer": "Antwort: Few-Shot steuert Stil/Tiefe; Pruefkriterien legen Annahmen/Luecken offen; Partner-Review nur auf dem Prompt entlarvt fehlenden Kontext ohne Blendung durch fluessigen KI-Text. Endkontrolle bleibt wegen statistischer Next-Token-Prediction Pflicht.. Typische Pruefungsfalle: Annehmen, dass ein guter Prompt mit Pruefkriterien Halluzinationen zu 100 % ausschliesst und die menschliche Pruefzeit (KI-02) ueberfluessig macht.."
+        },
+        {
+          "question_id": "Q-KI-04-012",
+          "topic_id": "KI-04",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "matching",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ordne folgende vier KI-Anwendungen exakt den vier Risikostufen des EU AI Act zu: (1) Staatliches Social Scoring, (2) KI-gestuetztes Bewerber-Screening in der Personalabteilung, (3) Kundenservice-Chatbot auf einer Website, (4) E-Mail-Spamfilter.",
+          "prompt_html": "Ordne folgende vier KI-Anwendungen exakt den vier Risikostufen des EU AI Act zu: (1) Staatliches Social Scoring, (2) KI-gestuetztes Bewerber-Screening in der Personalabteilung, (3) Kundenservice-Chatbot auf einer Website, (4) E-Mail-Spamfilter.",
+          "final_answer": "1 = Verboten (Unannehmbares Risiko); 2 = Hochrisiko; 3 = Begrenztes Risiko (Transparenzpflicht); 4 = Minimales Risiko.",
+          "final_answer_html": "1 = Verboten (Unannehmbares Risiko); 2 = Hochrisiko; 3 = Begrenztes Risiko (Transparenzpflicht); 4 = Minimales Risiko.",
+          "solution_steps": [
+            "1. Social Scoring -> Unannehmbares Risiko (in der EU komplett verboten).",
+            "2. Bewerber-Screening / HR -> Hohes Risiko (strenge Pruef-, Dokumentations- und Aufsichtspflichten).",
+            "3. Website-Chatbot -> Begrenztes Risiko (Transparenzpflicht: Nutzer muss erkennen, dass eine KI antwortet).",
+            "4. Spam-Filter -> Minimales Risiko (keine besonderen Zusatzauflagen aus dem AI Act)."
+          ],
+          "solution_steps_html": [
+            "1. Social Scoring -&gt; Unannehmbares Risiko (in der EU komplett verboten).",
+            "2. Bewerber-Screening / HR -&gt; Hohes Risiko (strenge Pruef-, Dokumentations- und Aufsichtspflichten).",
+            "3. Website-Chatbot -&gt; Begrenztes Risiko (Transparenzpflicht: Nutzer muss erkennen, dass eine KI antwortet).",
+            "4. Spam-Filter -&gt; Minimales Risiko (keine besonderen Zusatzauflagen aus dem AI Act)."
+          ],
+          "hints": [
+            "Personalauswahl (HR) entscheidet ueber Lebenschancen und gilt daher als sensibel.",
+            "Chatbots und Deepfakes muessen vor allem transparent als KI gekennzeichnet werden."
+          ],
+          "common_pitfalls": "Einen einfachen Kunden-Chatbot bereits als Hochrisiko-KI einstufen oder HR-Bewerberauswahl als minimales Risiko verharmlosen.",
+          "common_pitfalls_html": "Einen einfachen Kunden-Chatbot bereits als Hochrisiko-KI einstufen oder HR-Bewerberauswahl als minimales Risiko verharmlosen.",
+          "flashcard_front": "Wie ordnet der EU AI Act Social Scoring, Bewerber-Screening, Kunden-Chatbot und Spam-Filter den 4 Risikoklassen zu?",
+          "flashcard_front_html": "Wie ordnet der EU AI Act Social Scoring, Bewerber-Screening, Kunden-Chatbot und Spam-Filter den 4 Risikoklassen zu?",
+          "flashcard_back": "Social Scoring = Verboten; Bewerber-Screening (HR) = Hochrisiko (menschliche Aufsicht & Doku); Website-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimales Risiko.",
+          "flashcard_back_html": "Social Scoring = Verboten; Bewerber-Screening (HR) = Hochrisiko (menschliche Aufsicht &amp; Doku); Website-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimales Risiko.",
+          "mc_options": [
+            "Social Scoring = Hochrisiko; Website-Chatbot = Verboten; Bewerber-Screening = Minimales Risiko.",
+            "Social Scoring = Verboten; Bewerber-Screening = Hochrisiko; Kunden-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimal.",
+            "Spam-Filter = Begrenztes Risiko mit CE-Pflicht; Bewerber-Screening = voellig regulierungsfrei.",
+            "Alle genannten Systeme sind unter dem EU AI Act ohne Einschraenkungen identisch als Minimal eingestuft."
+          ],
+          "mc_options_html": [
+            "Social Scoring = Hochrisiko; Website-Chatbot = Verboten; Bewerber-Screening = Minimales Risiko.",
+            "Social Scoring = Verboten; Bewerber-Screening = Hochrisiko; Kunden-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimal.",
+            "Spam-Filter = Begrenztes Risiko mit CE-Pflicht; Bewerber-Screening = voellig regulierungsfrei.",
+            "Alle genannten Systeme sind unter dem EU AI Act ohne Einschraenkungen identisch als Minimal eingestuft."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "Der EU AI Act stuft risikobasiert ein: Social Scoring ist verboten, HR-Auswahl ist Hochrisiko, Chatbots benoetigen Transparenzhinweise und Spam-Filter tragen minimales Risiko.",
+          "mc_explanation_html": "Der EU AI Act stuft risikobasiert ein: Social Scoring ist verboten, HR-Auswahl ist Hochrisiko, Chatbots benoetigen Transparenzhinweise und Spam-Filter tragen minimales Risiko.",
+          "speech_prompt": "Wie ordnet der EU AI Act Social Scoring, Bewerber-Screening, Kunden-Chatbot und Spam-Filter den 4 Risikoklassen zu?",
+          "speech_answer": "Antwort: Social Scoring = Verboten; Bewerber-Screening (HR) = Hochrisiko (menschliche Aufsicht & Doku); Website-Chatbot = Begrenztes Risiko (Transparenzpflicht); Spam-Filter = Minimales Risiko.. Typische Pruefungsfalle: Einen einfachen Kunden-Chatbot bereits als Hochrisiko-KI einstufen oder HR-Bewerberauswahl als minimales Risiko verharmlosen.."
+        },
+        {
+          "question_id": "Q-KI-04-013",
+          "topic_id": "KI-04",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ein Unternehmen moechte ein LLM auf seine tagesaktuellen internen Support-Handbuecher anbinden. Warum ist hierfuer RAG (Retrieval Augmented Generation) besser geeignet als Fine-Tuning, und welche Datenschutz-Auflagen nach DSGVO gelten bei externen KI-APIs?",
+          "prompt_html": "Ein Unternehmen moechte ein LLM auf seine tagesaktuellen internen Support-Handbuecher anbinden. Warum ist hierfuer RAG (Retrieval Augmented Generation) besser geeignet als Fine-Tuning, und welche Datenschutz-Auflagen nach DSGVO gelten bei externen KI-APIs?",
+          "final_answer": "RAG = tagesaktuell, quellenbelegbar, rechtegesteuert ohne teures Neutraining (Fine-Tuning primär fuer Stil/Domänensprache); DSGVO = Datenminimierung/Anonymisierung, AVV und Trainings-Ausschluss.",
+          "final_answer_html": "RAG = tagesaktuell, quellenbelegbar, rechtegesteuert ohne teures Neutraining (Fine-Tuning primär fuer Stil/Domänensprache); DSGVO = Datenminimierung/Anonymisierung, AVV und Trainings-Ausschluss.",
+          "solution_steps": [
+            "1. Warum RAG statt Fine-Tuning: RAG sucht live relevante Passagen aus der Wissensdatenbank in den Kontext -> neue Handbuecher sind sofort verfuegbar, Quellen lassen sich direkt verlinken und Zugriffsrechte pruefen. Fine-Tuning veraendert Modellgewichte fuer Stil/Format, veraltet aber sofort und garantiert keine Faktenfreiheit von Halluzinationen.",
+            "2. DSGVO bei externer Cloud-API: Personenbezogene Daten vorher anonymisieren/pseudonymisieren (Datenminimierung), Auftragsverarbeitungsvertrag (AVV nach Art. 28 DSGVO) mit EU-/konformem Hosting schliessen und sicherstellen, dass Prompts nicht fuer Modell-Training verwendet werden."
+          ],
+          "solution_steps_html": [
+            "1. Warum RAG statt Fine-Tuning: RAG sucht live relevante Passagen aus der Wissensdatenbank in den Kontext -&gt; neue Handbuecher sind sofort verfuegbar, Quellen lassen sich direkt verlinken und Zugriffsrechte pruefen. Fine-Tuning veraendert Modellgewichte fuer Stil/Format, veraltet aber sofort und garantiert keine Faktenfreiheit von Halluzinationen.",
+            "2. DSGVO bei externer Cloud-API: Personenbezogene Daten vorher anonymisieren/pseudonymisieren (Datenminimierung), Auftragsverarbeitungsvertrag (AVV nach Art. 28 DSGVO) mit EU-/konformem Hosting schliessen und sicherstellen, dass Prompts nicht fuer Modell-Training verwendet werden."
+          ],
+          "hints": [
+            "Ueberlege: Wie schnell waere ein nachtrainiertes Modell nach einer Preisaenderung oder neuem Handbuch wieder veraltet?",
+            "Stichworte DSGVO: Art. 28 AVV, Datenminimierung, EU-Server / Kein Training."
+          ],
+          "common_pitfalls": "Glauben, Fine-Tuning mache ein Sprachmodell 100 % halluzinationsfrei oder man koenne durch Fine-Tuning einzelne Dokumente spaeter einfach 'wieder loeschen'.",
+          "common_pitfalls_html": "Glauben, Fine-Tuning mache ein Sprachmodell 100 % halluzinationsfrei oder man koenne durch Fine-Tuning einzelne Dokumente spaeter einfach 'wieder loeschen'.",
+          "flashcard_front": "Warum RAG statt Fine-Tuning fuer aktuelle Firmendaten und welche DSGVO-Regeln gelten fuer KI-APIs?",
+          "flashcard_front_html": "Warum RAG statt Fine-Tuning fuer aktuelle Firmendaten und welche DSGVO-Regeln gelten fuer KI-APIs?",
+          "flashcard_back": "RAG bindet aktuelle Dokumente mit Quellenbeleg und Berechtigungen live ein (Fine-Tuning veraltet sofort und stoppt Halluzinationen nicht). DSGVO: Daten anonymisieren, AVV schliessen, Training auf Prompts deaktivieren.",
+          "flashcard_back_html": "RAG bindet aktuelle Dokumente mit Quellenbeleg und Berechtigungen live ein (Fine-Tuning veraltet sofort und stoppt Halluzinationen nicht). DSGVO: Daten anonymisieren, AVV schliessen, Training auf Prompts deaktivieren.",
+          "mc_options": [
+            "RAG liefert tagesaktuelle, quellenbelegbare Infos inkl. Zugriffsschutz; DSGVO verlangt Anonymisierung, AVV und Trainings-Ausschluss.",
+            "Fine-Tuning ist immer billiger und erlaubt das sofortige selektive Loeschen einzelner DSGVO-Kundendatensaetze aus Gewichten.",
+            "RAG trainiert jede Nacht saemtliche Gewichtungsmatrizen eines 70B-Modells komplett neu.",
+            "Bei oeffentlichen Gratis-Chatbots greift automatisch der Datenschutz des eigenen Firmen-Intranets ohne AVV."
+          ],
+          "mc_options_html": [
+            "RAG liefert tagesaktuelle, quellenbelegbare Infos inkl. Zugriffsschutz; DSGVO verlangt Anonymisierung, AVV und Trainings-Ausschluss.",
+            "Fine-Tuning ist immer billiger und erlaubt das sofortige selektive Loeschen einzelner DSGVO-Kundendatensaetze aus Gewichten.",
+            "RAG trainiert jede Nacht saemtliche Gewichtungsmatrizen eines 70B-Modells komplett neu.",
+            "Bei oeffentlichen Gratis-Chatbots greift automatisch der Datenschutz des eigenen Firmen-Intranets ohne AVV."
+          ],
+          "mc_correct_indices": [
+            0
+          ],
+          "mc_explanation": "RAG haelt Fakten ausserhalb der Modellgewichte in einer durchsuchbaren Wissensbasis (sofort aktualisierbar und loeschbar). Fuers API-Prompting sind AVV, Datenminimierung und Training-Opt-out noetig.",
+          "mc_explanation_html": "RAG haelt Fakten ausserhalb der Modellgewichte in einer durchsuchbaren Wissensbasis (sofort aktualisierbar und loeschbar). Fuers API-Prompting sind AVV, Datenminimierung und Training-Opt-out noetig.",
+          "speech_prompt": "Warum RAG statt Fine-Tuning fuer aktuelle Firmendaten und welche DSGVO-Regeln gelten fuer KI-APIs?",
+          "speech_answer": "Antwort: RAG bindet aktuelle Dokumente mit Quellenbeleg und Berechtigungen live ein (Fine-Tuning veraltet sofort und stoppt Halluzinationen nicht). DSGVO: Daten anonymisieren, AVV schliessen, Training auf Prompts deaktivieren.. Typische Pruefungsfalle: Glauben, Fine-Tuning mache ein Sprachmodell 100 % halluzinationsfrei oder man koenne durch Fine-Tuning einzelne Dokumente spaeter einfach 'wieder loeschen'.."
         }
       ]
     },
@@ -15453,12 +16835,14 @@
       "no_formula_sheet": true,
       "sort_priority": 10,
       "description": "EVAS, Von-Neumann, RAM/SSD/Benchmarks, ESD, Normen/ArbStaettV, Elektro-Grundgroessen, Leiterwiderstand, Wirkungsgrad, 5 Sicherheitsregeln.",
-      "topics_count": 15,
-      "haeppchen_count": 15,
-      "questions_count": 30,
-      "mc_ready_count": 30,
-      "longterm_topics_count": 15,
-      "longterm_questions_count": 30,
+      "topics_count": 16,
+      "haeppchen_count": 16,
+      "questions_count": 32,
+      "mc_ready_count": 32,
+      "longterm_topics_count": 16,
+      "longterm_questions_count": 32,
+      "gemini_topics_count": 1,
+      "gemini_questions_count": 2,
       "topics": [
         {
           "topic_id": "LF02-01",
@@ -15878,6 +17262,37 @@
           ],
           "origin": "schule",
           "origin_label": "Schule"
+        },
+        {
+          "topic_id": "LF02-16",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "oberthema": "RAID-Level & 3-2-1-Backup",
+          "unterthema": "RAID 0/1/5/6/10 (Nettokapazitaet & Ausfalltoleranz), 3-2-1-Backup-Regel sowie RPO/RTO",
+          "fachgebiet": "Speichertechnik & Datensicherheit",
+          "exam_relevance": "AP1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "difficulty": 3,
+          "norms_formulas": "RAID 1: N/2; RAID 5: (n-1)*Kap (min. 3); RAID 6: (n-2)*Kap (min. 4); RAID 10: (n/2)*Kap (min. 4)",
+          "tags": [
+            "RAID 0",
+            "RAID 1",
+            "RAID 5",
+            "RAID 6",
+            "RAID 10",
+            "Paritaet",
+            "3-2-1-Regel",
+            "RPO",
+            "RTO",
+            "Inkrementell",
+            "Differenziell"
+          ],
+          "origin": "gemini",
+          "origin_label": "Gemini"
         }
       ],
       "haeppchen": [
@@ -16478,6 +17893,49 @@
             "Q-LF02-15-022",
             "Q-LF02-15-023",
             "Q-LF02-15-024"
+          ]
+        },
+        {
+          "haeppchen_id": "LF02-16",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "title": "RAID 0/1/5/6/10 (Nettokapazitaet & Ausfalltoleranz), 3-2-1-Backup-Regel sowie RPO/RTO",
+          "oberthema": "RAID-Level & 3-2-1-Backup",
+          "intro_question": "4 x 8-TB-HDDs: Wie gross sind Nutzkapazitaet & Ausfalltoleranz bei RAID 5, RAID 6 und RAID 10, und warum ersetzt RAID kein Backup?",
+          "intro_question_html": "4 x 8-TB-HDDs: Wie gross sind Nutzkapazitaet &amp; Ausfalltoleranz bei RAID 5, RAID 6 und RAID 10, und warum ersetzt RAID kein Backup?",
+          "core_explanation_html": "<blockquote><strong>Wichtig:</strong> <strong>Pruefungs-Merksatz:</strong> <strong>RAID ist KEIN Backup!</strong> RAID schuetzt nur vor dem physischen Ausfall einzelner Festplatten/SSDs (Verfuegbarkeit), aber nicht vor Loeschen, Ransomware, Brand oder Ueberspannung.</blockquote>",
+          "speech_text": "> Wichtig: > Pruefungs-Merksatz: RAID ist KEIN Backup! RAID schuetzt nur vor dem physischen Ausfall einzelner Festplatten/SSDs (Verfuegbarkeit), aber nicht vor Loeschen, Ransomware, Brand oder Ueberspannung.",
+          "structure_box": {
+            "fachgebiet": "Speichertechnik & Datensicherheit",
+            "norms_formulas": "RAID 1: N/2; RAID 5: (n-1)*Kap (min. 3); RAID 6: (n-2)*Kap (min. 4); RAID 10: (n/2)*Kap (min. 4)",
+            "norms_formulas_html": "RAID 1: N/2; RAID 5: (n-1)*Kap (min. 3); RAID 6: (n-2)*Kap (min. 4); RAID 10: (n/2)*Kap (min. 4)",
+            "tags": [
+              "RAID 0",
+              "RAID 1",
+              "RAID 5",
+              "RAID 6",
+              "RAID 10",
+              "Paritaet",
+              "3-2-1-Regel",
+              "RPO",
+              "RTO",
+              "Inkrementell",
+              "Differenziell"
+            ],
+            "exam_relevance": "AP1"
+          },
+          "exam_phrase": "RAID 5: 24 TB (1 Ausfall). RAID 6: 16 TB (2 Ausfaelle). RAID 10: 16 TB (1 pro Spiegelpaar). RAID verhindert keinen Datenverlust durch Loeschen, Ransomware oder Brand.",
+          "exam_phrase_html": "RAID 5: 24 TB (1 Ausfall). RAID 6: 16 TB (2 Ausfaelle). RAID 10: 16 TB (1 pro Spiegelpaar). RAID verhindert keinen Datenverlust durch Loeschen, Ransomware oder Brand.",
+          "related_question_ids": [
+            "Q-LF02-16-031",
+            "Q-LF02-16-032"
           ]
         }
       ],
@@ -18253,6 +19711,134 @@
           "mc_explanation_html": "Die aus der Steckdose bezogene Leistung P_zu ist groesser als P_ab: 600 W / 0,8 = 750 W. Die Differenz von 150 W geht im Netzteil als Waerme verloren.",
           "speech_prompt": "Ein PC benoetigt P_ab = 600 W Nutzleistung bei eta = 80 %. Wie gross sind Eingangsleistung P_zu und Abwaerme P_V?",
           "speech_answer": "Antwort: Mit 0,8 = 4/5 gilt P_zu = 600 W / 0,8 = 600 W 5 / 4 = 750 W. Die Verlustleistung (Abwaerme) betraegt P_V = 750 W - 600 W = 150 W.. Typische Pruefungsfalle: 600 W 0,8 = 480 W rechnen (P_zu muss groesser als P_ab sein!).."
+        },
+        {
+          "question_id": "Q-LF02-16-031",
+          "topic_id": "LF02-16",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "calculation",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ein Firmen-NAS besitzt 4 baugleiche Festplatten mit je 8 TB Kapazitaet. Berechne die nutzbare Nettokapazitaet (roh vor Dateisystem) sowie die garantierte Ausfalltoleranz fuer RAID 5, RAID 6 und RAID 10. Begruende zudem kurz, warum ein RAID kein Backup ersetzt.",
+          "prompt_html": "Ein Firmen-NAS besitzt 4 baugleiche Festplatten mit je 8 TB Kapazitaet. Berechne die nutzbare Nettokapazitaet (roh vor Dateisystem) sowie die garantierte Ausfalltoleranz fuer RAID 5, RAID 6 und RAID 10. Begruende zudem kurz, warum ein RAID kein Backup ersetzt.",
+          "final_answer": "RAID 5: 24 TB (1 Ausfall); RAID 6: 16 TB (2 Ausfaelle); RAID 10: 16 TB (min. 1 / max. 2 in getrennten Paaren). RAID schuetzt nicht gegen Loeschen, Ransomware oder Elementarschaeden.",
+          "final_answer_html": "RAID 5: 24 TB (1 Ausfall); RAID 6: 16 TB (2 Ausfaelle); RAID 10: 16 TB (min. 1 / max. 2 in getrennten Paaren). RAID schuetzt nicht gegen Loeschen, Ransomware oder Elementarschaeden.",
+          "solution_steps": [
+            "1. RAID 5: (n - 1) * K = (4 - 1) * 8 TB = 24 TB nutzbar",
+            "verkraftet genau 1 Plattenausfall.",
+            "2. RAID 6: (n - 2) * K = (4 - 2) * 8 TB = 16 TB nutzbar",
+            "verkraftet 2 beliebige Plattenausfaelle.",
+            "3. RAID 10: (n / 2) * K = (4 / 2) * 8 TB = 16 TB nutzbar",
+            "verkraftet 1 Ausfall pro Spiegelpaar (max. 2 bei guenstiger Verteilung).",
+            "4. RAID!= Backup: Versehentliches Loeschen, Ransomware oder Ueberspannung/Brand treffen sofort alle gespiegelten/Paritaetsplatten gleichzeitig."
+          ],
+          "solution_steps_html": [
+            "1. RAID 5: (n - 1) * K = (4 - 1) * 8 TB = 24 TB nutzbar",
+            "verkraftet genau 1 Plattenausfall.",
+            "2. RAID 6: (n - 2) * K = (4 - 2) * 8 TB = 16 TB nutzbar",
+            "verkraftet 2 beliebige Plattenausfaelle.",
+            "3. RAID 10: (n / 2) * K = (4 / 2) * 8 TB = 16 TB nutzbar",
+            "verkraftet 1 Ausfall pro Spiegelpaar (max. 2 bei guenstiger Verteilung).",
+            "4. RAID!= Backup: Versehentliches Loeschen, Ransomware oder Ueberspannung/Brand treffen sofort alle gespiegelten/Paritaetsplatten gleichzeitig."
+          ],
+          "hints": [
+            "RAID 5 kostet 1 Platte fuer Paritaet, RAID 6 kostet 2 Platten, RAID 10 halbiert die Gesamtkapazitaet.",
+            "Was passiert bei einem Verschluesselungstrojaner auf einem RAID-1- oder RAID-5-Volume?"
+          ],
+          "common_pitfalls": "Glauben, RAID 5 ueberlebe 2 gleichzeitige Ausfaelle, oder bei RAID 10 nur 8 TB statt 16 TB anzusetzen (bei 4 x 8 TB sind es 2 gespiegelte 8-TB-Paare als Stripe = 16 TB).",
+          "common_pitfalls_html": "Glauben, RAID 5 ueberlebe 2 gleichzeitige Ausfaelle, oder bei RAID 10 nur 8 TB statt 16 TB anzusetzen (bei 4 x 8 TB sind es 2 gespiegelte 8-TB-Paare als Stripe = 16 TB).",
+          "flashcard_front": "4 x 8-TB-HDDs: Wie gross sind Nutzkapazitaet & Ausfalltoleranz bei RAID 5, RAID 6 und RAID 10, und warum ersetzt RAID kein Backup?",
+          "flashcard_front_html": "4 x 8-TB-HDDs: Wie gross sind Nutzkapazitaet &amp; Ausfalltoleranz bei RAID 5, RAID 6 und RAID 10, und warum ersetzt RAID kein Backup?",
+          "flashcard_back": "RAID 5: 24 TB (1 Ausfall). RAID 6: 16 TB (2 Ausfaelle). RAID 10: 16 TB (1 pro Spiegelpaar). RAID verhindert keinen Datenverlust durch Loeschen, Ransomware oder Brand.",
+          "flashcard_back_html": "RAID 5: 24 TB (1 Ausfall). RAID 6: 16 TB (2 Ausfaelle). RAID 10: 16 TB (1 pro Spiegelpaar). RAID verhindert keinen Datenverlust durch Loeschen, Ransomware oder Brand.",
+          "mc_options": [
+            "RAID 5 = 24 TB (1 Ausfall), RAID 6 = 16 TB (2 Ausfaelle), RAID 10 = 16 TB (1 je Spiegelpaar); RAID schuetzt nicht vor Loeschen/Ransomware.",
+            "RAID 5 = 32 TB (2 Ausfaelle), RAID 6 = 24 TB (1 Ausfall), RAID 10 = 8 TB (3 Ausfaelle).",
+            "RAID 0 = 24 TB (1 Ausfall), RAID 5 = 16 TB (3 Ausfaelle); RAID 10 ersetzt vollstaendig jedes externe Backup.",
+            "RAID 6 = 24 TB (2 Ausfaelle), RAID 10 = 32 TB; nur RAID 0 braucht ein zusaetzliches Backup."
+          ],
+          "mc_options_html": [
+            "RAID 5 = 24 TB (1 Ausfall), RAID 6 = 16 TB (2 Ausfaelle), RAID 10 = 16 TB (1 je Spiegelpaar); RAID schuetzt nicht vor Loeschen/Ransomware.",
+            "RAID 5 = 32 TB (2 Ausfaelle), RAID 6 = 24 TB (1 Ausfall), RAID 10 = 8 TB (3 Ausfaelle).",
+            "RAID 0 = 24 TB (1 Ausfall), RAID 5 = 16 TB (3 Ausfaelle); RAID 10 ersetzt vollstaendig jedes externe Backup.",
+            "RAID 6 = 24 TB (2 Ausfaelle), RAID 10 = 32 TB; nur RAID 0 braucht ein zusaetzliches Backup."
+          ],
+          "mc_correct_indices": [
+            0
+          ],
+          "mc_explanation": "Bei 4 x 8 TB liefert RAID 5 (4-1)*8 = 24 TB (1 Ausfall), RAID 6 (4-2)*8 = 16 TB (2 Ausfaelle) und RAID 10 (4/2)*8 = 16 TB. Da Loeschen und Verschluesselung sofort auf alle Platten durchschlagen, bleibt ein echtes Backup Pflicht.",
+          "mc_explanation_html": "Bei 4 x 8 TB liefert RAID 5 (4-1)*8 = 24 TB (1 Ausfall), RAID 6 (4-2)*8 = 16 TB (2 Ausfaelle) und RAID 10 (4/2)*8 = 16 TB. Da Loeschen und Verschluesselung sofort auf alle Platten durchschlagen, bleibt ein echtes Backup Pflicht.",
+          "speech_prompt": "4 x 8-TB-HDDs: Wie gross sind Nutzkapazitaet & Ausfalltoleranz bei RAID 5, RAID 6 und RAID 10, und warum ersetzt RAID kein Backup?",
+          "speech_answer": "Antwort: RAID 5: 24 TB (1 Ausfall). RAID 6: 16 TB (2 Ausfaelle). RAID 10: 16 TB (1 pro Spiegelpaar). RAID verhindert keinen Datenverlust durch Loeschen, Ransomware oder Brand.. Typische Pruefungsfalle: Glauben, RAID 5 ueberlebe 2 gleichzeitige Ausfaelle, oder bei RAID 10 nur 8 TB statt 16 TB anzusetzen (bei 4 x 8 TB sind es 2 gespiegelte 8-TB-Paare als Stripe = 16 TB).."
+        },
+        {
+          "question_id": "Q-LF02-16-032",
+          "topic_id": "LF02-16",
+          "origin": "gemini",
+          "origin_label": "Gemini",
+          "cycle": "KA01",
+          "cycle_label": "Block 1",
+          "exam_tracks": [
+            "KA",
+            "AP1"
+          ],
+          "is_longterm_pool": true,
+          "question_type": "open_concept",
+          "difficulty": 2,
+          "points": 2,
+          "prompt_text": "Ein Betrieb fuehrt eine Datensicherungsrichtlinie nach der 3-2-1-Regel ein. Wofuer stehen die Ziffern 3, 2 und 1? Worin unterscheidet sich das Restore einer differenziellen Sicherung von einer inkrementellen Sicherung, und was bedeuten die Zielgroessen RPO und RTO?",
+          "prompt_html": "Ein Betrieb fuehrt eine Datensicherungsrichtlinie nach der 3-2-1-Regel ein. Wofuer stehen die Ziffern 3, 2 und 1? Worin unterscheidet sich das Restore einer differenziellen Sicherung von einer inkrementellen Sicherung, und was bedeuten die Zielgroessen RPO und RTO?",
+          "final_answer": "3 Kopien, 2 Medientypen, 1 Offsite; Differenziell = Vollbackup + letztes Diff; Inkrementell = Vollbackup + komplette Kette; RPO = max. Datenverlust, RTO = max. Wiederherstellungszeit.",
+          "final_answer_html": "3 Kopien, 2 Medientypen, 1 Offsite; Differenziell = Vollbackup + letztes Diff; Inkrementell = Vollbackup + komplette Kette; RPO = max. Datenverlust, RTO = max. Wiederherstellungszeit.",
+          "solution_steps": [
+            "1. 3-2-1-Regel: Mindestens 3 Kopien der Daten (Produktivsystem + 2 Backups) auf mindestens 2 verschiedenen Speichermedien (z. B. Disk/NAS und Tape/Cloud), davon mindestens 1 Kopie extern ausgelagert (Offsite).",
+            "2. Differenziell vs. Inkrementell beim Restore: Differenziell benoetigt nur das letzte Vollbackup plus genau das aktuellste differenzielle Backup (schneller Restore). Inkrementell benoetigt das letzte Vollbackup PLUS lueckenlos alle folgenden Inkremente in exakter Reihenfolge.",
+            "3. RPO & RTO: RPO (Recovery Point Objective) definiert den maximal tolerierbaren Datenverlust (Zeitabstand zur letzten Sicherung)",
+            "RTO (Recovery Time Objective) definiert die maximal zulaessige Ausfalldauer bis zum Wiederanlauf."
+          ],
+          "solution_steps_html": [
+            "1. 3-2-1-Regel: Mindestens 3 Kopien der Daten (Produktivsystem + 2 Backups) auf mindestens 2 verschiedenen Speichermedien (z. B. Disk/NAS und Tape/Cloud), davon mindestens 1 Kopie extern ausgelagert (Offsite).",
+            "2. Differenziell vs. Inkrementell beim Restore: Differenziell benoetigt nur das letzte Vollbackup plus genau das aktuellste differenzielle Backup (schneller Restore). Inkrementell benoetigt das letzte Vollbackup PLUS lueckenlos alle folgenden Inkremente in exakter Reihenfolge.",
+            "3. RPO &amp; RTO: RPO (Recovery Point Objective) definiert den maximal tolerierbaren Datenverlust (Zeitabstand zur letzten Sicherung)",
+            "RTO (Recovery Time Objective) definiert die maximal zulaessige Ausfalldauer bis zum Wiederanlauf."
+          ],
+          "hints": [
+            "Merke bei Point vs. Time: Point = Zeitpunkt des letzten Backups (Datenverlust), Time = Wiederanlaufzeit.",
+            "Differenziell sichert immer alles seit dem Vollbackup."
+          ],
+          "common_pitfalls": "RPO und RTO verwechseln oder meinen, beim inkrementellen Restore reiche das Vollbackup plus nur das allerletzte Inkrement.",
+          "common_pitfalls_html": "RPO und RTO verwechseln oder meinen, beim inkrementellen Restore reiche das Vollbackup plus nur das allerletzte Inkrement.",
+          "flashcard_front": "Wofuer steht 3-2-1 beim Backup, wie unterscheiden sich differenziell vs. inkrementell beim Restore und was sind RPO & RTO?",
+          "flashcard_front_html": "Wofuer steht 3-2-1 beim Backup, wie unterscheiden sich differenziell vs. inkrementell beim Restore und was sind RPO &amp; RTO?",
+          "flashcard_back": "3 Kopien, 2 Medien, 1 Offsite. Differenziell = Voll + letztes Diff (2 Saetze). Inkrementell = Voll + alle Inkremente. RPO = max. Datenverlust, RTO = max. Ausfallzeit.",
+          "flashcard_back_html": "3 Kopien, 2 Medien, 1 Offsite. Differenziell = Voll + letztes Diff (2 Saetze). Inkrementell = Voll + alle Inkremente. RPO = max. Datenverlust, RTO = max. Ausfallzeit.",
+          "mc_options": [
+            "3 Monate, 2 Server, 1 Administrator; RPO = maximale Ausfallzeit, RTO = maximaler Datenverlust.",
+            "3 Kopien, 2 verschiedene Medien, 1 Kopie Offsite; Differenziell braucht Voll + letztes Diff, RPO = max. Datenverlust, RTO = max. Ausfallzeit.",
+            "Inkrementell braucht fuer den Restore immer nur das allerletzte Inkrement ohne das Vollbackup.",
+            "Differenziell sichert taeglich alle Daten vollstaendig neu und beansprucht immer weniger Speicher als Inkrementell."
+          ],
+          "mc_options_html": [
+            "3 Monate, 2 Server, 1 Administrator; RPO = maximale Ausfallzeit, RTO = maximaler Datenverlust.",
+            "3 Kopien, 2 verschiedene Medien, 1 Kopie Offsite; Differenziell braucht Voll + letztes Diff, RPO = max. Datenverlust, RTO = max. Ausfallzeit.",
+            "Inkrementell braucht fuer den Restore immer nur das allerletzte Inkrement ohne das Vollbackup.",
+            "Differenziell sichert taeglich alle Daten vollstaendig neu und beansprucht immer weniger Speicher als Inkrementell."
+          ],
+          "mc_correct_indices": [
+            1
+          ],
+          "mc_explanation": "3-2-1 trennt Medien und Lagerort (Offsite). Differenziell bezieht sich immer auf das letzte Vollbackup, waehrend RPO den Datenverlust und RTO die Ausfalldauer begrenzt.",
+          "mc_explanation_html": "3-2-1 trennt Medien und Lagerort (Offsite). Differenziell bezieht sich immer auf das letzte Vollbackup, waehrend RPO den Datenverlust und RTO die Ausfalldauer begrenzt.",
+          "speech_prompt": "Wofuer steht 3-2-1 beim Backup, wie unterscheiden sich differenziell vs. inkrementell beim Restore und was sind RPO & RTO?",
+          "speech_answer": "Antwort: 3 Kopien, 2 Medien, 1 Offsite. Differenziell = Voll + letztes Diff (2 Saetze). Inkrementell = Voll + alle Inkremente. RPO = max. Datenverlust, RTO = max. Ausfallzeit.. Typische Pruefungsfalle: RPO und RTO verwechseln oder meinen, beim inkrementellen Restore reiche das Vollbackup plus nur das allerletzte Inkrement.."
         }
       ]
     }

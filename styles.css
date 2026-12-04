@@ -19,6 +19,9 @@
   --betrieb: #0F766E;
   --betrieb-soft: #F0FDFA;
   --betrieb-border: #99F6E4;
+  --gemini: #6D28D9;
+  --gemini-soft: #F5F3FF;
+  --gemini-border: #DDD6FE;
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
   --radius-sm: 10px;
@@ -49,6 +52,9 @@ html[data-theme="dark"] {
   --betrieb: #2DD4BF;
   --betrieb-soft: rgba(45, 212, 191, 0.16);
   --betrieb-border: rgba(45, 212, 191, 0.35);
+  --gemini: #A78BFA;
+  --gemini-soft: rgba(167, 139, 250, 0.16);
+  --gemini-border: rgba(167, 139, 250, 0.38);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
 }
@@ -398,6 +404,12 @@ h3 { font-size: 1rem; }
   border: 1px solid var(--border);
 }
 
+.badge-gemini {
+  background: var(--gemini-soft);
+  color: var(--gemini);
+  border: 1px solid var(--gemini-border);
+}
+
 .badge-row {
   display: flex;
   flex-wrap: wrap;
@@ -440,6 +452,12 @@ h3 { font-size: 1rem; }
 .chip-betrieb.is-active {
   background: var(--betrieb);
   border-color: var(--betrieb);
+  color: #FFFFFF;
+}
+
+.chip-gemini.is-active {
+  background: var(--gemini);
+  border-color: var(--gemini);
   color: #FFFFFF;
 }
 

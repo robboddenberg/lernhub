@@ -53,16 +53,18 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
     assert bundle["schema_version"] == 2
     assert len(bundle["bundle_hash"]) == 16
     assert bundle["summary"]["subjects_count"] == 11
-    assert bundle["summary"]["topics_count"] == 72
-    assert bundle["summary"]["haeppchen_count"] == 72
-    assert bundle["summary"]["questions_count"] == 207
-    assert bundle["summary"]["mc_ready_count"] == 207
-    assert bundle["summary"]["longterm_topics_count"] >= 56
-    assert bundle["summary"]["longterm_questions_count"] >= 149
+    assert bundle["summary"]["topics_count"] == 80
+    assert bundle["summary"]["haeppchen_count"] == 80
+    assert bundle["summary"]["questions_count"] == 223
+    assert bundle["summary"]["mc_ready_count"] == 223
+    assert bundle["summary"]["longterm_topics_count"] >= 60
+    assert bundle["summary"]["longterm_questions_count"] >= 160
     assert bundle["summary"]["betrieb_subjects_count"] == 1
     assert bundle["summary"]["schule_subjects_count"] == 10
-    assert bundle["summary"]["betrieb_questions_count"] == 45
-    assert bundle["summary"]["schule_questions_count"] == 162
+    assert bundle["summary"]["betrieb_questions_count"] == 42
+    assert bundle["summary"]["schule_questions_count"] == 156
+    assert bundle["summary"]["gemini_topics_count"] == 11
+    assert bundle["summary"]["gemini_questions_count"] == 25
 
     raw = json.dumps(bundle, ensure_ascii=False)
     assert "Korrektur Hinweis" not in raw
@@ -72,6 +74,7 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
     assert "<strong>Wichtig:</strong></blockquote>" not in raw
 
     origins_seen: set[str] = set()
+    item_origins_seen: set[str] = set()
     for subj in bundle["subjects"]:
         assert "drive_folder" not in subj
         assert "exam_date" not in subj
@@ -79,16 +82,20 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
         assert "knowledge_markdown" not in subj
         assert subj["origin"] in {"betrieb", "schule"}
         assert subj["origin_label"] in {"Betrieb", "Schule"}
+        assert subj["gemini_topics_count"] >= 1
+        assert subj["gemini_questions_count"] >= 2
         origins_seen.add(subj["origin"])
         assert isinstance(subj["cycles"], list) and len(subj["cycles"]) >= 1
         assert subj["active_cycle"] in subj["cycles"]
         for h in subj["haeppchen"]:
-            assert h["origin"] == subj["origin"]
-            assert h["origin_label"] == subj["origin_label"]
+            assert h["origin"] in {subj["origin"], "gemini"}
+            assert h["origin_label"] in {subj["origin_label"], "Gemini"}
+            item_origins_seen.add(h["origin"])
         for q in subj["questions"]:
             assert "source_ref" not in q
-            assert q["origin"] == subj["origin"]
-            assert q["origin_label"] == subj["origin_label"]
+            assert q["origin"] in {subj["origin"], "gemini"}
+            assert q["origin_label"] in {subj["origin_label"], "Gemini"}
+            item_origins_seen.add(q["origin"])
             assert len(q["mc_options"]) == 4
             assert len(q["mc_correct_indices"]) >= 1
             assert isinstance(q["exam_tracks"], list) and "KA" in q["exam_tracks"]
@@ -96,11 +103,13 @@ def test_public_bundle_structure_longterm_pool_and_mc_coverage() -> None:
             assert isinstance(q["hints"], list) and len(q["hints"]) >= 1
 
     assert origins_seen == {"betrieb", "schule"}
+    assert item_origins_seen == {"betrieb", "schule", "gemini"}
     betrieb_subjs = [s for s in bundle["subjects"] if s["subject_code"] == "Betrieb_ET"]
     assert len(betrieb_subjs) == 1
     assert betrieb_subjs[0]["origin"] == "betrieb"
     assert betrieb_subjs[0]["origin_label"] == "Betrieb"
     assert betrieb_subjs[0]["questions_count"] == 45
+    assert betrieb_subjs[0]["gemini_questions_count"] == 3
 
 
 def test_pwa_ui_contains_origin_badges_and_filters() -> None:
@@ -108,6 +117,8 @@ def test_pwa_ui_contains_origin_badges_and_filters() -> None:
     js = (REPO_ROOT / "app.js").read_text(encoding="utf-8")
     assert ".badge-betrieb" in css
     assert ".badge-schule" in css
+    assert ".badge-gemini" in css
+    assert ".chip-gemini" in css
     assert ".subject-card.is-betrieb" in css
     assert "renderOriginFilterBar" in js
     assert "renderOriginBadge" in js

@@ -157,16 +157,23 @@
   }
 
   function getOrigin(item) {
-    return item && item.origin === "betrieb" ? "betrieb" : "schule";
+    if (!item) return "schule";
+    if (item.origin === "gemini") return "gemini";
+    return item.origin === "betrieb" ? "betrieb" : "schule";
   }
 
   function renderOriginBadge(item) {
-    const isBetrieb = getOrigin(item) === "betrieb";
-    return `<span class="badge ${isBetrieb ? "badge-betrieb" : "badge-schule"}">${isBetrieb ? "Betrieb" : "Schule"}</span>`;
+    const o = getOrigin(item);
+    if (o === "gemini") return '<span class="badge badge-gemini">Gemini</span>';
+    if (o === "betrieb") return '<span class="badge badge-betrieb">Betrieb</span>';
+    return '<span class="badge badge-schule">Schule</span>';
   }
 
   function matchesOriginFilter(item) {
     if (state.originFilter === "all") return true;
+    if (state.originFilter === "gemini" && item && Array.isArray(item.questions)) {
+      return Number(item.gemini_questions_count) > 0 || Number(item.gemini_topics_count) > 0;
+    }
     return getOrigin(item) === state.originFilter;
   }
 
@@ -307,11 +314,13 @@
     const allLbl = counts && typeof counts.all === "number" ? `Alle (${counts.all})` : "Alle";
     const schuleLbl = counts && typeof counts.schule === "number" ? `Schule (${counts.schule})` : "Schule";
     const betriebLbl = counts && typeof counts.betrieb === "number" ? `Betrieb (${counts.betrieb})` : "Betrieb";
+    const geminiLbl = counts && typeof counts.gemini === "number" ? `Gemini (${counts.gemini})` : "Gemini";
     return `
-      <div class="origin-filter-bar" role="group" aria-label="Herkunft filtern (Schule oder Betrieb)">
+      <div class="origin-filter-bar" role="group" aria-label="Herkunft filtern (Schule, Betrieb oder Gemini)">
         <button type="button" class="chip ${state.originFilter === "all" ? "is-active" : ""}" data-origin-filter="all">${escapeHtml(allLbl)}</button>
         <button type="button" class="chip ${state.originFilter === "schule" ? "is-active" : ""}" data-origin-filter="schule">${escapeHtml(schuleLbl)}</button>
         <button type="button" class="chip chip-betrieb ${state.originFilter === "betrieb" ? "is-active" : ""}" data-origin-filter="betrieb">${escapeHtml(betriebLbl)}</button>
+        <button type="button" class="chip chip-gemini ${state.originFilter === "gemini" ? "is-active" : ""}" data-origin-filter="gemini">${escapeHtml(geminiLbl)}</button>
       </div>
     `;
   }
@@ -393,12 +402,14 @@
         q
       )
     );
-    if (state.studyScope === "block") {
-      const curCycle = active.active_cycle || "KA01";
-      const inBlock = subjQs.filter((q) => (q.cycle || "KA01") === curCycle);
-      return inBlock.length ? inBlock : subjQs;
-    }
-    return subjQs;
+    const base = state.studyScope === "block"
+      ? (() => {
+          const curCycle = active.active_cycle || "KA01";
+          const inBlock = subjQs.filter((q) => (q.cycle || "KA01") === curCycle);
+          return inBlock.length ? inBlock : subjQs;
+        })()
+      : subjQs;
+    return base.filter((q) => matchesOriginFilter(q));
   }
 
   function isCardDue(qid) {
@@ -572,6 +583,7 @@
       all: allSubjs.length,
       schule: allSubjs.filter((s) => getOrigin(s) === "schule").length,
       betrieb: allSubjs.filter((s) => getOrigin(s) === "betrieb").length,
+      gemini: allSubjs.filter((s) => Number(s.gemini_questions_count) > 0 || Number(s.gemini_topics_count) > 0).length,
     };
     const visibleSubjs = allSubjs.filter((s) =>
       state.prefs.focusMode ? s.subject_code === active.subject_code : matchesOriginFilter(s)
@@ -588,6 +600,7 @@
         const sPool = (s.haeppchen || []).filter((h) => isHaeppchenInLongtermPool(h)).length;
         const sMastered = (s.haeppchen || []).filter((h) => getTopicStatus(h.haeppchen_id) === "mastered").length;
         const sUnsure = (s.haeppchen || []).filter((h) => getTopicStatus(h.haeppchen_id) === "unsure").length;
+        const sGeminiQ = Number(s.gemini_questions_count) || 0;
         const isFocus = s.subject_code === active.subject_code;
         const isBetrieb = getOrigin(s) === "betrieb";
         return `
@@ -599,6 +612,7 @@
             <p class="muted">${escapeHtml(s.description)}</p>
             <div class="badge-row" style="margin-top:10px">
               ${renderOriginBadge(s)}
+              ${sGeminiQ > 0 ? `<span class="badge badge-gemini num">+${sGeminiQ} Gemini</span>` : ""}
               <span class="badge num">${Number(s.questions_count)} Fragen</span>
               <span class="badge num">${sPool}/${Number(s.haeppchen_count)} im Pruefungspool</span>
               ${sMastered > 0 ? `<span class="badge badge-success num">${sMastered} sitzt</span>` : ""}
@@ -693,7 +707,7 @@
         <div class="section-header">
           <div>
             <h2>${state.prefs.focusMode ? "Aktives Fokus-Fach" : `Faecher (${visibleSubjs.length} / ${allSubjs.length})`}</h2>
-            <p class="muted">Tippe ein Fach an, um es als dein aktives Fokus-Fach zu setzen. Betrieb und Schule sind getrennt oder kombiniert abrufbar.</p>
+            <p class="muted">Tippe ein Fach an, um es als dein aktives Fokus-Fach zu setzen. Schule, Betrieb und Gemini-Ergaenzungen sind getrennt oder kombiniert abrufbar.</p>
           </div>
         </div>
         ${state.prefs.focusMode ? "" : renderOriginFilterBar(subjOriginCounts)}
@@ -785,7 +799,7 @@
             <select class="select-input" id="cardsSubjectSel" aria-label="Fach waehlen">${subjectOptions}</select>
           </div>
           ${renderScopeBar(active)}
-          ${state.studyScope === "longterm" ? renderOriginFilterBar() : ""}
+          ${renderOriginFilterBar()}
           ${renderStatusFilterBar(state.cardStatusFilter, "data-card-status")}
           <p class="muted" style="margin-top:12px">${state.cardStatusFilter !== "all" ? "Fuer diesen Status-Filter liegen aktuell keine Karten in diesem Bereich vor." : "Stark gemacht! Du hast alle Karten dieses Lernbereichs durchgearbeitet."}</p>
           <div class="btn-row">
@@ -847,7 +861,7 @@
         </button>
       </div>
       ${renderScopeBar(active)}
-      ${state.studyScope === "longterm" ? renderOriginFilterBar() : ""}
+      ${renderOriginFilterBar()}
       ${renderStatusFilterBar(state.cardStatusFilter, "data-card-status")}
 
       <div class="session-progress">
@@ -1062,7 +1076,6 @@
     const active = getActiveSubject();
     if (!container || !active) return;
 
-    const showOriginBar = state.quizMode !== "scope" || state.studyScope === "longterm";
     const filterHtml = `
       <div class="filter-bar">
         <button type="button" class="chip ${state.quizMode === "scope" ? "is-active" : ""}" data-qmode="scope">${escapeHtml(active.short_title)}</button>
@@ -1070,7 +1083,7 @@
         <button type="button" class="chip ${state.quizMode === "weak" ? "is-active" : ""}" data-qmode="weak">Schwaechen</button>
         <button type="button" class="chip ${state.quizMode === "ap1" ? "is-active" : ""}" data-qmode="ap1">Gesamt-Mix (20)</button>
       </div>
-      ${showOriginBar ? renderOriginFilterBar() : ""}
+      ${renderOriginFilterBar()}
     `;
 
     const q = state.quizQueue[state.quizIndex];
@@ -1863,11 +1876,13 @@
     let noCalc = active.no_calculator;
 
     const originSuffix =
-      state.originFilter === "betrieb"
+      state.originFilter === "gemini"
+        ? " · Nur Gemini"
+        : state.originFilter === "betrieb"
         ? " · Nur Betrieb"
         : state.originFilter === "schule"
         ? " · Nur Schule"
-        : " · Schule + Betrieb";
+        : " · Alle Quellen";
 
     if (state.examSource === "longterm") {
       rawPool = getAllQuestions().filter((q) => isQuestionInLongtermPool(q) && matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
@@ -1876,13 +1891,13 @@
       noCalc = false;
     } else if (state.examSource === "all") {
       rawPool = getAllQuestions().filter((q) => matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
-      label = `Gesamt-Mix (${state.originFilter === "all" ? "alle Faecher" : state.originFilter === "betrieb" ? "Nur Betrieb" : "Nur Schule"})`;
+      label = `Gesamt-Mix (${state.originFilter === "all" ? "alle Faecher" : state.originFilter === "gemini" ? "Nur Gemini" : state.originFilter === "betrieb" ? "Nur Betrieb" : "Nur Schule"})`;
       sourceCode = "GESAMT-MIX";
       noCalc = false;
     } else {
       rawPool = (active.questions || [])
         .map((q) => Object.assign({ origin: q.origin || active.origin || "schule", origin_label: q.origin_label || active.origin_label || "Schule" }, q))
-        .filter((q) => q.mc_options && q.mc_options.length === 4);
+        .filter((q) => matchesOriginFilter(q) && q.mc_options && q.mc_options.length === 4);
     }
 
     const pool = shuffleArray(rawPool).slice(0, state.examCount);
@@ -2164,7 +2179,7 @@
             <button type="button" class="chip ${state.examSource === "longterm" ? "is-active" : ""}" data-exsrc="longterm">IHK-Pruefungspool</button>
             <button type="button" class="chip ${state.examSource === "all" ? "is-active" : ""}" data-exsrc="all">Gesamt-Mix</button>
           </div>
-          ${state.examSource === "subject" ? "" : renderOriginFilterBar()}
+          ${renderOriginFilterBar()}
           <div class="filter-bar">
             <button type="button" class="chip ${state.examCount === 10 ? "is-active" : ""}" data-excnt="10">10 Fragen</button>
             <button type="button" class="chip ${state.examCount === 20 ? "is-active" : ""}" data-excnt="20">20 Fragen</button>
@@ -2357,14 +2372,13 @@
     const dl = document.getElementById("appMetaDl");
     if (dl && state.bundle) {
       const poolTopics = getAllHaeppchen().filter((h) => isHaeppchenInLongtermPool(h)).length;
-      const schuleSubjs = Number(state.bundle.summary.schule_subjects_count) || 0;
-      const betriebSubjs = Number(state.bundle.summary.betrieb_subjects_count) || 0;
       const schuleQs = Number(state.bundle.summary.schule_questions_count) || 0;
       const betriebQs = Number(state.bundle.summary.betrieb_questions_count) || 0;
+      const geminiQs = Number(state.bundle.summary.gemini_questions_count) || 0;
       dl.innerHTML = `
         <dt>Bundle-Hash</dt><dd class="num">${escapeHtml(state.bundle.bundle_hash)}</dd>
         <dt>Faecher / Fragen</dt><dd class="num">${Number(state.bundle.summary.subjects_count)} / ${Number(state.bundle.summary.questions_count)}</dd>
-        <dt>Schule / Betrieb</dt><dd class="num">${schuleSubjs} (${schuleQs} Fr.) / ${betriebSubjs} (${betriebQs} Fr.)</dd>
+        <dt>Schule / Betrieb / Gemini</dt><dd class="num">${schuleQs} / ${betriebQs} / ${geminiQs} Fr.</dd>
         <dt>Pruefungspool-Themen</dt><dd class="num">${poolTopics} / ${Number(state.bundle.summary.haeppchen_count)}</dd>
         <dt>Netzwerk</dt><dd>${navigator.onLine ? "Online" : "Offline"}</dd>
         <dt>Revision</dt><dd class="num">${Number(state.progress.revision) || 1}</dd>
